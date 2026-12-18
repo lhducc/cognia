@@ -1,0 +1,319 @@
+body {
+  font-family: Be, "Segoe UI", sans-serif;
+  font-size: 14px;
+}
+h1,
+h2,
+h3,
+.logo {
+  font-family: Jakarta, Be, sans-serif;
+}
+.logo {
+  font-weight: 800;
+}
+.time {
+  font-variant-numeric: tabular-nums;
+}
+.combined nav,
+.combined #book,
+.combined footer,
+.combined .tools button:last-child,
+.combined .intro > button,
+.readonly .count + button {
+  display: none !important;
+}
+.combined .wrap {
+  height: 54px;
+  flex-wrap: nowrap;
+  padding: 0;
+}
+.combined .logo {
+  font-size: 22px;
+}
+.combined .logo svg {
+  width: 32px;
+  height: 32px;
+}
+.combined .intro {
+  margin: 16px 0;
+}
+.combined h1 {
+  font-size: 28px;
+}
+.combined .wrap:after {
+  content: "THI THỬ TỔNG HỢP";
+  font-size: 11px;
+  letter-spacing: 1.4px;
+  font-weight: 650;
+  color: var(--blue);
+}
+.readonly .wrap:after {
+  content: "XEM LẠI";
+}
+@media (max-width: 700px) {
+  .combined .wrap:after {
+    display: none;
+  }
+  nav button {
+    font-size: 12px;
+    gap: 3px;
+  }
+  .intro .tag {
+    letter-spacing: 1px;
+  }
+  .combined h1 {
+    font-size: 24px;
+  }
+  .combined .intro {
+    margin: 12px 0;
+  }
+}
+@media (max-width: 390px) {
+  nav button {
+    font-size: 11px;
+  }
+  nav svg {
+    display: none;
+  }
+  header .wrap {
+    gap: 4px;
+  }
+}
+.dark {
+  color-scheme: dark;
+}
+.dark body {
+  --gray: #bdc9df;
+  --line: #37445c;
+  background: #101828;
+  color: #edf1ff;
+}
+.dark header,
+.dark article,
+.dark aside,
+.dark dialog,
+.dark button,
+.dark input,
+.dark select,
+.dark .time {
+  background-color: #192339;
+  color: #eff3ff;
+}
+.dark .primary {
+  background-color: var(--blue);
+  color: white;
+}
+.dark .grid button,
+.dark .letter,
+.dark .answers button,
+.dark th,
+.dark .track,
+.dark .pace {
+  background: #253149;
+  color: #e4ebff;
+}
+.dark .pace {
+  padding: 10px;
+  border-radius: 9px;
+}
+.dark .flat,
+.dark nav button {
+  background: transparent;
+  color: #c5d2e5;
+}
+.dark .tag,
+.dark .blue,
+.dark .active,
+.dark a {
+  color: var(--light);
+}
+.dark .note,
+.dark .reading,
+.dark .series,
+.dark .rule,
+.dark .type,
+.dark .reading mark,
+.dark .reading .kicker,
+.dark .premise span {
+  background: #293653;
+  color: #f6f8ff;
+}
+.dark .chart,
+.dark .seq > div,
+.dark .choices button,
+.dark .choices > div {
+  background: #f6f9fb;
+  color: #172743;
+}
+.dark .chart small,
+.dark .chart .muted {
+  color: #41546c;
+}
+.dark .picked,
+.dark .current,
+.dark .picked .letter {
+  color: #192339 !important;
+  background: #deebff !important;
+}
+.dark button:hover:not(:disabled) {
+  color: #142544;
+  background: #e1eafa;
+}
+.dark .good {
+  color: #075c44 !important;
+  background: #dff8ed !important;
+}
+.dark .bad {
+  color: #9e2934 !important;
+  background: #ffdedf !important;
+}
+.dark .warn {
+  color: #ffca6f;
+}
+.dark .combined .wrap:after {
+  color: var(--light);
+}
+.dark .series span {
+  color: var(--light);
+}
+.dark .tag {
+  color: var(--light);
+}
+.dark .choices button .letter {
+  color: #172743;
+  background: #e1e9fa;
+}
+.dark .chart span {
+  color: #345;
+}
+
+/* The clock and question picker live in Cognia's fixed navigation bar. */
+.intro .time {
+  display: none !important;
+}
+body:has(#timer) #book:not([hidden]) {
+  visibility: visible;
+}
+html {
+  overflow-anchor: none;
+}
+.layout {
+  min-height: calc(100dvh - 116px);
+  align-content: start;
+}
+.combined .layout {
+  min-height: calc(100dvh - 12px);
+}
+article {
+  scroll-margin-top: 12px;
+  outline: none;
+}
+article .note {
+  scroll-margin: 15px;
+}
+article .foot button:focus-visible,
+.grid button:focus-visible,
+.mapTabs button:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+.grid {
+  overscroll-behavior: contain;
+}
+.mapTabs,
+.reviewActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 14px 0;
+}
+.mapTabs button,
+.reviewActions button {
+  font-size: 13px;
+  padding: 6px 10px;
+  min-height: 39px;
+}
+.mapTabs button[aria-pressed="true"],
+.mapTabs button[aria-pressed="true"]:hover {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: white;
+  transition: none;
+}
+#questionList {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  max-height: min(50dvh, 410px);
+  overflow: auto;
+  gap: 8px;
+  padding: 4px;
+  margin: 10px -4px;
+}
+#questionList button {
+  min-height: 44px;
+  font-size: 14px;
+}
+#questionList button[hidden] {
+  display: none !important;
+}
+#questionList button.current {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}
+.grid button.blank:not(.current) {
+  background: transparent !important;
+  color: var(--gray) !important;
+  border: 1px dashed var(--gray) !important;
+}
+.dark .grid button.blank:not(.current) {
+  color: #bfcbe0 !important;
+}
+#questionList button.missed {
+  background: #fff3da !important;
+  color: #955300 !important;
+}
+.dark .mapTabs [aria-pressed="true"] {
+  color: #fff;
+  background: var(--blue);
+}
+.dark .grid button:focus-visible {
+  outline-color: var(--light);
+}
+.mapHelp {
+  display: block;
+  margin: 12px 0 4px;
+  line-height: 1.5;
+}
+@media (max-width: 440px) {
+  #questionList {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .mapTabs button {
+    font-size: 12px;
+  }
+}
+@media (max-width: 355px) {
+  #questionList {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.layout:has(> article) {
+  min-height: calc(100vh - 12px);
+  align-content: start;
+}
+
+.logo img {
+  width: 36px;
+  height: 36px;
+}
+.combined .logo img {
+  width: 32px;
+  height: 32px;
+}

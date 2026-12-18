@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Cognia · Luyện tư duy, tự tin ứng tuyển</title>
+    <link rel="stylesheet" href="css/fonts.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <link rel="icon" href="assets/logos/cognia.svg" />
+  </head>
+  <body>
+    <div id="shell">
+      <header>
+        <div class="bar">
+          <a href="#home" class="brand"
+            ><svg viewBox="0 0 40 40">
+              <path fill="#4f46e5" d="M19 2A17 17 0 0 0 2 19h11q0-6 6-6Z" />
+              <path fill="#8885ff" d="M21 2q11 0 16 10l-10 5q-2-4-6-4Z" />
+              <path fill="#3834b5" d="M2 21a17 17 0 0 0 17 17V27q-6 0-6-6Z" />
+              <path fill="#615cf0" d="M21 38q11 0 16-10l-10-5q-2 4-6 4Z" /></svg
+            >Cognia</a
+          >
+          <nav id="nav"></nav>
+          <button class="square theme" onclick="theme()" aria-label="Đổi giao diện"></button>
+        </div>
+      </header>
+      <main id="page"></main>
+      <footer>
+        Miễn phí · Không cần tài khoản · Lưu trên thiết bị <button onclick="about()">Về Cognia</button>
+      </footer>
+    </div>
+    <div id="room"></div>
+    <dialog id="modal"></dialog>
+    <script src="js/catalog.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/assessment.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/module-shell.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
