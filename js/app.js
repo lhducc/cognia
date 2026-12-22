@@ -59,13 +59,13 @@ function about() {
 <p class="about-goal"><strong>Điều mình mong nhất là khi gặp một câu hỏi mới, bạn biết bắt đầu từ đâu.</strong> Cứ luyện từng bước để nhận ra quy luật, xử lý nhanh hơn và tự tin hơn khi làm bài.</p>
 <h3>Một vài điều bạn nên biết</h3>
 <ul>
-<li>Cognia không cung cấp đề thi chính thức, đề nội bộ hay nội dung bị rò rỉ từ bất kỳ tổ chức nào.</li>
+<li>Các bài luyện giúp bạn làm quen với cách tư duy và áp lực thời gian. Kết quả chỉ dùng để tự đánh giá.</li>
 <li>Mình tham khảo các dạng bài từ tài liệu luyện tập công khai, trong đó có TestGorilla. Bạn có thể xem nguồn tham khảo trong từng học phần.</li>
-<li>Mình tự biên soạn câu hỏi, đáp án và lời giải nên đôi khi vẫn có sai sót. Nếu thấy điểm nào chưa hợp lý, bạn hãy đối chiếu với nguồn đáng tin cậy khác nhé.</li>
+<li>Câu hỏi, đáp án và lời giải có thể còn sai sót. Nếu thấy điểm nào chưa hợp lý, bạn hãy đối chiếu với nguồn đáng tin cậy khác nhé.</li>
 <li>Cognia là dự án cá nhân độc lập, không đại diện cho TestGorilla hay bất kỳ đơn vị tuyển dụng nào. Các bên này không liên kết, bảo trợ hay xác nhận nội dung của Cognia.</li>
 </ul>
 <p>Cảm ơn bạn đã dành thời gian luyện tập và góp ý để Cognia ngày càng hữu ích hơn. ❤️</p>
-<p class="about-storage">Bạn không cần tạo tài khoản. Tiến độ được lưu trong trình duyệt tại địa chỉ web đang dùng. Nếu xóa dữ liệu trang, bạn cũng sẽ mất lịch sử luyện tập.</p>
+<p class="about-storage">Bạn không cần tạo tài khoản. Tiến độ được lưu trong trình duyệt tại địa chỉ web đang dùng. Nếu xóa dữ liệu trang, bạn cũng sẽ mất lịch sử luyện tập. Khi bạn gửi góp ý, Cognia lưu mã câu, thông tin đáp án và nội dung bạn gửi vào Google Sheets riêng của dự án để kiểm tra lỗi.</p>
 </section><details><summary>Giấy phép phông chữ</summary><div class="license" id="lic"></div></details>`,
   );
   $("lic").innerHTML =
@@ -79,6 +79,9 @@ function correct(s, i) {
 }
 function score(s) {
   return questions(s).filter((_, j) => correct(s, j)).length;
+}
+function seenIds(i) {
+  return get("seen" + i) || [];
 }
 function info(i) {
   let m = mods[i],
@@ -117,7 +120,12 @@ function info(i) {
     right,
     total,
     active:
-      !!state && !state.finished && (isTest(state) || Object.keys(ans(state)).length > 0 || state.i > 0),
+      !!state &&
+      !state.finished &&
+      (isTest(state) ||
+        Object.keys(ans(state)).length > 0 ||
+        state.i > 0 ||
+        Object.values(state.flags || {}).some(Boolean)),
   };
 }
 function mount(i, opts = {}) {
@@ -135,10 +143,10 @@ function mount(i, opts = {}) {
   $("room").style.display = "flex";
   $("room").innerHTML =
     '<div class="mini row"><a class="line" href="#' +
-    (review ? opts.back : r ? "clock" : "home") +
+    (review ? opts.back : r ? "clock" : "learn" + i) +
     '">' +
     ic("left") +
-    (review ? "Kết quả" : r ? "Phòng thi" : "Cognia") +
+    (review ? "Kết quả" : r ? "Phòng thi" : "Học phần") +
     "</a><strong>" +
     (r
       ? "Phần " + (i + 1) + " / 4 · " + mods[i].name
@@ -229,9 +237,10 @@ function route() {
     if (kind === "exam" && get("past")?.[+y])
       return mount(i, { review: get("past")[+y].parts[i], back: "report" + y });
   }
+  const learn = id.match(/^learn([0-3])$/);
   let rep = id.match(/^report(\d+)$/);
-  screen = rep ? "stats" : Object.hasOwn(pages, id) ? id : "home";
-  document.title = pages[screen] + " · Cognia";
+  screen = learn ? "study" : rep ? "stats" : Object.hasOwn(pages, id) ? id : "home";
+  document.title = (learn ? mods[+learn[1]].name : pages[screen]) + " · Cognia";
   $("nav").innerHTML = Object.entries(pages)
     .map(
       ([k, t]) =>
@@ -243,13 +252,15 @@ function route() {
     (r && screen !== "clock"
       ? '<div class="notice row"><b>Thi tổng hợp · Đồng hồ vẫn chạy</b><a class="btn" href="#run">Tiếp tục</a></div>'
       : "") +
-    (rep
-      ? report(+rep[1])
-      : screen === "clock"
-        ? clockPage()
-        : screen === "stats"
-          ? stats()
-          : home(screen === "study")) +
+    (learn
+      ? course(+learn[1])
+      : rep
+        ? report(+rep[1])
+        : screen === "clock"
+          ? clockPage()
+          : screen === "stats"
+            ? stats()
+            : home(screen === "study")) +
     "</div>";
   scrollTo(0, 0);
 }

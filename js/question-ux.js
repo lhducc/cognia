@@ -162,3 +162,37 @@ function alignEntry() {
     });
   });
 }
+
+function skip() {
+  if (!live()) return;
+  confirmChoice({
+    title: "Bỏ qua câu " + (s.i + 1) + "?",
+    message: "Bạn sẽ nhận 0 điểm cho câu này và không thể quay lại.",
+    action: "Bỏ qua câu này",
+    resume: "Ở lại làm tiếp",
+    proceed: advance,
+  });
+}
+function submitTest() {
+  const strict = live(),
+    n = questionCount();
+  if (strict && s.i < n - 1) return;
+  const left = n - Object.keys(responses()).length;
+  const canAnswer = strict ? responses()[s.i] == null : left > 0;
+  const action = ctx.full && ctx.i < 3 ? "Nộp và chuyển phần" : "Nộp bài";
+  confirmChoice({
+    title: ctx.full ? "Nộp phần " + (ctx.i + 1) + "/4?" : "Nộp bài?",
+    message:
+      (strict && canAnswer ? "Câu cuối chưa có đáp án. " : "") +
+      (left
+        ? "Bạn còn <strong>" + left + " câu trống</strong>. Mỗi câu bỏ trống được 0 điểm."
+        : "Bạn đã trả lời đủ " + n + " câu.") +
+      (ctx.full && ctx.i < 3
+        ? " Phần tiếp theo sẽ bắt đầu ngay."
+        : " Bạn không thể sửa đáp án sau khi nộp."),
+    extra: reviewActions(),
+    action,
+    proceed: finish,
+    preferResume: canAnswer,
+  });
+}

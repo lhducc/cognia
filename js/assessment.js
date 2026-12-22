@@ -58,7 +58,7 @@ function clockPage() {
     intro(
       "FULL COGNITIVE ASSESSMENT",
       "Thi thử tổng hợp",
-      "93 câu hỏi · 42 phút · 4 phần thi liên tiếp",
+      "Nâng cao · 93 câu hỏi · 42 phút · 4 phần thi liên tiếp",
     ) +
     '<div class="half"><div class="panel"><h2>Thứ tự làm bài</h2><div class="flow">' +
     mods.map((m, i) => '<span style="--c:' + color(i) + ";--w:" + m.min + '"></span>').join("") +
@@ -86,13 +86,8 @@ function clockPage() {
         " / 4 · " +
         mods[r.parts.length].name +
         '</p><p>Đồng hồ vẫn chạy khi rời trang.</p><button class="primary wide" style="margin-top:16px" onclick="goto(\'run\')">Tiếp tục bài thi</button><button class="wide" style="margin-top:10px" onclick="discard()">Hủy lượt đang thi</button>'
-      : '<p><select id="set" class="wide" aria-label="Bộ đề">' +
-        range(6)
-          .map(
-            (i) => '<option value="' + i + '">' + (i ? "Bộ " + i : "Trộn đề ngẫu nhiên") + "</option>",
-          )
-          .join("") +
-        '</select></p><div style="margin:18px 0"><label class="line"><input type="radio" name="method" value="test" checked> <b>Thi thử</b></label><p>Được quay lại và sửa đáp án trong phần hiện tại.</p><br><label class="line"><input type="radio" name="method" value="strict"> <b>Thử thách</b></label><p>Chuyển câu sẽ khóa đáp án. Có cảnh báo trước khi bỏ qua.</p></div><button class="primary wide" onclick="begin()">Bắt đầu thi ' +
+      : dashboardTrigger(-1) +
+        '<div style="margin:18px 0"><label class="line"><input type="radio" name="method" value="test" checked> <b>Thi thử</b></label><p>Được quay lại và sửa đáp án trong phần hiện tại.</p><br><label class="line"><input type="radio" name="method" value="strict"> <b>Thử thách</b></label><p>Chuyển câu sẽ khóa đáp án. Có cảnh báo trước khi bỏ qua.</p></div><button class="primary wide" onclick="begin()">Bắt đầu thi ' +
         ic("right") +
         "</button>") +
     "</div></div>" +
@@ -100,17 +95,32 @@ function clockPage() {
   );
 }
 function begin() {
-  let f = +$("set").value,
+  let f = combinedSet - 100,
     strict = document.querySelector("input[name=method]:checked").value === "strict";
   if (get("run")) return goto("run");
   put("run", { f, strict, parts: [], current: null, end: Date.now() + 600000 });
   goto("run");
 }
 function discard() {
-  pop(
-    "Hủy bài thi tổng hợp?",
-    "<p>Đáp án của lượt này sẽ bị xóa. Các lượt đã nộp trước đây vẫn được giữ.</p><button class=\"primary\" onclick=\"put('run',null);goto('clock')\">Xác nhận hủy</button>",
-  );
+  const r = get("run");
+  if (!r) return;
+  const i = r.parts.length;
+  confirmChoice({
+    title: "Hủy bài thi tổng hợp?",
+    message:
+      "Bạn đang ở <strong>phần " +
+      (i + 1) +
+      "/4 · " +
+      mods[i].name +
+      "</strong>.<br>Hủy bài sẽ xóa kết quả của cả lượt thi này, kể cả các phần đã làm. Lịch sử các lượt trước vẫn được giữ nguyên.",
+    action: "Hủy bài thi",
+    resume: "Tiếp tục thi",
+    proceed: () => {
+      put("run", null);
+      goto("clock");
+    },
+    keep: () => goto("run"),
+  });
 }
 function complete(obj) {
   let r = get("run");

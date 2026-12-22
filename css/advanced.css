@@ -1,0 +1,139 @@
+.seq:has(> :nth-child(5):last-child),
+.choices:has(> :nth-child(5):last-child) {
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+}
+.advanced .seq svg,
+.advanced .choices svg {
+  max-width: 100%;
+  height: auto;
+}
+.advanced [lang="en"] {
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.advanced [lang="en"] h2 {
+  margin: 18px 0 22px;
+  line-height: 1.45;
+}
+.advanced .passage {
+  padding: 16px 18px;
+  border-radius: 12px;
+  margin: 14px 0;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--blue) 4%, transparent);
+}
+.passage > b:first-child {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--blue);
+}
+.advanced .instructions {
+  font-size: 14px;
+  line-height: 1.65;
+}
+mark {
+  background: #fff0a2;
+  color: #372c0b;
+  border-radius: 3px;
+}
+.advanced .chart,
+.advanced .scrollData,
+.advanced div[lang="en"] > .seq,
+.vBars,
+.series {
+  overflow: auto;
+  max-width: 100%;
+  margin: 18px 0;
+}
+.advanced .chart svg {
+  width: 100%;
+  height: auto;
+  min-width: 410px;
+  background: #fff;
+  border-radius: 8px;
+}
+.advanced .chart table,
+.advanced .scrollData table {
+  margin: 0;
+  white-space: nowrap;
+}
+.advanced div[lang="en"] > .seq,
+.series {
+  font-size: 1.25em;
+  font-weight: 600;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.vBars > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+.vBars i {
+  display: block;
+  border-radius: 4px;
+  height: 17px;
+  background: var(--blue);
+}
+.dark .advanced .seq > div:has(svg),
+.dark .advanced .choices svg {
+  background: #f7f9ff;
+  border-radius: 6px;
+}
+@media (max-width: 600px) {
+  .advanced .seq,
+  .advanced .choices {
+    gap: 4px;
+  }
+  .advanced .choices button,
+  .advanced .seq > div {
+    padding: 3px;
+    min-width: 0;
+  }
+  .advanced .choices button {
+    padding-bottom: 8px;
+  }
+  .advanced .passage {
+    padding: 12px;
+  }
+  .advanced .type {
+    font-size: 11px;
+  }
+  .advanced article {
+    min-width: 0;
+  }
+}
+.slide-note {
+  display: block;
+  text-align: center;
+  margin: -10px 0 16px;
+  font-size: 12px;
+  color: var(--gray);
+}
+.advanced div[lang="en"] > .seq b {
+  padding: 6px 10px;
+  background: color-mix(in srgb, var(--blue) 8%, transparent);
+  border-radius: 8px;
+}
+.advanced .seq .miss {
+  color: var(--blue);
+  outline: 1px dashed var(--blue);
+}
+.advanced h2 > small:first-child {
+  display: block;
+  font-size: 13px;
+  margin: 0 0 5px;
+  color: var(--blue);
+}
+.advanced .answers button {
+  overflow-wrap: anywhere;
+}
+.advanced .answers .letter {
+  flex-shrink: 0;
+}
+.advanced .answers button:has(.letter) {
+  line-height: 1.5;
+}

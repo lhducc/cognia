@@ -29,14 +29,17 @@ function save() {
 }
 const range = (n) => Array.from({ length: n }, (_, i) => i);
 const title = (f) =>
-  f === 0
-    ? "Trộn đề · 50 câu"
-    : f <= 5
-      ? "Bộ " + f + " · 50 câu"
-      : f === 6
-        ? "Đề nâng cao · 50 câu"
-        : names[f - 7] + " · 25 câu";
+  f >= 100
+    ? advancedLabel(f)
+    : f === 0
+      ? "Trộn đề · 50 câu"
+      : f <= 5
+        ? "Bộ " + f + " · 50 câu"
+        : f === 6
+          ? "Tổng ôn · 50 câu"
+          : names[f - 7] + " · 25 câu";
 function deck(f) {
+  if (f >= 100) return advancedDeck(f);
   if (f >= 7) return shuffle(range(25).map((j) => (f - 7) * 25 + j));
   if (f === 6)
     return shuffle([3, 4, 6, 7, 8, 9].flatMap((t) => range(25).map((j) => t * 25 + j))).slice(0, 50);
@@ -47,6 +50,7 @@ function deck(f) {
   );
 }
 function start(test = false, f = 1, ids = null, strict = false) {
+  if (test && f < 100) f += 100;
   modal.close();
   let list = ids || deck(f);
   s = {
@@ -55,7 +59,7 @@ function start(test = false, f = 1, ids = null, strict = false) {
     f,
     list,
     i: 0,
-    orders: list.map(() => shuffle(range(4))),
+    orders: list.map((id) => shuffle(range(id >= 250 ? 5 : 4))),
     ans: {},
     flags: {},
     done: {},
@@ -63,21 +67,14 @@ function start(test = false, f = 1, ids = null, strict = false) {
     retry: !!ids,
   };
   if (ctx.full) s.end = ctx.run.end;
+  else if (f >= 150 && test) {
+    s.speed = true;
+    s.end = Date.now() + (s.list || s.qs).length * paceSeconds * 1000;
+  }
   render();
   alignEntry();
 }
-function options(f, test = false) {
-  let op = (i) =>
-    '<option value="' + i + '" ' + (i === f ? "selected" : "") + ">" + title(i) + "</option>";
-  return (
-    range(7).map(op).join("") +
-    (test
-      ? ""
-      : '<option value="18">Thử thách · 50 câu</option><optgroup label="Luyện từng quy luật">' +
-        names.map((_, i) => op(i + 7)).join("") +
-        "</optgroup>")
-  );
-}
+
 function ok(a, i) {
   return a.ans[i] != null && a.orders[i][a.ans[i]] === 0;
 }
@@ -88,39 +85,7 @@ function live() {
   return s.strict && !s.finished;
 }
 function setup(test, f = 0, strict = false) {
-  if (f === 18) return setup(true, 0, true);
-  if (
-    !test &&
-    !s.test &&
-    !Object.keys(s.ans).length &&
-    !Object.values(s.flags).some(Boolean) &&
-    !s.finished &&
-    f !== s.f
-  )
-    return start(false, f);
-  let info = strict
-    ? "Bạn có thể đổi đáp án ở câu hiện tại. Khi bấm <b>Câu tiếp</b>, đáp án sẽ bị khóa. Nếu bỏ qua, bạn không thể quay lại và câu đó được 0 điểm. Chỉ xem lời giải sau khi nộp."
-    : test
-      ? "Bạn có thể đánh dấu, quay lại và sửa đáp án đến khi nộp. Chọn Thử thách nếu muốn tập làm bài một chiều."
-      : "Bộ 1–5 có 250 chuỗi riêng biệt. Đề nâng cao gồm 50 câu khó. Luyện riêng từng quy luật với 25 câu mỗi nhóm.";
-  pop(
-    test ? (strict ? "Thử thách" : "Thi thử") + " · 50 câu trong 10 phút" : "Chọn bài luyện",
-    "<p>" +
-      info +
-      "</p>" +
-      (test ? "<p>Chọn bằng A–D, nhấn Enter để tiếp tục. Hết giờ bài sẽ tự nộp.</p>" : "") +
-      '<select class="full" aria-label="Chọn bài" id="pick">' +
-      options(f, test) +
-      "</select><p>" +
-      (!s.finished ? "Bắt đầu lượt mới sẽ thay thế lượt đang làm." : "") +
-      "</p>" +
-      btn("launch(" + test + "," + strict + ")", "Bắt đầu", "primary full"),
-  );
-}
-function launch(test, strict) {
-  let f = +$("pick").value;
-  if (f === 18) return setup(true, 0, true);
-  start(test, f, null, strict);
+  quizPicker(test, f, strict);
 }
 function advance() {
   if (!live() || s.i >= s.list.length - 1) return;
@@ -129,16 +94,6 @@ function advance() {
   s.i++;
   render();
   focusQuestion();
-}
-function skip() {
-  if (!live()) return;
-  pop(
-    "Bỏ qua câu " + (s.i + 1) + "?",
-    '<p>Câu này sẽ được 0 điểm. Bạn không thể quay lại sau khi bỏ qua.</p><div class="row">' +
-      btn("modal.close()", "Ở lại") +
-      btn("advance()", "Bỏ qua", "primary") +
-      "</div>",
-  );
 }
 
 function go(i) {
@@ -149,15 +104,14 @@ function go(i) {
   focusQuestion();
 }
 function choose(j) {
+  if (j >= s.orders[s.i].length) return;
   if (s.done[s.i]) return;
   if (s.test && Date.now() >= s.end) return finish();
   s.ans[s.i] = j;
   render();
 }
 function toggleHint() {
-  let h = $("hint");
-  h.hidden = !h.hidden;
-  if (!h.hidden) showFeedback();
+  showHint();
 }
 function check() {
   if (s.test || s.ans[s.i] == null) return;
@@ -181,6 +135,7 @@ function sequence(q) {
   return '<div class="seq">' + q.frames + '<div class="missing">?</div></div>';
 }
 function render() {
+  vMeasure();
   const before = rememberView();
   save();
   let strict = live(),
@@ -191,60 +146,46 @@ function render() {
     selected = ans[i],
     total = Object.keys(test ? ans : done).length;
   nav.innerHTML =
-    btn("setup(false,1)", I("pen") + "Luyện tập", !test ? "active" : "") +
-    btn("setup(true,s.f<=6?s.f:0)", I("clock") + "Thi thử", test && !s.strict ? "active" : "") +
-    btn("setup(true,s.f<=6?s.f:0,true)", I("cup") + "Thử thách", s.strict ? "active" : "") +
+    btn("setup(false,s.f)", I("pen") + "Luyện tập", !test ? "active" : "") +
+    btn(
+      "setup(true,s.f>=101&&s.f<=110?s.f:100)",
+      I("clock") + "Thi thử",
+      test && !s.strict ? "active" : "",
+    ) +
+    btn("setup(true,s.f>=101&&s.f<=110?s.f:100,true)", I("cup") + "Thử thách", s.strict ? "active" : "") +
     btn("hist()", I("hist") + "Lịch sử");
   $("book").hidden = strict;
   $("book").innerHTML = I("study") + "Mẹo giải";
   let status = (j) => (done[j] ? (ok(s, j) ? "good" : "bad") : ans[j] != null ? "picked" : "");
   $("app").innerHTML =
-    `<div class="row intro"><div><div class="tag">CHỦ ĐỀ 02 · 250 CHUỖI HÌNH</div><h1>Abstract Reasoning</h1></div>
-${test ? (finished ? btn("setup(true,s.f,s.strict)", "Thi lại", "primary") : '<div class="time">' + I("clock") + ' <span id="timer"></span> <small> / 10:00</small></div>') : '<select aria-label="Chọn bộ đề" onchange="setup(false,+this.value);this.value=s.f">' + options(f) + "</select>"}</div>
-<div class="layout"><article><div class="row"><div class="count">Câu ${i + 1} / ${n} <span class="type">${locked || f >= 7 ? names[q.t] : s.retry ? "Ôn câu sai" : f === 6 ? "Đề nâng cao" : f ? "Bộ " + f : "Trộn đề"}</span></div>
+    `<div class="row intro"><div><div class="tag">CHỦ ĐỀ 02 · ${courseInfo.n} CHUỖI HÌNH</div><h1>Abstract Reasoning</h1></div>
+${test ? (finished ? btn("setup(true,s.f,s.strict)", "Thi lại", "primary") : '<div class="time">' + I("clock") + ' <span id="timer"></span> <small> / 10:00</small></div>') : quizTrigger()}</div>
+<div class="layout"><article><div class="row"><div class="count">Câu ${i + 1} / ${n} <span class="type">${vBadge(q)}</span></div>
 ${strict ? "" : `<button class="flat ${flags[i] ? "warn" : ""}" aria-label="Đánh dấu" aria-pressed="${!!flags[i]}" onclick="s.flags[s.i]=!s.flags[s.i];render()">${I("flag")}<span class="marktext">${flags[i] ? "Đã đánh dấu" : "Đánh dấu"}</span></button>`}</div>
 ${strict ? '<div class="rule">' + I("cup") + "<span><b>Thử thách</b> · Không thể quay lại sau khi chuyển câu.</span></div>" : ""}
 <h2 lang="en">Which figure comes next in the sequence?</h2>
 ${sequence(q)}
-<div class="row sub"><b>Chọn đáp án</b><small>Phím A – D</small></div>
+<div class="row sub"><b>Chọn đáp án</b><small>Phím A – ${q.g != null ? "E" : "D"}</small></div>
 <div class="choices">${orders[i].map((v, j) => "<button " + (locked ? "disabled" : "") + ' class="' + (locked && v === 0 ? "good" : selected === j ? (locked ? "bad" : "picked") : "") + '" onclick="choose(' + j + ')">' + q.options[v] + '<span class="letter">' + abc[j] + "</span></button>").join("")}</div>
-${locked ? '<div class="note"><b>' + (ok(s, i) ? "Chính xác" : selected == null ? "Bỏ trống" : "Chưa đúng") + " · Đáp án " + abc[orders[i].indexOf(0)] + "</b><br>" + q.ex + "</div>" : '<div id="hint" class="note" hidden>' + tips[q.t] + "</div>"}
+${locked ? '<div class="note"><b>' + (ok(s, i) ? "Chính xác" : selected == null ? "Bỏ trống" : "Chưa đúng") + " · Đáp án " + abc[orders[i].indexOf(0)] + "</b>" + explanation(q, list[i]) + "</div>" : hintMarkup(q, list[i])}
 <div class="row foot">${strict ? "<small>Chỉ được đi tiếp</small>" : !test && !locked ? btn("toggleHint()", I("bulb") + "Gợi ý", "flat blue") : '<button class="flat" ' + (!i ? "disabled" : "") + ' onclick="go(s.i-1)">← Câu trước</button>'}
 ${!test && !locked ? '<button class="primary" onclick="check()" ' + (selected == null ? "disabled" : "") + ">Kiểm tra " + I("check") + "</button>" : btn("next()", i < n - 1 ? (test && !locked && selected == null ? "Bỏ qua" : "Câu tiếp") + I("arrow") : finished ? "Kết quả" : test ? "Nộp bài" : "Tiếp tục", "primary")}</div></article>
 <div><aside><div class="row"><h3>${finished ? "Kết quả" : test ? "Tiến độ thi thử" : "Tiến độ luyện tập"}</h3><b class="blue">${finished ? count(s) : total}/${n}</b></div>
 <div class="track"><div style="width:${(100 * (finished ? count(s) : total)) / n}%"></div></div>
 <div class="grid">${list.map((_, j) => (strict ? '<button disabled class="' + (i === j ? "current" : j < i ? (ans[j] == null ? "missed" : "sent") : "") + '">' + (j + 1) + "</button>" : btn("go(" + j + ")", j + 1, status(j) + (i === j ? " current" : "") + (flags[j] ? " marked" : "")))).join("")}</div>
 <div class="row muted">${test && !finished ? "Còn " + (n - total) + " câu trống" : '<span><i class="dot" style="background:#13ae83"></i>Đúng ' + count(s) + '</span><span><i class="dot" style="background:#ef6b66"></i>Sai ' + (Object.keys(done).filter((k) => ans[k] != null).length - list.filter((_, j) => done[j] && ok(s, j)).length) + "</span>"}${finished ? "<span>Bỏ trống " + (n - Object.keys(ans).length) + "</span>" : strict ? "<span>Bỏ qua " + list.slice(0, i).filter((_, j) => ans[j] == null).length + "</span>" : '<span><i class="dot" style="background:#efa21a"></i>Đánh dấu ' + Object.values(flags).filter(Boolean).length + "</span>"}</div>
-<div class="foot">${strict ? "<small>Chọn A–D rồi nhấn Enter để tiếp tục. Câu đã bỏ qua được 0 điểm.</small>" : btn(finished ? "results()" : "submitTest()", finished ? "Xem kết quả" : test ? "Nộp bài" : "Kết thúc luyện tập", "full")}</div></aside>
+<div class="foot">${strict ? "<small>Chọn đáp án rồi nhấn Enter để tiếp tục. Câu đã bỏ qua được 0 điểm.</small>" : btn(finished ? "results()" : "submitTest()", finished ? "Xem kết quả" : test ? "Nộp bài" : "Kết thúc luyện tập", "full")}</div></aside>
 <div class="pace">${I("clock")}<div><b>12 giây mỗi câu</b><br><small>Nhịp trung bình cho 50 câu trong 10 phút.</small></div></div></div></div>
 <footer>${btn("sources()", "Thông tin bài thi & nguồn tham khảo", "flat")}${saved ? "" : "<p>Trình duyệt đang chặn lưu tiến độ.</p>"}</footer>`;
+  vPaint();
   restoreView(before);
   tick();
 }
-function submitTest() {
-  if (live() && s.i < s.list.length - 1) return;
-  let left = s.list.length - Object.keys(s.ans).length;
-  pop(
-    ctx.full ? "Nộp phần " + (ctx.i + 1) + " / 4?" : "Nộp bài?",
-    "<p>" +
-      (live() && s.ans[s.i] == null
-        ? "Câu cuối chưa có đáp án. Nếu nộp, bạn sẽ không thể quay lại và câu này được 0 điểm. "
-        : "") +
-      (left
-        ? "Bạn còn " + left + " câu chưa trả lời. Câu bỏ trống được tính là sai."
-        : "Bạn đã trả lời tất cả các câu.") +
-      "</p>" +
-      reviewActions() +
-      btn(
-        "finish()",
-        ctx.full ? (ctx.i < 3 ? "Nộp và chuyển phần" : "Nộp và xem tổng kết") : "Nộp và xem kết quả",
-        "primary full",
-      ),
-  );
-}
+
 function finish() {
   if (s.finished) return;
   s.list.forEach((_, j) => (s.done[j] = true));
+  vMeasure();
   s.finished = Date.now();
   logs.unshift(JSON.parse(JSON.stringify(s)));
   logs.length = Math.min(30, logs.length);
@@ -269,29 +210,20 @@ function results() {
       (wrong - skip) +
       " câu sai · " +
       skip +
-      " câu bỏ trống. Đây là điểm luyện tập, không quy đổi sang bách phân vị.</p><table><tr><th>Quy luật</th><th>Đúng / Tổng</th></tr>" +
-      names
-        .map((name, t) => {
-          let ids = range(n).filter((i) => Math.floor(s.list[i] / 25) === t);
-          return ids.length
-            ? "<tr><td>" +
-                name +
-                "</td><td>" +
-                ids.filter((i) => ok(s, i)).length +
-                " / " +
-                ids.length +
-                "</td></tr>"
-            : "";
-        })
-        .join("") +
-      "</table><p>Chọn số câu trong bảng bên cạnh để xem lời giải.</p>" +
+      " câu bỏ trống. Đây là điểm luyện tập, không quy đổi sang bách phân vị.</p>" +
+      vResults() +
+      "<p>Chọn số câu trong bảng bên cạnh để xem lời giải.</p>" +
       (wrong
         ? btn(
             "start(false,s.f,s.list.filter((_,i)=>!ok(s,i)))",
             "Ôn lại " + wrong + " câu sai và bỏ trống",
             "primary full",
           )
-        : btn("setup(s.test,s.f<5?s.f+1:0,s.strict)", "Chọn bộ tiếp theo", "primary full")),
+        : btn(
+            "setup(s.test,s.f>=101&&s.f<110?s.f+1:s.f<5?s.f+1:s.f>=100?100:0,s.strict)",
+            "Chọn bộ tiếp theo",
+            "primary full",
+          )),
   );
 }
 function hist() {
@@ -339,7 +271,7 @@ function review(j) {
           ')"><summary>Câu ' +
           (i + 1) +
           " · " +
-          names[Math.floor(id / 25)] +
+          (id >= 250 ? courseInfo.groups[make(id).g] : names[Math.floor(id / 25)]) +
           " · " +
           (ok(a, i) ? "Đúng" : a.ans[i] == null ? "Trống" : "Sai") +
           "</summary><div></div></details>",
@@ -370,8 +302,8 @@ function detail(el, j, i) {
     ". Đáp án " +
     abc[a.orders[i].indexOf(0)] +
     ". " +
-    q.ex +
-    "</p>";
+    "</p>" +
+    explanation(q, a.list[i], a, i);
 }
 function book() {
   pop(
@@ -383,7 +315,7 @@ function book() {
 function sources() {
   pop(
     "Abstract Reasoning",
-    '<p><a target="_blank" href="https://www.testgorilla.com/blog/intro-testgorilla-abstract-reasoning-test/">TestGorilla</a> mô tả bài chọn hình tiếp theo gồm 50 câu trong 10 phút. Họ so sánh kết quả với nhóm thí sinh khác nên số câu đúng ở đây không dự đoán được thứ hạng.</p><p>Forma tự biên soạn 250 chuỗi từ 10 nhóm quy luật. Độ khó và thao tác chuyển câu là thiết kế luyện tập.</p><p>Bộ 1–5 không trùng chuỗi. Trộn đề lấy 5 câu mỗi nhóm. Đề nâng cao lấy 50 câu từ 6 nhóm phức tạp hơn. Thử thách không cho quay lại câu trước. Thi thử cho phép quay lại.</p>',
+    '<p><a target="_blank" href="https://www.testgorilla.com/blog/intro-testgorilla-abstract-reasoning-test/">TestGorilla</a> mô tả bài chọn hình tiếp theo gồm 50 câu trong 10 phút. Họ so sánh kết quả với nhóm thí sinh khác nên số câu đúng ở đây không dự đoán được thứ hạng.</p><p>Cơ bản dành cho luyện tập. Nâng cao gồm 10 bộ đề. Thi thử cho phép quay lại và chỉnh sửa. Thử thách khóa đáp án khi chuyển câu. Các nhóm kỹ năng và lời giải phục vụ việc tự ôn.</p>',
   );
 }
 document.addEventListener("keydown", (e) => {
@@ -399,7 +331,10 @@ document.addEventListener("keydown", (e) => {
 });
 if (ctx.full || ctx.review) document.body.classList.add("combined");
 if (ctx.review) document.body.classList.add("readonly");
-if (ctx.review) {
+if (ctx.launch) {
+  const { mode, f } = ctx.launch;
+  start(!!mode, f, null, mode === 2);
+} else if (ctx.review) {
   render();
   alignEntry();
 } else if (ctx.full) {

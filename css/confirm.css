@@ -1,0 +1,72 @@
+dialog#modal:has(.decision) {
+  width: min(500px, calc(100% - 28px));
+  max-width: none;
+  padding: clamp(16px, 4vw, 24px);
+}
+#modal:has(.decision) > .row > :last-child {
+  flex-shrink: 0;
+}
+.decision p {
+  line-height: 1.65;
+  margin: 14px 0;
+}
+.decision strong {
+  color: var(--ink, inherit);
+}
+.decision-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+#modal .decision-buttons button {
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 10px 6px;
+  text-align: center;
+  line-height: 1.4;
+  font-size: 14px;
+  white-space: nowrap;
+}
+#modal .decision-buttons button:not(.primary) {
+  border: 1px solid var(--border, var(--line));
+}
+#modal .decision-buttons button:focus-visible {
+  outline: 2px solid var(--accent, var(--blue));
+  outline-offset: 3px;
+}
+.decision .reviewActions button {
+  flex: 1 1 auto;
+}
+.pk .pk-bottom:has(.decision-buttons) {
+  display: block;
+}
+.pk-bottom .decision-buttons {
+  margin-top: 10px;
+  gap: 8px;
+}
+#modal .pk-bottom .decision-buttons button:not(.primary) {
+  border-color: var(--edge-p);
+  background: var(--paper-p);
+  color: var(--ink-p);
+}
+#modal .pk-bottom .decision-buttons .primary {
+  background: var(--accent-p);
+  color: var(--paper-p);
+}
+@media (max-width: 440px) {
+  #modal .decision-buttons {
+    gap: 8px;
+  }
+  #modal .decision-buttons button {
+    font-size: 13px;
+    padding-inline: 3px;
+  }
+}
+@media (max-width: 365px) {
+  #modal .decision-buttons {
+    grid-template-columns: 1fr;
+  }
+}

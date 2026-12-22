@@ -1,0 +1,210 @@
+.mmf button.reportLink {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 12px 0 0;
+  padding: 6px 0;
+  min-height: 36px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mm-accent);
+  border: 0;
+  background: transparent;
+}
+.mmf button.reportLink:hover {
+  text-decoration: underline;
+}
+.reportLink svg,
+#reportDialog svg {
+  width: 17px;
+  height: 17px;
+}
+#reportDialog {
+  --rp-text: #152846;
+  --rp-muted: #526582;
+  --rp-edge: #dbe4ef;
+  --rp-paper: white;
+  width: min(478px, 94vw);
+  max-height: 94dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: clamp(16px, 4vw, 26px);
+  border: 1px solid var(--rp-edge);
+  border-radius: 20px;
+  color: var(--rp-text);
+  background: var(--rp-paper);
+  font-size: 15px;
+  text-align: left;
+}
+.dark #reportDialog {
+  --rp-text: #f1f5ff;
+  --rp-paper: #192339;
+  --rp-edge: #41516b;
+  --rp-muted: #c0cde2;
+  color-scheme: dark;
+}
+#reportDialog::backdrop {
+  background: #10233f75;
+  backdrop-filter: blur(3px);
+}
+#reportDialog .rpHead,
+#reportDialog .rpInfo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+}
+#reportDialog .rpHead div {
+  flex: 1;
+}
+#reportDialog h2 {
+  font-size: 21px;
+  line-height: 1.25;
+  margin: 0 0 4px;
+  color: inherit;
+}
+#reportDialog small {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--rp-muted);
+}
+#reportDialog .rpHead button {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--rp-edge);
+}
+#reportDialog fieldset {
+  padding: 8px 0 0;
+  border: 0;
+  border-top: 1px solid var(--rp-edge);
+  margin: 20px 0 14px;
+  min-width: 0;
+}
+#reportDialog legend,
+#reportDialog label[for] {
+  font-weight: 700;
+  padding: 0;
+}
+#reportDialog legend {
+  float: left;
+  margin: 7px 0 8px;
+  width: 100%;
+}
+#reportDialog fieldset label {
+  clear: both;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  cursor: pointer;
+  padding: 8px 9px;
+  border-radius: 10px;
+  min-height: 39px;
+  font-weight: 500;
+}
+#reportDialog fieldset label:hover,
+#reportDialog label:has(:checked) {
+  background: color-mix(in srgb, var(--blue) 12%, transparent);
+}
+#reportDialog input[type="radio"] {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  margin: 0;
+  accent-color: var(--blue);
+}
+#reportDialog textarea {
+  display: block;
+  width: 100%;
+  height: 90px;
+  resize: vertical;
+  border: 1px solid var(--rp-edge);
+  border-radius: 12px;
+  padding: 12px;
+  margin: 8px 0;
+  font: inherit;
+  font-size: 16px;
+  background: var(--rp-paper);
+  color: inherit;
+}
+#reportDialog textarea:focus {
+  outline: 2px solid var(--blue);
+}
+#reportDialog .rpInfo {
+  align-items: start;
+}
+#reportDialog .rpActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 18px;
+}
+#reportDialog .rpActions button {
+  padding: 10px 4px;
+  min-height: 46px;
+  white-space: nowrap;
+  justify-content: center;
+}
+#reportDialog .rpActions .primary,
+.rpToast {
+  color: white;
+  background: var(--blue);
+  border-color: var(--blue);
+}
+.rpStatus:not(:empty) {
+  font-size: 14px;
+  margin-top: 12px;
+  font-weight: 600;
+}
+.rpToast {
+  position: fixed;
+  z-index: 100;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 90vw;
+  border-radius: 14px;
+  padding: 12px 18px;
+  box-shadow: 0 5px 28px #14223726;
+  font-size: 14px;
+  font-weight: 600;
+}
+@media (max-width: 365px) {
+  #reportDialog .rpHead img {
+    display: none;
+  }
+  #reportDialog .rpHead {
+    gap: 5px;
+  }
+}
+@media (max-width: 380px) {
+  #reportDialog {
+    padding: 14px;
+  }
+  #reportDialog .rpHead img {
+    display: none;
+  }
+  #reportDialog .rpHead small {
+    font-size: 12px;
+  }
+  #reportDialog fieldset {
+    margin: 12px 0 10px;
+    padding: 0;
+  }
+  #reportDialog fieldset label {
+    padding: 6px 2px;
+    min-height: 36px;
+    font-size: 14px;
+    gap: 7px;
+  }
+  #reportDialog textarea {
+    height: 68px;
+  }
+  #reportDialog .rpActions {
+    margin-top: 10px;
+  }
+}

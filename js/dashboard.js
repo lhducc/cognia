@@ -70,15 +70,15 @@ function home(study) {
       study ? "THƯ VIỆN CÂU HỎI" : "COGNIA — THINK BETTER. PRACTICE SMARTER.",
       study ? "Luyện theo kỹ năng" : n ? "Chào mừng bạn trở lại!" : "Luyện tư duy, tự tin ứng tuyển.",
       study
-        ? "Chọn một học phần hoặc ôn lại những câu đã trả lời sai và bỏ trống."
+        ? "Chọn Cơ bản để làm quen từng dạng hoặc Nâng cao để luyện tốc độ và thi thử."
         : "Hôm nay bạn muốn rèn luyện kỹ năng nào?",
       '<div class="line progress"><div class="ring" style="--p:' +
-        pct(n, 760) +
+        pct(n, 1690) +
         '%"><b>' +
-        pct(n, 760) +
+        pct(n, 1690) +
         "%</b></div><div><strong>" +
         n +
-        " / 760</strong><br><small>Câu đã làm</small></div></div>",
+        " / 1.690</strong><br><small>Câu đã làm</small></div></div>",
     ) +
     '<div class="grid">' +
     mods
@@ -87,9 +87,8 @@ function home(study) {
         return (
           '<div><a class="card" style="--c:' +
           color(i) +
-          '" href="#m' +
+          '" href="#learn' +
           i +
-          (d.state?.finished ? "-0" : "") +
           '">' +
           paint(i) +
           '<div class="line">' +
@@ -100,7 +99,7 @@ function home(study) {
           m.title +
           '</small></div></div><div class="meta">' +
           m.n +
-          " câu hỏi<i></i>5 bộ đề<i></i>" +
+          " câu hỏi<i></i>10 bộ đề<i></i>" +
           m.len +
           " câu / " +
           m.min +
@@ -111,7 +110,7 @@ function home(study) {
           " / " +
           m.n +
           ' câu đã làm</small><span class="cta">' +
-          (d.active ? "Tiếp tục" : d.done ? "Luyện thêm" : "Bắt đầu luyện") +
+          (d.active ? "Đang luyện" : d.done ? "Luyện thêm" : "Bắt đầu luyện") +
           ic("right") +
           "</span></div></a>" +
           (study
@@ -137,34 +136,11 @@ function identity(i) {
   return '<div class="identity">' + mods[i].logo + "<strong>" + mods[i].name + "</strong></div>";
 }
 function openMode(i) {
-  pop(
-    mods[i].name,
-    "<p>Chọn bộ đề và chế độ trong " +
-      mods[i].name +
-      ". Bạn có thể tiếp tục bài đang làm hoặc bắt đầu lượt mới.</p>" +
-      ["Luyện tập", "Thi thử", "Thử thách"]
-        .map(
-          (t, j) =>
-            '<button class="wide" style="margin-top:8px" onclick="goto(\'m' +
-            i +
-            "-" +
-            j +
-            "')\">" +
-            t +
-            "</button>",
-        )
-        .join(""),
-  );
+  goto("learn" + i);
 }
 function retry(i) {
-  pop(
-    "Ôn lại " + info(i).miss.length + " câu",
-    "<p>Lượt ôn này sẽ thay thế bài đang làm trong " +
-      mods[i].name +
-      '. Lịch sử đã nộp được giữ nguyên.</p><button class="primary" onclick="goto(\'redo' +
-      i +
-      "')\">Bắt đầu ôn lại</button>",
-  );
+  const count = info(i).miss.length;
+  if (count) confirmReplacement(i, "Ôn lại " + count + " câu?", "Bắt đầu ôn lại", () => goto("redo" + i));
 }
 function goto(id) {
   modal.close();
@@ -187,7 +163,7 @@ function stats() {
     ) +
     '<div class="trio">' +
     [
-      ["Câu đã làm", n + " / 760"],
+      ["Câu đã làm", n + " / 1.690"],
       ["Đã nộp", logs.length + " lượt"],
       ["Độ chính xác", b ? pct(a, b) + "%" : "—"],
     ]
@@ -221,6 +197,7 @@ function stats() {
       )
       .join("") +
     "</div>" +
+    weakPanel() +
     pastRuns() +
     '<div class="panel"><h2>Lịch sử học phần</h2>' +
     (logs.length
@@ -236,11 +213,13 @@ function stats() {
                 ? "Tổng hợp"
                 : s.retry
                   ? "Ôn lại"
-                  : s.strict
-                    ? "Thử thách"
-                    : isTest(s)
-                      ? "Thi thử"
-                      : "Luyện tập") +
+                  : s.speed
+                    ? "Luyện tốc độ"
+                    : s.strict
+                      ? "Thử thách"
+                      : isTest(s)
+                        ? "Thi thử"
+                        : "Luyện tập") +
               '</small><strong class="result-score"><span>' +
               score(s) +
               "</span><span>/</span><span>" +

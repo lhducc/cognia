@@ -1,23 +1,30 @@
 # Cognia — Think better. Practice smarter.
 
-Trang luyện tư duy bằng tiếng Việt với câu hỏi tiếng Anh. Bốn học phần gồm Numera (200 câu), Forma (250), Verba (150) và Prisma (160).
+[Luyện tập miễn phí trên Cognia](https://cognia-bgz.pages.dev/)
 
-## Chạy và chia sẻ
+Cognia giúp bạn làm quen với bài đánh giá tư duy trước khi ứng tuyển. Bạn có thể luyện từng dạng câu hỏi bằng tiếng Anh, đọc gợi ý và lời giải bằng tiếng Việt, rồi thử sức với đồng hồ đếm ngược. Không cần tạo tài khoản.
 
-Mở index.html trong Chrome để dùng thử. Giữ nguyên các thư mục bên cạnh. Để thử qua HTTP, chạy `python -m http.server 8080 --bind 127.0.0.1` từ thư mục này rồi mở http://127.0.0.1:8080.
+## 1.690 câu hỏi trong 4 học phần
 
-Cognia là website tĩnh. Khi đưa lên Cloudflare Pages, dùng thư mục chứa index.html làm thư mục xuất bản, bỏ trống lệnh build. Nếu dùng ZIP, index.html nằm ngay ở gốc tệp. Không cần cài thư viện hay thiết lập máy chủ ứng dụng.
+| Học phần | Kỹ năng | Cơ bản | Nâng cao | Thời lượng mỗi đề |
+| --- | --- | ---: | ---: | --- |
+| Numera | Numerical Reasoning | 200 | 120 | 12 câu · 10 phút |
+| Forma | Abstract Reasoning | 250 | 500 | 50 câu · 10 phút |
+| Verba | Verbal Reasoning | 150 | 150 | 15 câu · 10 phút |
+| Prisma | Critical Thinking | 160 | 160 | 16 câu · 12 phút |
 
-## Cấu trúc
+Mỗi học phần có 10 bộ đề nâng cao và tùy chọn trộn đề. Bài tổng hợp gồm 93 câu trong 42 phút.
 
-- index.html là trang chính. js/app.js quản lý điều hướng và giao diện sáng tối.
-- js/catalog.js mô tả học phần. js/module-shell.js nạp mã và dữ liệu của học phần được chọn trong iframe riêng.
-- js/dashboard.js và js/assessment.js quản lý trang tổng quan, lịch sử và thi tổng hợp.
-- js/question-ux.js và js/timer.js xử lý điều hướng câu hỏi và đếm giờ.
-- data/ chứa câu hỏi và quy tắc sinh đề. Giữ nguyên mã câu cũ để lịch sử còn khớp. Với Forma, kiểm tra cả hình và đáp án khi sửa quy luật.
-- modules/ chứa app.js và style.css riêng cho từng học phần. css/ chứa các kiểu dùng chung.
-- assets/ chứa logo, phông chữ và giấy phép phông chữ.
+## Chọn cách luyện
 
-## Tiến độ
+- **Luyện tập** cho phép bạn học từng dạng theo cấp độ. Khi bí, hãy mở Gợi ý. Sau khi kiểm tra đáp án, bạn có thể đọc Giải thích nhanh hoặc mở Hiểu sâu hơn để xem từng bước.
+- **Thi thử** dùng câu hỏi nâng cao và giới hạn thời gian. Bạn có thể quay lại chỉnh đáp án trước khi nộp.
+- **Thử thách** khóa câu đã đi qua, kể cả khi bạn bỏ trống.
 
-js/storage.js dùng IndexedDB của trình duyệt. Lịch sử không đồng bộ giữa các thiết bị, hồ sơ trình duyệt hoặc tên miền. Khi chuyển từ tệp cục bộ sang web, lịch sử cũ vẫn thuộc môi trường cũ. Xóa dữ liệu trang có thể xóa tiến độ.
+Tiến độ và lịch sử được lưu trong trình duyệt trên thiết bị bạn dùng. Nếu xóa dữ liệu trang, bạn sẽ mất lịch sử đã lưu.
+
+## Góp ý về câu hỏi
+
+Khi xem lời giải, chọn **Báo lỗi câu hỏi** và đánh dấu vấn đề bạn gặp. Cognia tự đính kèm mã câu và thông tin đáp án để người quản lý có thể kiểm tra mà bạn không cần chụp màn hình. Góp ý được lưu trong bảng tính riêng của dự án. Bạn đừng gửi thông tin cá nhân nhé.
+
+Cognia là dự án cá nhân độc lập. Kết quả luyện tập chỉ dùng để tự đánh giá. TestGorilla và các đơn vị tuyển dụng không bảo trợ hay xác nhận nội dung của dự án.

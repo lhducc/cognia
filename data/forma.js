@@ -72,8 +72,9 @@ const icons3 = [
   path("M-9 -9H9V9H-9Z", teal),
   path("M0 -11L11 9H-11Z", "white", ink),
 ];
-const abc = "ABCD";
+const abc = "ABCDE";
 function make(id) {
+  if(id>=250)return advanced[id-250];
   let t = Math.floor(id / 25),
     j = id % 25,
     a = j % 5,
