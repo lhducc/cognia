@@ -15,32 +15,6 @@
 
 **Cognia** giúp bạn làm quen với bài đánh giá tư duy khi ứng tuyển. Đề bài bằng tiếng Anh, gợi ý và lời giải bằng tiếng Việt. Bạn có thể luyện miễn phí ngay trên trình duyệt mà không cần tạo tài khoản.
 
-## Bạn có nhận ra quy luật trên ảnh bìa?
-
-Thử một câu theo kiểu **Forma**. Mỗi lượt, cả bốn biểu tượng cùng dịch chuyển một góc theo chiều kim đồng hồ.
-
-> The blue icon starts in the top-left corner. Where will it be after 17 moves?
->
-> **A.** Top left　 **B.** Top right　 **C.** Bottom right　 **D.** Bottom left
-
-<details>
-<summary>Gợi ý</summary>
-
-Sau bao nhiêu lượt thì biểu tượng màu xanh dương quay về góc ban đầu?
-
-</details>
-
-<details>
-<summary>Xem đáp án và cách suy luận</summary>
-
-**B. Top right** — góc trên bên phải.
-
-Sau 4 lượt, biểu tượng đi hết một vòng. Sau 16 lượt, nó đã đi đúng 4 vòng và trở về góc trên bên trái. Lượt thứ 17 đưa nó sang góc trên bên phải.
-
-Nếu đề đổi thành 101 lượt, bạn vẫn chỉ cần xét số dư khi chia cho 4. Cả 17 và 101 đều dư 1, nên đáp án giống nhau.
-
-</details>
-
 ## Bạn muốn luyện kỹ năng nào?
 
 Chọn một học phần để mở danh sách dạng bài. Mỗi học phần có 10 bộ đề nâng cao và tùy chọn trộn đề.
