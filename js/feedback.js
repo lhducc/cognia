@@ -61,6 +61,32 @@ document.addEventListener("click", (e) => {
   note.oninput = () => (d.querySelector("#rpCount").textContent = note.value.length + "/500");
   d.querySelectorAll("[data-dismiss]").forEach((b) => (b.onclick = () => d.close()));
   d.showModal();
+  d.scrollTop = 0;
+  function showThanks() {
+    const height = d.offsetHeight;
+    const next = ctx.review || s.finished || modal.open ? "Tiếp tục xem lại" : "Tiếp tục luyện tập";
+    d.innerHTML = `<section class="rpThanks">
+      <div class="rpMark">${I("check")}</div>
+      <h2 id="reportTitle" tabindex="-1" aria-describedby="rpReceipt">Cảm ơn bạn đã góp ý!</h2>
+      <p id="rpReceipt">Cognia đã ghi nhận góp ý của bạn cho câu hỏi <strong>${code}</strong>.</p>
+      <button type="button" class="primary">${next}</button>
+    </section>`;
+    d.scrollTop = 0;
+    const panel = d.firstElementChild;
+    panel.querySelector("button").onclick = () => d.close();
+    panel.querySelector("h2").focus({ preventScroll: true });
+    const timer = setTimeout(() => {
+      if (panel.isConnected && d.open) d.close();
+    }, 2500);
+    d.addEventListener("close", () => clearTimeout(timer), { once: true });
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const shrink = d.animate([{ height: height + "px" }, { height: d.offsetHeight + "px" }], {
+        duration: 270,
+        easing: "cubic-bezier(.2,.8,.25,1)",
+      });
+      d.addEventListener("close", () => shrink.cancel(), { once: true });
+    }
+  }
   let busy = false;
   d.oncancel = (e) => {
     if (busy) e.preventDefault();
@@ -81,10 +107,14 @@ document.addEventListener("click", (e) => {
       return;
     }
     busy = true;
-    const toggle = (state) =>
-      form.querySelectorAll("button,input,textarea").forEach((el) => (el.disabled = state));
+    const toggle = (state) => {
+      form.setAttribute("aria-busy", String(state));
+      form.querySelector("fieldset").inert = state;
+      note.readOnly = state;
+      form.querySelectorAll("button").forEach((el) => (el.disabled = state));
+    };
     toggle(true);
-    send.textContent = "Đang gửi…";
+    send.innerHTML = '<span class="rpSpinner" aria-hidden="true"></span>Đang gửi…';
     status.textContent = "";
     try {
       if (!["http:", "https:"].includes(parent.location.protocol)) throw Error();
@@ -96,21 +126,17 @@ document.addEventListener("click", (e) => {
       });
       if (!response.ok || (await response.json()).ok !== true) throw Error();
       entry.sent = true;
-      d.close();
-      const toast = document.createElement("div");
-      toast.className = "rpToast";
-      toast.setAttribute("role", "status");
-      toast.textContent = "Đã gửi góp ý. Cảm ơn bạn đã giúp Cognia!";
-      (modal.open ? modal : document.body).append(toast);
-      setTimeout(() => toast.remove(), 3500);
     } catch {
-      status.textContent =
-        "Chưa thể xác nhận góp ý đã được lưu. Bạn vẫn có thể gửi lại khi kết nối được với hệ thống.";
+      status.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 4v-.1"/></svg>
+        <div><strong>Chưa xác nhận được góp ý</strong><br>Nội dung vẫn còn. Bạn thử gửi lại nhé.</div>`;
       send.textContent = "Gửi lại";
       toggle(false);
-      send.focus();
+      send.focus({ preventScroll: true });
+      d.scrollTop = d.scrollHeight;
+      return;
     } finally {
       busy = false;
     }
+    showThanks();
   };
 });

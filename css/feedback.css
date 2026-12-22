@@ -148,30 +148,123 @@
   white-space: nowrap;
   justify-content: center;
 }
-#reportDialog .rpActions .primary,
-.rpToast {
+#reportDialog .primary {
   color: white;
   background: var(--blue);
   border-color: var(--blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+#reportDialog [aria-busy="true"] [data-dismiss] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+#reportDialog [aria-busy="true"] .primary {
+  opacity: 1;
+  cursor: progress;
+}
+.rpSpinner {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  border: 2px solid #ffffff50;
+  border-top-color: white;
+  animation: rpSpin 0.75s linear infinite;
+}
+@keyframes rpSpin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 .rpStatus:not(:empty) {
   font-size: 14px;
-  margin-top: 12px;
-  font-weight: 600;
+  line-height: 1.5;
+  margin-top: 14px;
+  padding: 12px 14px;
+  color: var(--rp-text);
+  background: color-mix(in srgb, var(--blue) 8%, var(--rp-paper));
+  border-radius: 12px;
 }
-.rpToast {
-  position: fixed;
-  z-index: 100;
-  bottom: 22px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: max-content;
-  max-width: 90vw;
-  border-radius: 14px;
-  padding: 12px 18px;
-  box-shadow: 0 5px 28px #14223726;
-  font-size: 14px;
-  font-weight: 600;
+#reportDialog .rpStatus:has(svg) {
+  display: flex;
+  gap: 9px;
+  background: #ffab231a;
+}
+#reportDialog .rpStatus svg {
+  flex: none;
+  color: #ac5405;
+  width: 20px;
+  height: 20px;
+}
+.dark #reportDialog .rpStatus svg {
+  color: #ffc47a;
+}
+.rpThanks {
+  text-align: center;
+  padding: 6px 0 0;
+  animation: rpShow 0.28s ease-out;
+}
+.rpMark {
+  margin: 6px auto 26px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: white;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 0 9px color-mix(in srgb, var(--blue) 11%, transparent);
+}
+#reportDialog .rpMark svg {
+  width: 32px;
+  height: 32px;
+}
+.rpMark path {
+  stroke-dasharray: 32;
+  animation: rpCheck 0.45s 0.12s ease-out backwards;
+}
+#reportDialog .rpThanks h2 {
+  outline: none;
+  text-wrap: balance;
+}
+#reportDialog .rpThanks p {
+  margin: 10px auto 22px;
+  max-width: 330px;
+  color: var(--rp-muted);
+  line-height: 1.6;
+  font-size: 15px;
+  text-wrap: balance;
+}
+.rpThanks strong {
+  white-space: nowrap;
+  color: var(--rp-text);
+}
+.rpThanks button {
+  width: 100%;
+  min-height: 46px;
+}
+@keyframes rpCheck {
+  from {
+    stroke-dashoffset: 32;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes rpShow {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rpThanks,
+  .rpMark path,
+  .rpSpinner {
+    animation: none;
+  }
 }
 @media (max-width: 365px) {
   #reportDialog .rpHead img {
@@ -200,6 +293,13 @@
     min-height: 36px;
     font-size: 14px;
     gap: 7px;
+  }
+  #reportDialog .rpStatus:has(svg) {
+    margin-top: 8px;
+    padding: 8px;
+    font-size: 13px;
+    line-height: 1.4;
+    gap: 6px;
   }
   #reportDialog textarea {
     height: 68px;
