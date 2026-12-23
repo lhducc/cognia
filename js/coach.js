@@ -11,7 +11,9 @@ function compareRows(...rows) {
   return (
     '<div class="reasonRows">' +
     rows
-      .map(([k, v]) => "<div><strong>" + safeText(k) + "</strong><span>" + safeText(v) + "</span></div>")
+      .map(
+        ([k, v]) => "<div><strong>" + safeText(k) + "</strong><span>" + safeText(v) + "</span></div>",
+      )
       .join("") +
     "</div>"
   );
@@ -20,8 +22,11 @@ function lesson(hint, quick, deep, visual = "") {
   return { hint, quick, deep, visual };
 }
 function coaching(q, id = q.id) {
-  const result = [numberLesson, figureLesson, wordLesson, logicLesson][ctx.i](q, id);
-  if (ctx.i === 3 && advancedLogicPrompts[id]) result.hint = advancedLogicPrompts[id];
+  if (ctx.i === 0) return numberLesson(q, id);
+  if (ctx.i === 1) return figureLesson(q, id);
+  if (ctx.i === 2) return wordLesson(q, id);
+  const result = logicLesson(q, id);
+  if (advancedLogicPrompts[id]) result.hint = advancedLogicPrompts[id];
   return result;
 }
 function explanation(q, id = q.id, attempt = s, position = attempt.i) {
@@ -29,7 +34,9 @@ function explanation(q, id = q.id, attempt = s, position = attempt.i) {
   return `<div class="mmf"><h4>Giải thích nhanh</h4><div>${safeText(quick)}</div><details class="deeper"><summary>Hiểu sâu hơn</summary><div class="inside">${deep
     .split("|")
     .map((line, i) => (i === 1 ? visual : "") + "<p>" + safeText(line) + "</p>")
-    .join("")}${deep.includes("|") ? "" : visual}</div></details>${reportLink(q,id,attempt,position)}</div>`;
+    .join(
+      "",
+    )}${deep.includes("|") ? "" : visual}</div></details>${reportLink(q, id, attempt, position)}</div>`;
 }
 const wordPrompts = `Cuộc bỏ phiếu sẽ diễn ra vào một ngày khác hay bị hủy hẳn?
 Hãy nghĩ đến những người đang làm ở đây. Công ty muốn họ ở lại hay muốn tuyển thêm người?
@@ -219,13 +226,35 @@ function wordLesson(q, id) {
       "Đâu là ví dụ cụ thể, đâu là tên gọi chung?",
       "Từ nào chỉ người làm nghề, từ nào chỉ thứ họ làm ra hoặc thường xử lý?",
     ];
+    const [left, right] = a.split(" : ");
+    const gloss = q.e.match(/Ở cặp đầu, (.*?)\. Với “.*?”, (.*?)\./);
+    const relation = (l, r) => l + " " + rule + " " + r;
+    const detail = [
+      "Hãy đọc hai từ trong cùng một tình huống. Khi chỉ thay cách gọi mà ý chính vẫn giữ nguyên, bạn đã tìm đúng quan hệ gần nghĩa.",
+      "Mỗi cặp diễn tả hai phía đối lập của cùng một đặc điểm. Đặc điểm ở cặp thứ hai có thể khác cặp đầu.",
+      "Thử chỉ vào vật lớn rồi tìm bộ phận nhỏ ở bên trong. Nếu đổi chỗ hai từ, bạn sẽ biến vật lớn thành một phần của vật nhỏ.",
+      "Hãy hình dung mình cầm vật ở bên trái để thực hiện việc ở bên phải. Một cặp đặt hành động trước dụng cụ sẽ đảo thứ tự.",
+      "Từ bên phải diễn tả mức độ mạnh hơn. Thử đi từ nhẹ đến mạnh ở cả hai cặp, kể cả khi chúng nói về hai cảm giác khác nhau.",
+      "Nếu cần ghi nhãn cho một ngăn chứa nhiều thứ cùng loại, từ bên phải là nhãn ngăn. Từ bên trái là một ví dụ cụ thể trong ngăn đó.",
+      id === 155
+        ? "Dược sĩ không nhất thiết sản xuất thuốc, cũng như nhà môi giới không tạo ra cổ phiếu. Họ giúp khách có được sản phẩm ấy."
+        : "Người đứng trước có thể tạo ra thứ đứng sau. Hãy phân biệt tác phẩm với dụng cụ người ấy dùng để làm việc.",
+    ][q.g];
+    const quick = gloss
+      ? relation(x, y) +
+        " (" +
+        gloss[1] +
+        "). Tương tự, " +
+        relation(left, right) +
+        " (" +
+        gloss[2] +
+        ")."
+      : q.e;
     return lesson(
-      "Đọc “" + q.q + "”. " + tests[q.g],
-      q.e,
-      "Giữ nguyên cách nối giữa hai từ rồi thử thay cả cặp bằng các lựa chọn.|Hãy đọc lại từ trái sang phải. Với cặp này, mối liên hệ cần giữ là “" +
-        rule +
-        "”.",
-      compareRows(["Cặp mẫu", x + " · " + y], ["Cặp phù hợp", a]),
+      "Với cặp “" + q.q + "”, " + tests[q.g].replace(/^./, (s) => s.toLowerCase()),
+      quick,
+      "Thử đọc hai cặp từ thành câu, giữ nguyên phần nối ở giữa.|" + detail,
+      compareRows(["Cặp mẫu", relation(x, y)], ["Cặp phù hợp", relation(left, right)]),
     );
   }
   if (q.t === 6 && q.g != null) {
@@ -244,78 +273,104 @@ function wordLesson(q, id) {
     };
     const readIndex = id - 175 - Math.floor((id - 165) / 15) * 8;
     const cue = direct[id] || readingPrompts[readIndex];
+    const passage = q.v
+      .split('<div class="passage">')
+      .pop()
+      .replace(/^<b>Text<\/b>/, "");
+    const excerpt = stripTags(passage);
+    const evidence =
+      id === 173
+        ? excerpt.split(". ").slice(0, 3).join(". ")
+        : excerpt.length <= 330
+          ? excerpt
+          : stripTags(witness);
     const verdict =
       a === "True"
-        ? "Bạn có thể diễn đạt lại ý này bằng những gì đoạn văn đã cho."
+        ? "Đoạn văn xác nhận điều này."
         : a === "False"
-          ? "Có một chi tiết trong bài khiến nhận định không thể đúng."
-          : "Thử hình dung cả hai khả năng, nhận định đúng hoặc sai. Khi cả hai vẫn phù hợp với đoạn văn, ta phải chọn “Cannot be determined”.";
+          ? "Có chi tiết bác bỏ nhận định."
+          : "Bài chưa đủ dữ kiện để kết luận.";
     return lesson(
       cue,
-      q.e,
-      "Đặt hai câu cạnh nhau. Hãy so cả thời điểm, số lượng và phạm vi mà mỗi câu nói tới.|" +
-        verdict +
-        " Nếu bài chỉ im lặng về một chi tiết thì riêng sự im lặng đó chưa đủ để chọn “False”.",
-      compareRows(["Trong bài", witness], ["Cần kiểm tra", bits]),
+      q.e
+        .replace("Nhận định diễn đạt đúng hệ quả này.", verdict)
+        .replace("Nhận định trái với thông tin này.", verdict),
+      "Đối chiếu nhận định với phần liên quan trong bài.|" + readingCheck(id, bits),
+      compareRows(["Bằng chứng", evidence], ["Nhận định", bits]),
     );
   }
-  const cue = id < 75 ? wordPrompts[id] : readingCues[id - 75];
+  const cue = id < 75 ? wordPrompts[id] : readingCues[id - 75],
+    check = wordInsights[id];
   if (q.t <= 2) {
-    const rewritten = v.replace(mark, a);
+    const opposite = q.t === 2;
+    const quick =
+      "“" +
+      a +
+      "” " +
+      (opposite ? "trái nghĩa" : "gần nghĩa") +
+      " với “" +
+      mark +
+      "” trong câu này. " +
+      q.e;
+    const replaced =
+      id === 4
+        ? "Everyone on the committee agreed on the decision."
+        : v.replace(mark, a).replace("a insignificant", "an insignificant");
     return lesson(
       cue,
-      q.e,
-      q.t === 1
-        ? "Đọc hai phiên bản và hình dung sự việc diễn ra trong mỗi câu.|Nếu người đọc vẫn hình dung cùng một việc, từ thay thế đã giữ đúng nghĩa trong ngữ cảnh này."
-        : "Giữ nguyên tình huống và thử đổi đúng một từ.|Đọc lại hai câu. Từ “" +
-            a +
-            "” khiến bạn hình dung trạng thái ngược với “" +
-            mark +
-            "”.",
-      compareRows(["Câu gốc", v], ["Thay từ", rewritten]),
+      quick,
+      (opposite
+        ? "Hình dung điều xảy ra trước và sau khi thay từ."
+        : "Thử đọc lại câu với cách nói thứ hai.") +
+        "|" +
+        check,
+      compareRows(["Câu gốc", v], [opposite ? "Nghĩa ngược lại" : "Cùng ý", replaced]),
     );
   }
-  const method = [
+  const focuses = [
     "",
     "",
     "",
-    "Nối hai từ đầu thành một câu ngắn. Dùng đúng câu đó cho cặp thứ hai.",
-    "Thử điền từ vào câu và đọc liền hai vế.",
-    "Đọc hai cách diễn đạt và kiểm tra xem có trường hợp nào được phép ở câu này mà bị loại ở câu kia không.",
-    "Đối chiếu nhận định với chi tiết trong bài.",
-    "Tách dữ kiện được nêu ra khỏi điều mình có thể đoán thêm.",
-    "Thử giả sử kết quả ngược lại và kiểm tra từng điều kiện.",
-    "Chọn một người hoặc một vật cụ thể rồi lần theo từng nhóm mà đối tượng ấy thuộc về.",
-    "Làm lần lượt từng thao tác trên giấy. Mỗi bước dùng kết quả vừa viết ở bước trước.",
-  ][q.t];
-  const example =
-    q.t === 3 ? v.replace("?", a) : q.t === 4 ? v.replace(/_+/, a) : q.t === 6 ? question : a;
-  const focus = q.t === 10 ? question : v;
-  const why = [
-    "",
-    "",
-    "",
-    "Đổi thứ tự hai từ có thể làm câu nối mất nghĩa, dù cả hai từ vẫn liên quan.",
-    "Hãy nhìn cả những từ đứng sát chỗ trống. Chúng cho biết lựa chọn có vừa nghĩa vừa đúng ngữ pháp hay không.",
-    "Chỉ cần thay đổi một chữ chỉ số lượng, thời hạn hoặc quyền hạn là câu mới có thể hứa nhiều hơn câu gốc.",
-    a === "Cannot Say"
-      ? "Để chọn False, bạn cần tìm được chi tiết bác bỏ nhận định. Ở đây vẫn còn thiếu dữ kiện để phân xử."
-      : a === "False"
-        ? "Thông tin đã cho và nhận định không thể cùng đúng. Vì vậy ta có đủ căn cứ để bác bỏ."
-        : "Dùng đúng dữ kiện đã nêu là đủ để xác nhận câu này.",
-    "Kiểm tra lại từng phần trong đáp án. Một chi tiết có vẻ hợp lý nhưng nằm ngoài bài vẫn cần bằng chứng.",
-    "Điều kiện chỉ cho phép suy theo chiều được viết. Hãy thử hỏi liệu kết quả còn có thể xảy ra bằng con đường khác không.",
-    "Đừng tự mở rộng điều đúng với một vài thành viên thành điều đúng với cả nhóm.",
-    "Nếu ra kết quả khác, hãy dò ngược từ bước cuối xem mình đã đổi thứ tự thao tác hay đổi cả phần cần giữ nguyên.",
-  ][q.t];
+    "So hai cặp từ theo cùng thứ tự.",
+    "Đọc cả câu sau khi điền từ và chú ý phần ngay sau chỗ trống.",
+    "Thử một trường hợp cụ thể xem hai câu có cho cùng kết quả không.",
+    "Đặt nhận định cạnh đoạn văn để kiểm tra từng chi tiết.",
+    "Giữ lại những gì đề cho phép khẳng định.",
+    "Đọc quy tắc trước, rồi xét đúng trường hợp trong đề.",
+    "Theo dõi cùng một người hoặc vật qua từng điều kiện.",
+    "Làm theo đúng thứ tự được giao và giữ lại kết quả sau mỗi bước.",
+  ];
+  const rows =
+    q.t === 3
+      ? [
+          ["Cặp mẫu", v.split(" :: ")[0]],
+          ["Cặp cần tìm", v.split(" :: ")[1].replace("?", a)],
+        ]
+      : q.t === 4
+        ? [["Điền từ", v.replace(/_+/, a)]]
+        : q.t === 6
+          ? [
+              ["Đoạn văn", v],
+              ["Nhận định", question.replace(/^Statement:\s*/, "")],
+            ]
+          : q.t === 10
+            ? [
+                ["Yêu cầu", v],
+                ["Đề hỏi", question],
+                ["Kết quả", a],
+              ]
+            : [
+                [q.t === 5 ? "Câu gốc" : "Đề cho", v],
+                [q.t === 5 ? "Cùng ý" : "Đề hỏi", q.t === 5 ? a : question],
+              ];
+  const direct = q.t === 3 || q.t === 4 ? "Chọn “" + a + "”. " : q.t === 6 ? a + ". " : "";
   return lesson(
     cue,
-    q.e,
-    method + "|" + why,
-    compareRows(
-      [q.t === 10 ? "Đầu vào" : "Đề cho", focus],
-      [q.t === 6 ? "Nhận định" : "Đối chiếu", example],
-    ),
+    id === 61
+      ? "Văn phòng đóng cửa cả ngày thứ Sáu. Vì thế “does not open” giữ đúng nghĩa, còn “closes early” vẫn cho phép mở cửa một lúc."
+      : direct + q.e,
+    focuses[q.t] + "|" + check,
+    compareRows(...rows),
   );
 }
 const reasoningCues =
@@ -456,113 +511,220 @@ function logicLesson(q, id) {
         ["Không có lỗi", "Phù hợp với việc chương trình vẫn chạy."],
       ),
     );
-  if (id < 20 || q.g === 0) {
-    const lines = facts.length ? facts : blocks.slice(0, 2);
-    const first = lines[0] || v.split(".")[0];
-    const cue = /Some/i.test(first)
-      ? "Chọn đúng một người thỏa câu này. Thông tin tiếp theo còn cho biết gì về người ấy?"
-      : /If /i.test(first)
-        ? "Nếu điều đứng trước dấu phẩy xảy ra thì bạn phải quan sát thấy điều gì?"
-        : "Hãy thử với một người hoặc một trường hợp cụ thể. Câu thứ hai có áp dụng được cho trường hợp bạn vừa chọn không?";
+  if (id < 20) {
+    const first = facts.find((x) => x.startsWith("Some ")) || facts[0];
+    const hint = first.startsWith("Some")
+      ? "Giữ nguyên một người mà câu này nhắc tới. Họ còn thuộc nhóm nào, hay bị loại khỏi nhóm nào?"
+      : "Thử theo một người từ nhóm đầu sang nhóm kế tiếp. Quy tắc nào áp dụng cho cả nhóm ấy?";
     return lesson(
-      first.startsWith("Either ")
-        ? "Xét hai khả năng trong câu “" + first + "” Quy tắc thứ hai loại được khả năng nào?"
-        : "Bắt đầu với “" + first + "” " + cue,
-      q.e,
-      "Thử lần lượt coi từng thông tin là một quy tắc bắt buộc. Khi đọc câu sau, giữ nguyên người hoặc sự việc đã chọn từ câu trước.|" +
-        (/Some /i.test(v)
-          ? "Chỉ cần một người thỏa điều kiện là đủ cho “some”. Muốn đổi thành “all”, bạn còn phải chứng minh với từng người khác."
-          : /If /i.test(v)
-            ? "Thử giữ nguyên điều kiện nhưng bỏ đi kết quả bắt buộc. Nếu cách đó mâu thuẫn với đề, bạn đã tìm được lý do để loại phương án ấy."
-            : "Thử thêm một người ngoài nhóm ban đầu. Nếu mọi quy tắc vẫn đúng thì không thể tự kết luận rằng ai có cùng đặc điểm cũng thuộc nhóm đó."),
-      compareRows(...lines.map((l, j) => ["Điều " + (j + 1), l]), ["Kết luận", a]),
+      "Bắt đầu với “" + first + "” " + hint,
+      logicChecks[id],
+      "Áp dụng từng điều cho cùng một người. Hãy để ý xem đề nói về cả nhóm hay chỉ một vài người.|" +
+        (/Some/.test(a)
+          ? "Chỉ cần tìm được một người thỏa câu kết luận. Người đó chưa chắc đại diện cho những người còn lại."
+          : "Nếu có ngoại lệ, người đó sẽ vi phạm ít nhất một trong các quy tắc trên. Hãy thử đi ngược từ kết luận để tìm xem quy tắc nào bị phá vỡ."),
+      compareRows(...facts.map((x, i) => ["Điều " + (i + 1), x]), ["Suy ra", a]),
     );
   }
-  if (id < 40)
+  if (id < 40) {
+    const chain = q.e.match(/Chuỗi suy ra là ([^.]+)/)[1].split(" → ");
+    const start = facts.at(-1);
+    const subject = start.toLowerCase().split(" ").slice(0, 2).join(" ");
+    const linked = facts.slice(0, -1).find((f) => f.toLowerCase().includes(subject)) || facts[0];
     return lesson(
-      "Bắt đầu từ “" +
-        facts.at(-1) +
-        "” Hãy thử nối với quy tắc “" +
-        facts[1] +
-        "” Bạn đang đọc theo chiều nào?",
-      q.e,
-      "Hãy đọc từ dữ kiện chắc chắn trước khi ghép các quy tắc. Nếu kết quả bắt buộc không xảy ra thì nguyên nhân đòi hỏi kết quả đó cũng không thể đã xảy ra.|Thử thay kết luận bằng điều ngược lại. Nếu bạn buộc phải phủ nhận một dữ kiện đã cho, cách thay ấy không thể đúng.",
-      compareRows(["Đã biết", facts.at(-1)], ["Cần kiểm tra", a]),
+      "Đề đã xác nhận “" +
+        start +
+        "” Thử đối chiếu với “" +
+        linked +
+        "” Bạn có thể đi xuôi theo quy tắc hay cần kiểm tra điều gì bị loại?",
+      logicChecks[id],
+      "Đọc từ sự việc đã biết rồi tìm từng hệ quả. Mỗi dòng bên dưới là một điều bạn đã có đủ căn cứ để ghi lại.|Bạn có thể đọc xuôi khi điều kiện đã xảy ra. Nếu đề cho biết kết quả bắt buộc đã không xảy ra, hãy đọc ngược để loại điều kiện dẫn đến kết quả ấy.",
+      compareRows(["Đã biết", start], ...chain.map((part, i) => ["Bước " + (i + 1), part])),
     );
+  }
   if (id < 60) {
-    const order = q.e.match(/là ([^.]*)/)?.[1];
-    const clues = v.split(". ").slice(1);
+    const order = q.e.match(/là ([^.]*)/)[1].split(" → ");
+    const clues = v
+      .split(". ")
+      .slice(1)
+      .map((c) => c.replace(/\.$/, ""));
+    const anchor =
+      clues.find((x) => x.includes("immediately")) ||
+      clues.find((x) => x.includes("exactly")) ||
+      clues[0];
+    const trace = clues.map((clue) => {
+      const names = order.filter((x) => clue.split(" ").includes(x));
+      return [clue, names.map((x) => x + " ở vị trí " + (order.indexOf(x) + 1)).join(", ")];
+    });
+    const position = order.indexOf(a);
     return lesson(
-      "Hãy đặt thử điều kiện “" +
-        (clues.find((x) => x.includes("immediately")) || clues[0]) +
-        "”. Giữ các vị trí còn lại trống để thử những điều kiện tiếp theo.",
-      q.e,
-      "Viết tên lên các mẩu giấy để có thể đổi chỗ. Nếu hai tên phải đứng sát nhau, hãy di chuyển cả cặp. Nếu chỉ yêu cầu đứng trước, vẫn có thể có tên ở giữa.|Dò từng điều kiện trên hàng đã xếp. Đọc lại chữ “left” hoặc “right” trong câu hỏi để chọn đúng đầu bắt đầu đếm.",
-      compareRows(["Từ trái sang phải", order || q.e], ["Đề hỏi", q.q], ["Vị trí cần tìm", a]),
+      "Hãy xếp thử theo điều kiện “" +
+        anchor +
+        "”. Đâu là hai vị trí có thể đặt trước khi điền phần còn lại?",
+      position < 0
+        ? "Xếp từ trái qua phải được " + order.join(" → ") + ". " + anchor + "."
+        : a + " ở vị trí thứ " + (position + 1) + " từ trái sang. Thứ tự là " + order.join(" → ") + ".",
+      "Hãy đánh số từ trái sang phải, bắt đầu bằng 1. Kiểm tra từng điều kiện trên hàng vừa xếp.|" +
+        (anchor.includes("immediately")
+          ? "“Immediately before” yêu cầu hai vị trí liền nhau. Nếu giữa hai tên còn chỗ trống, dù thứ tự đúng thì vẫn phải xếp lại."
+          : anchor.includes("exactly")
+            ? "Muốn có đúng một tên ở giữa, hai số vị trí phải cách nhau 2. Hai số liên tiếp sẽ không có tên nào ở giữa."
+            : "“Before” chỉ yêu cầu đứng trước. Chỉ khi đề còn yêu cầu đứng sát nhau mới cần hai số vị trí liên tiếp."),
+      compareRows(["Đã xếp", order.map((x, i) => i + 1 + ". " + x).join(" · ")], ...trace),
     );
   }
   if (id < 160) {
-    const method = [
-      "Đặt ranh giới cho kết luận. Ta đã biết chắc điều gì và còn thiếu phần nào?",
-      "Hãy thử bỏ giả định mà đáp án nêu. Kế hoạch có thể vẫn diễn ra nhưng mục tiêu còn đạt được bằng cách đã nêu không?",
-      "Thử giữ nguyên bằng chứng nhưng tưởng tượng một tình huống khiến kết luận sai.",
-      "Hình dung hai nhóm giống nhau lúc bắt đầu. Bạn chỉ thay đổi yếu tố muốn kiểm tra ở một nhóm.",
-      "Thử đặt mình vào vị trí người phải ra quyết định. Nếu biết thêm thông tin trong đáp án, bạn sẽ đánh giá mục tiêu ban đầu thế nào?",
+    const how = [
+      "Kiểm tra kết luận bằng một trường hợp cụ thể.",
+      "Thử bỏ điều mà kế hoạch đang dựa vào.",
+      "Thử giữ nguyên dữ kiện và đổi kết luận.",
+      "Hãy xét thêm một cách để kiểm tra nguyên nhân.",
+      "Hãy xem thông tin nào có thể làm bạn đổi quyết định.",
     ][q.t - 4];
+    const cue = reasoningCues[id - 60];
     return lesson(
-      reasoningCues[id - 60],
+      cue,
       q.e,
-      method +
-        "|" +
-        reasoningCues[id - 60] +
-        " " +
-        [
-          "Đó là giới hạn của điều ta có thể suy ra từ dữ kiện này.",
-          "Đây là chỗ lập luận cần một điều đúng dù người nói chưa nêu ra.",
-          "Đó là bước mà lý do đưa ra chưa đủ để bảo đảm kết luận.",
-          "Câu trả lời giúp bạn tách tác động cần đo khỏi những thay đổi khác.",
-          "Hãy ưu tiên dữ kiện có thể làm thay đổi quyết định của bạn.",
-        ][q.t - 4],
-      compareRows(["Đang xét", v || q.q], ["Lựa chọn", a]),
+      how + "|" + argumentChecks[id - 61],
+      compareRows([v ? "Tình huống" : "Đề hỏi", v || q.q], ["Cần xét", a]),
     );
   }
-  const text = blocks[0] || v;
-  if (q.g === 1)
+  const text = blocks[0] || v,
+    second = blocks[1];
+  if (q.g === 0) {
+    const checks = {
+      161: "Thử hình dung một ứng viên gặp giám đốc tại một hội thảo nhưng chưa được mời phỏng vấn. Hai điều kiện ban đầu vẫn đúng, còn kết luận 2 thì sai.",
+      163: "Chọn đúng khách hàng nằm ngoài nhóm kiểm thử. Nếu họ là người dùng thì họ bắt buộc phải kiểm thử. Điều đó trái với cách ta vừa chọn người.",
+      179: "Chọn một trưởng nhóm và kiểm tra quyền xem tài liệu. Người này đã là quản lý nên cũng có quyền xem. Một quản lý có thể không phải trưởng nhóm.",
+    };
+    const check =
+      checks[id] ||
+      (text.startsWith("Either")
+        ? "Hãy gạch phương án thuê ngoài vì câu thứ hai đã loại nó. Trong hai cách kiểm tra chỉ còn cách tại chỗ."
+        : text.startsWith("Some")
+          ? "Chọn một nhân viên nằm trong cả hai nhóm. Quyền xem tài liệu áp dụng cho tất cả người thuộc nhóm thứ hai, nên nhân viên vừa chọn cũng có quyền ấy."
+          : text.startsWith("Only")
+            ? second.startsWith("None")
+              ? "Giả sử một người trong cuộc họp có thể đổi trạng thái. Người ấy phải thuộc nhóm được cấp quyền. Câu thứ hai lại loại toàn bộ người dự họp khỏi nhóm này."
+              : "Thử cho Avery đứng ngoài nhóm được cấp quyền. Khi ấy Avery sẽ không thể tải dữ liệu, trái với điều thứ hai."
+            : text.startsWith("If")
+              ? second.startsWith("No")
+                ? "Nếu yêu cầu được duyệt thì ta phải tìm thấy biên nhận. Vì không có biên nhận, giả sử đã duyệt dẫn đến mâu thuẫn."
+                : "Một đồng nghiệp khác có thể cập nhật bản tóm tắt. Ta vẫn thấy bản mới mà chưa biết ai đã rà soát. Muốn khẳng định người thực hiện phải có thêm bằng chứng."
+              : second.startsWith("No ")
+                ? "Giả sử một người thuộc cả nhóm đầu lẫn nhóm bị loại ở điều 2. Điều 1 đưa họ vào nhóm thứ hai, nơi điều 2 cấm chính sự kết hợp ấy."
+                : "Người này có làm ca tối. Nếu họ thuộc nhóm được nhắc ở đầu quy tắc, họ phải được nhận phụ cấp. Thực tế họ không nhận phụ cấp.");
+    const cue = text.startsWith("Either")
+      ? "Gạch bỏ một khả năng trong “" + text + "” bằng thông tin ở câu sau. Còn lại cách nào?"
+      : text.startsWith("If")
+        ? "Trong câu “" + text + "”, điều gì phải xảy ra trước? Câu sau cho biết điều gì về kết quả?"
+        : "Đọc “" + second + "” rồi quay lại câu đầu. Ai trong câu này phải tuân theo quy tắc ấy?";
     return lesson(
-      "Thử diễn đạt “" +
+      cue,
+      q.e,
+      "Giữ nguyên hai điều đề cho. Hãy thử xem một trường hợp cụ thể có làm chúng mâu thuẫn không.|" +
+        check,
+      compareRows(...blocks.map((x, i) => [i < 2 ? "Điều " + (i + 1) : "Kết luận " + (i - 1), x]), [
+        "Suy ra",
+        a,
+      ]),
+    );
+  }
+  if (q.g === 1) {
+    const note = a.includes("contradicts")
+      ? "Giả sử câu đầu đúng. Câu sau có cho phép một ngoại lệ mà câu đầu đã cấm không? Nếu có, hai câu mâu thuẫn."
+      : a.includes("irrelevant")
+        ? "Thử đổi chi tiết ở câu 2 thành điều ngược lại. Nếu việc đó không giúp kiểm tra câu 1 thì hai câu chỉ tình cờ nói về cùng người hoặc chủ đề."
+        : a.includes("supports")
+          ? "Bỏ câu 2 đi thì ta mất kết quả thử nghiệm. Đây là dữ liệu mới để kiểm tra nhận định, nên câu sau củng cố câu đầu."
+          : "Che câu 1 rồi đọc câu 2. Bạn vẫn nhận được cùng một thông tin, chỉ là cách diễn đạt đã đổi. Không có thêm phép đo hay quan sát mới.";
+    return lesson(
+      "Ở câu “" +
         text +
-        "” bằng lời của bạn. Câu sau thêm bằng chứng, lặp lại ý này, phủ nhận nó hay chuyển chủ đề?",
+        "”, người viết muốn khẳng định điều gì? Câu 2 có làm bạn tin điều ấy hơn, bác bỏ nó hay chỉ đổi cách nói?",
       q.e,
-      "Hãy thử xem hai câu có thể cùng đúng không. Nếu có, hãy tìm xem câu sau có bổ sung một quan sát mới về đúng điều câu đầu khẳng định không.|Hai câu có thể dùng cùng từ nhưng bàn về hai chuyện khác nhau. Nếu chỉ đổi cách nói thì lượng thông tin vẫn giữ nguyên.",
-      compareRows(["Câu 1", text], ["Câu 2", blocks[1] || v]),
-    );
-  if (q.g === 3) {
-    const action = blocks.at(-1) || v;
-    return lesson(
-      "Đọc lại yêu cầu “" +
-        text.split(". ")[0] +
-        "”. Che phần kết quả. Người trong ví dụ đã làm đủ những gì quy định yêu cầu chưa?",
-      q.e,
-      "Tạm che kết quả. Xét riêng hành động để quyết định người đó có tuân thủ không. Sau đó dự đoán điều mà quy định nói sẽ xảy ra và đối chiếu với sự việc thực tế.|Một người có thể làm sai quy định nhưng vẫn nhận đúng hậu quả đã được dự báo. Vì vậy hãy kiểm tra cả hai phần trước khi chọn.",
-      compareRows(["Quy định", text], ["Thực tế", action]),
+      "Đọc hai câu cạnh nhau và tìm phần thông tin chỉ có ở câu thứ hai.|" + note,
+      compareRows(["Câu 1", text], ["Câu 2", second], ["Quan hệ", a]),
     );
   }
-  const goal = /strengthen/i.test(q.q)
-    ? "Chi tiết nào giúp bạn tin hơn vào chính lời giải thích này?"
-    : /assum/i.test(q.q)
-      ? "Nếu bỏ đi điều người nói đang ngầm tin, lý do nào sẽ không còn đứng vững?"
-      : "Có cách giải thích nào khác cho cùng kết quả không?";
+  if (q.g === 3) {
+    const valid = a.includes(" correctly"),
+      expected = a.includes(" is expected");
+    const time = text.match(/\d+:\d+/)?.[0],
+      limit = text.match(/\b\d+\b/)?.[0];
+    const cue = time
+      ? "Đánh dấu hạn " +
+        time +
+        ". Đúng phút đó có bị coi là trễ không? Sau khi xét giờ nộp, hãy kiểm tra riêng việc cảnh báo."
+      : limit
+        ? "Hãy so giới hạn " +
+          limit +
+          " với tình huống “" +
+          second.split(". ")[0] +
+          "”. Khi nào hệ thống phải phát cảnh báo?"
+        : "Đọc “" +
+          text.split(". ")[0] +
+          "”. Hãy che kết quả và dự đoán chuyện gì phải xảy ra sau hành động trong ví dụ.";
+    const act = valid ? "Tuân thủ" : "Vi phạm",
+      out = expected ? "Đúng dự kiến" : "Trái dự kiến";
+    return lesson(
+      cue,
+      q.e,
+      "Tự chấm hai lần. Lần đầu chỉ xét người đó đã làm gì. Lần sau mới xét cách hệ thống hoặc tổ chức phản ứng.|" +
+        (valid
+          ? expected
+            ? "Ở đây người thực hiện đã làm đúng và kết quả cũng khớp quy định."
+            : "Việc xử lý khác dự kiến không biến hành động đúng ban đầu thành vi phạm."
+          : expected
+            ? "Một vi phạm vẫn có thể dẫn đến đúng hậu quả mà quy định dự báo. Vì thế hãy chọn “incorrectly” cùng với “expected”."
+            : "Người thực hiện đã vi phạm. Hậu quả lẽ ra phải xảy ra lại không khớp với những gì đề kể."),
+      compareRows(["Quy định", text], ["Thực tế", second], ["Hành động", act], ["Kết quả", out]),
+    );
+  }
+  const dependencies = {
+    184: "Nếu khách quen không quan tâm đến phần thưởng, dù có ứng dụng họ cũng chẳng có thêm lý do quay lại quán.",
+    201: "Nếu khách qua đường không nhìn thấy tủ trưng bày, việc thay đổi tủ khó khiến họ bước vào mua sách.",
+    218: "Tin nhắc có thể đã được gửi nhưng không đến được người bệnh. Khi đó họ không có thêm thông tin để nhớ lịch khám.",
+    235: "Khách có thể thích buổi học miễn phí nhưng không đăng ký được lớp trả phí. Số lượt học thử khi ấy chưa chuyển thành doanh số.",
+    248: "Nếu người có thể mua vé không xem được đoạn giới thiệu, nội dung hấp dẫn đến đâu cũng không ảnh hưởng quyết định của họ.",
+    266: "Nếu mọi hội viên vẫn tập trong khung giờ cũ, thời gian mở thêm chưa tạo ra lý do mới để họ gia hạn.",
+    280: "Nếu khách không truy cập được phần thuyết minh, chất lượng bài thuyết minh chưa thể cải thiện trải nghiệm của họ.",
+    299: "Nếu gợi ý nằm ở chỗ người mua không nhìn thấy, họ không thể dựa vào gợi ý ấy để quyết định mua hàng.",
+    314: "Nếu khách chưa biết có xe đưa đón, dịch vụ ấy khó ảnh hưởng tới quyết định đặt phòng.",
+  };
+  const contrasts = {
+    168: "Hãy tưởng tượng chỉ một công ty làm việc đó nhưng chẳng thu được gì. Việc hiếm gặp tự nó chưa mang lại lợi thế.",
+    169: "Nếu không gửi email mà tháng Một vẫn luôn bán tốt hơn tháng Ba, phần chênh lệch có thể xuất hiện ngay cả khi bỏ chiến dịch.",
+    170: "Thử đếm riêng học viên mới chọn khóa cũ. Nếu phần lớn người mới nằm ở đó, việc thêm khóa chưa giải thích được vì sao họ đến.",
+    171: "Một thành phố có rất nhiều người mua nhưng cũng có đủ cửa hàng đáp ứng họ. Hãy hỏi còn bao nhiêu khách chưa được phục vụ.",
+  };
+  const survey = text.includes("95%"),
+    pilot = a.includes("randomized");
+  const check =
+    dependencies[id] ||
+    contrasts[id] ||
+    (survey
+      ? "Giả sử chỉ những người đang vận động cho tính năng này nhận được thư. Khi 95 trong 100 người ấy tán thành, ta vẫn chưa biết ý kiến của các khách hàng khác."
+      : pilot
+        ? "Hãy so hai nhóm được chọn ngẫu nhiên. Nếu nhóm được dùng tính năng tăng đúng chỉ số cần đo trong thời gian dài, ta có cơ sở tin vào dự đoán hơn."
+        : "Giả sử không triển khai tính năng mới nhưng thay đổi trong đáp án vẫn xảy ra. Nếu kết quả vẫn có thể tăng, ta chưa thể quy toàn bộ mức tăng cho tính năng.");
   return lesson(
-    text.includes("specifically through")
-      ? "Hãy xét cách khách hàng sử dụng điều được đề xuất trong câu “" +
-          text.split(" specifically")[0] +
-          "”. Nếu họ không dùng, dự đoán còn cơ sở nào?"
-      : "Đọc lại “" + text.split(". ")[0] + "” " + goal,
-    q.e,
-    "Hãy thử đặt thêm thông tin của phương án đã chọn vào tình huống ban đầu.|" +
-      goal +
-      " Khi cân nhắc các phương án còn lại, hãy tìm chi tiết tác động trực tiếp đến mối liên hệ giữa lý do và kết luận.",
-    compareRows(["Lập luận", text], ["Thông tin cần xét", a]),
+    "Đọc lại “" +
+      text.split(". ")[0] +
+      "”. " +
+      (dependencies[id]
+        ? "Khách hàng phải làm được gì để thay đổi này có tác dụng?"
+        : survey
+          ? "Ai thực sự nhận được khảo sát?"
+          : pilot
+            ? "Bằng chứng nào đo đúng kết quả được dự báo?"
+            : "Còn điều gì có thể giải thích cùng kết quả?"),
+    dependencies[id] ? check : q.e,
+    "Đặt điều được chọn cạnh dự đoán ban đầu. Hãy thử thay đổi riêng điều này.|" +
+      (dependencies[id]
+        ? "Chỉ cần giả định này mất đi, cách tạo ra kết quả mà đề nêu đã thiếu một bước. Ngay cả khi điều kiện này có thật, ta vẫn cần số liệu để biết kết quả có tăng hay không."
+        : check),
+    compareRows(["Lập luận", text], ["Điều cần xét", a]),
   );
 }
 const numberPrompts = {
@@ -737,7 +899,7 @@ function numberLesson(q, id) {
         ["Chưa làm", "36 − 9 = 27 chiếc"],
       ),
     );
-  let hint = numberPrompts[id] || q.h;
+  let hint = numberStarts[id] || numberPrompts[id] || q.h;
   let how,
     model = "";
   if (id >= 213 && !numberPrompts[id]) {
@@ -852,7 +1014,7 @@ function numberLesson(q, id) {
       amount +
       " hộp, bạn vẫn cầm 3 món trên tay. Dù không đầy, hộp cuối vẫn phải được tính.";
   const explain = custom[id] || how || mathInsights[id];
-  const concise = /^[($0-9−]/.test(quick) && id < 200 ? hint + " " + quick : quick;
+  let concise = /^[($0-9−]/.test(quick) && id < 200 && !q.h.includes("?") ? q.h + " " + quick : quick;
   if (!model && how) {
     const cols = vals.map(Number);
     const num = n.map((v) => Number(v.replace("$", "")));
@@ -1008,209 +1170,161 @@ function numberLesson(q, id) {
         ["Đã chi 4 tháng", c.join(" + ") + " = " + c.reduce((a, b) => a + b, 0) + " nghìn"],
       );
   }
-  return lesson(hint, concise, explain, model);
-}
-const figureCues =
-  `Che nửa dưới và dõi theo ô vuông nhỏ. Khi nó chạm cạnh phải, nó đi đâu tiếp? Sau đó che nửa trên để xem hai hình dưới thay phiên nhau ra sao.
-Hãy đặt ngón tay lên chân chữ T. Sau mỗi bước, cả chân chữ T và phần cong có cùng xoay không?
-Theo dõi hình vuông nhỏ ở hàng trên. Đến mép phải nó đi tiếp hay quay lại? Sau đó kiểm tra riêng mũi tên.
-Tạm bỏ qua màu. So chiều dài mũi tên ở ô 1 và ô 4 rồi nhìn cách tô ở các ô lẻ.
-So hai hình thang ở ô 1 và 3. Cạnh dài nằm phía nào, và phần trong được tô ra sao?
-Đặt ô 1 cạnh ô 3. Chấm tròn ở bên nào so với hai hình vuông?
-Mỗi lần mất một hình, hãy chỉ vào đầu hàng vừa mất hình. Có phải lúc nào cũng là cùng một đầu?
-Dùng cung tròn làm mốc. Khi cung đổi hướng, dấu gấp và đường trục đi theo như thế nào?
-Đếm mũi tên trong hai ô đầu. Khi thêm mũi tên, hướng và cách tô có thay đổi không?
-Đường viền tròn giữ nguyên. Thử gọi tên màu của phần trong theo thứ tự.
-So vị trí ở ô 1 và ô 4. Nếu chúng trùng nhau, ô nào có thể giúp dự đoán vị trí kế tiếp?
-Nhìn vào điểm xuất phát và ô giữa trên đường chéo. Sau khi chạm góc đối diện, chấm trở về đâu?
-Theo dõi chữ T qua bốn lần đổi hướng. Sau đó đếm riêng những chấm bên phải.
-Thử tìm ô trống ở từng hình thay vì đếm các phần đã tô.
-Dùng phần khuyết làm kim đồng hồ. Mỗi bước nó đi qua mấy góc?
-Chỉ nhìn góc chứa hình nhỏ ở mỗi ô trước. Sau đó so riêng loại hình và màu.
-Nhìn cạnh dài của khung chữ nhật rồi đếm riêng các nét bên trong.
-Đếm số hình và ghi lại những loại đã xuất hiện. Nếu hai lựa chọn có cùng số lượng, loại nào đã từng có trong dãy?
-Đánh dấu cạnh vừa biến mất. Ở lượt tiếp theo, cạnh đó còn trống không?
-Đếm các tam giác rồi đọc riêng cách tô ở ô lẻ và ô chẵn.
-Che phần thân chữ L. Chân chữ L quay về phía nào ở các ô lẻ?
-Đếm riêng hình vuông và tam giác. Khi các hình tách thành nhiều hàng, đừng bỏ qua hàng ngắn.
-Theo dõi ô vuông phía trên qua từng góc trước khi xét phần còn lại.
-Dùng đầu chữ T để đo góc quay. Sau hai lượt, nó quay được bao nhiêu?
-Đếm số cung trước, rồi nhìn hướng mở của cung mới thêm vào.
-Đếm số bước hình vuông nhỏ cần để đi hết một cạnh.
-Tách tam giác và vuông thành hai nhóm. Mỗi nhóm tăng bao nhiêu sau một lượt?
-Quan sát cặp dọc bên phải. Khoảng cách giữa hai chấm có thay đổi khi chúng di chuyển không?
-Tìm ba hình đen rồi theo dõi vị trí của cả cụm.
-Đường thẳng chạm phía nào của khung ở mỗi bước? Thử đọc tên bốn phía.
-Đánh dấu góc khuyết của chữ L rồi so hai khung liên tiếp.
-Chỉ xét hướng mũi tên trước. Loại được những lựa chọn quay sai hướng rồi mới xét phần còn lại.
-Dõi theo một ô vuông qua các lần đổi giữa trắng, sọc và màu đặc.
-Nhìn riêng khối trên. Sau khi chạm mép phải, nó quay về đâu?
-Đọc lưới từ trái sang phải. Khi hết một hàng, hãy thử nhìn đầu hàng kế.
-Đếm số chấm rỗng. Chấm mới nằm cạnh chấm cũ về phía nào?
-Dõi theo khoảng hở trên vành thay vì nhìn toàn bộ khối.
-Nếu đánh dấu góc khuyết, sau mấy bước nó trở về góc ban đầu?
-Hãy đếm từng lớp từ ngoài vào trong. Phần mới xuất hiện ở tâm có cùng màu với lớp sát nó không?
-Che ô 2 và ô 4. Dò lại vị trí chấm tròn và hình vuông trong ô 1 và ô 3.
-Theo dõi một góc của khối vuông để nhận ra hướng xoay.
-So hướng của các hình ở ô 2 và 4, rồi kiểm tra riêng ô 1 và 3.
-Tưởng tượng sáu chấm được dán trên khung. Khi xoay khung, từng chấm sẽ đi đến đâu?
-So bề rộng ở hai ô cách nhau ba bước rồi so riêng cách tô.
-Đọc dãy màu đen, xám, trắng riêng trước khi theo dõi đặc điểm thứ hai.
-Đi ngón tay theo đường viền và đếm số cạnh ở từng ô.
-Theo dõi hình vuông nhỏ trên viền. Đếm cả bước đi qua góc.
-Dùng mặt đồng hồ để đo quãng quay của mũi tên ở từng bước.
-Đếm chấm đen qua từng ô. Chấm nào đã đổi trạng thái?
-So góc quay của chữ T trước rồi nhìn màu ở hai vị trí lẻ.`.split("\n");
-const otherCues = {
-  301: "Dùng cung làm mốc và chỉ lần lượt các góc mà nó đi qua.",
-  305: "So màu ở ô 1 và 4. Hình ở ô 2 gợi ý gì cho bước kế tiếp?",
-  366: "Đặt hai ô cạnh nhau và tìm đúng nét chưa có ở ô trước.",
-  383: "Che các ô chẵn. Ở ô 1 và 3, có mấy đường đi qua tâm?",
-  407: "Lần theo viền của khung. Sau mỗi lượt, bạn tìm được hình mới ở đâu?",
-  426: "Dùng đầu bút đi dọc đường mảnh. Đường ấy thực sự xuyên qua bao nhiêu hình?",
-  468: "Đếm tổng số cạnh trong từng khung, kể cả khi có nhiều hình nhỏ.",
-  476: "Chỉ nhìn các khung lẻ. Đường nằm sát cạnh nào trong ô 1 rồi ô 3?",
-  504: "Thử đặt ô 1 lên ô 3, rồi ô 2 lên ô 4. Có gì lệch nhau không?",
-  525: "So chiều cao của các khối khi giữ nguyên đường đáy.",
-  553: "Chọn một hình và xem nó dịch qua những góc nào. Lặp lại với hình khác.",
-  554: "Che ba góc còn lại và chỉ so tam giác phía trên bên phải.",
-  603: "So đường ở ô 1 và 3. Hãy thử xoay thêm một bước cùng chiều.",
-  621: "Tìm cạnh đáy ngũ giác ban đầu. Sau mỗi lượt, cạnh đó quay tới đâu?",
-  655: "Chỉ đi theo đường viền lớn. Đừng bỏ qua những chỗ gấp vào trong.",
-  684: "Nhìn độ cao của vòm ở ô 1 và 3, rồi đếm riêng những chi tiết bên trong.",
-};
-const baseFigures = [
-  [
-    "Dùng đầu mũi tên làm kim đồng hồ. Đếm số nấc từ ô đầu sang ô sau rồi nhìn riêng phần tô.",
-    "Chia mặt đồng hồ thành tám hướng. Một vòng đủ 360° nên mỗi nấc bằng 45°. Đặt ngón tay ở đầu mũi tên và đi cùng số nấc cho từng lượt.",
-  ],
-  [
-    "Theo dõi chấm ở viền trước. Khi nó qua góc, chấm ở giữa làm gì?",
-    "Đánh số tám ô ngoài theo vòng tròn. Đi qua một góc vẫn chỉ tính mỗi ô là một bước. Đọc lại riêng ô giữa để tránh nhầm sự xuất hiện của nó với chuyển động ở viền.",
-  ],
-  [
-    "Đếm chấm đặc ở từng ô rồi che các chấm rỗng để so màu.",
-    "Viết hai hàng, một hàng ghi số chấm đặc và một hàng ghi màu của chúng. Khi số lượng quay về đầu, hãy kiểm tra xem màu có quay về đầu cùng lúc không.",
-  ],
-  [
-    "Che vòng trong và đếm bước của chấm ngoài. Sau đó đổi vòng.",
-    "Hai chấm có thể đi ngược hướng. Đếm nấc trên từng vòng riêng vì cùng một góc quay sẽ đi được quãng đường dài hơn trên vòng ngoài.",
-  ],
-  [
-    "Lượt sắp tới là ô chẵn. Hãy nhìn hướng mũi tên ở ô 2 và 4 trước.",
-    "Khi đọc cách một ô, bạn thấy hai chuỗi riêng. Ô thứ sáu chỉ tiếp nối chuỗi 2, 4. Nếu lấy ô thứ năm làm mốc bạn sẽ theo nhầm mũi tên.",
-  ],
-  [
-    "Mỗi lượt có một hình đứng yên. Hãy tìm hình đó trước.",
-    "Đặt ba đồng xu khác nhau thành một hàng. Đổi chỗ đúng hai đồng ở mỗi bước. Đồng còn đứng yên giúp kiểm tra xem bạn có vô tình dịch cả ba hay không.",
-  ],
-  [
-    "Ghi quãng đường của từng bước. Mỗi lượt sau có đi đúng bằng lượt trước không?",
-    "Hãy đếm số nấc đi qua cả khi chấm vượt vị trí bắt đầu. Khoảng cách ngắn nhất giữa hai điểm có thể làm bạn tưởng chấm đã đổi chiều.",
-  ],
-  [
-    "Tưởng tượng gấp tờ giấy qua tâm. Góc ngắn của hình sẽ nằm bên nào khi mở ra?",
-    "Chọn một nét ngắn làm dấu. Khi lật qua một đường, điểm đánh dấu đổi sang phía đối diện và vẫn cách đường ấy một khoảng bằng trước. Thử lại với lần lật kế tiếp.",
-  ],
-  [
-    "Chọn một ô nhỏ. Nếu chồng hai khung đầu, vị trí ấy có chấm ở một hay cả hai khung?",
-    "Tưởng tượng vẽ lên hai tờ giấy trong. Đặt chồng lên nhau rồi xóa những chấm trùng. Kiểm tra xem có cần xoay phần còn lại mới khớp khung thứ ba không.",
-  ],
-  [
-    "Nhìn đầu mũi tên, vị trí chấm và màu ở ba lượt quan sát riêng.",
-    "Hãy thử lọc đáp án ba lần. Loại hướng mũi tên sai trước, rồi đến vị trí chấm, cuối cùng so cách tô. Đừng dừng khi mới khớp một đặc điểm.",
-  ],
-];
-const advancedFigures = [
-  [
-    "So hình lớn ở ô 1 và 3. Màu ở ô 1 và 4 có lặp lại theo cùng nhịp đó không?",
-    "Khi hình lặp sau hai bước và màu sau ba bước, bạn có thể mượn dáng của ô cách hai bước, rồi lấy màu từ ô cách ba bước.",
-  ],
-  [
-    "Tạm che hai ô chẵn. Chỉ theo dõi biểu tượng ở ô 1 và 3.",
-    "Ô cần tìm là ô lẻ. Hãy so vị trí và màu ở hai lần xuất hiện trước của chính biểu tượng đó.",
-  ],
-  [
-    "Đếm các hình quanh viền rồi so riêng hình dạng của chúng.",
-    "Dùng ngón tay chỉ từng hình để đếm. Sau khi lọc theo số lượng, nhìn kỹ đường viền của một hình nhỏ để kiểm tra loại hình.",
-  ],
-  [
-    "Hãy tìm khoảng trống trên vòng. Nó đã đi bao nhiêu nấc?",
-    "Vẽ lại riêng vị trí còn thiếu ở từng lượt. Coi khoảng trống là một vật đang đi trên đường tròn sẽ dễ hơn theo dõi cả bảy hình còn lại.",
-  ],
-  [
-    "Đặt ngón tay lên đầu hình ở giữa và nhìn chấm bên ngoài riêng. Hai phần cùng đi về một phía không?",
-    "Dùng tám hướng như trên la bàn. Mỗi nấc giữa hai hướng kề nhau là 45°. Sau khi xoay hình giữa, hãy dò lại chấm trên vành.",
-  ],
-  [
-    "Đếm các ô viền mà hình lớn đi qua. Thử lần riêng đường đi của chấm nhỏ.",
-    "Coi tám ô bao quanh tâm là một đường chạy khép kín. Hai vật có thể cùng tới một ô nên đừng bỏ qua dấu chấm nằm trong hình.",
-  ],
-  [
-    "Chỉ đếm bước của chấm bên ngoài. Nó có đi xa hơn sau mỗi lần di chuyển không?",
-    "Nếu chỉ nhìn vị trí đầu và cuối, bạn dễ bỏ sót việc bước nhảy tăng dần. Ghi độ dài từng bước trước rồi mới quay lại hình giữa.",
-  ],
-  [
-    "Đếm riêng bên trái rồi bên phải. Tổng hai bên có đổi qua các lượt không?",
-    "Cứ mỗi lần chuyển một vật từ phải sang trái, bên nhận tăng một và bên cho giảm một. Sau khi kiểm tra tổng, dùng màu để phân biệt các lựa chọn còn lại.",
-  ],
-];
-function figureLesson(q, id) {
-  const original = figureCues[id - 250] || otherCues[id];
-  const [prompt, reason] = (id < 250 ? baseFigures : advancedFigures)[q.t];
-  const frames = q.frames.match(/<svg[\s\S]*?<\/svg>/g);
-  const n = frames.length;
-  const hint = original || prompt;
-  const pair =
-    id < 250 && q.t === 4
-      ? [1, 3]
-      : id >= 300 && !original && q.t === 1
-        ? [0, 2]
-        : id < 250 && [5, 7, 8].includes(q.t)
-          ? [0, 1, 2]
-          : [0, 1];
-  const deep =
-    id === 250
-      ? "Chọn “Nửa trên” và bấm “Bước sau” để xem ô vuông nhỏ đi về đâu. Chuyển sang “Nửa dưới” để kiểm tra hình nào đến lượt xuất hiện.|Ở trên, ô vuông đã đi hết cạnh ngang nên nó tiếp tục đi xuống bên phải. Ở dưới, tam giác xuất hiện ở các ô lẻ 1, 3 và 5. Bạn có thể loại mọi đáp án có hình vuông phía dưới trước khi kiểm tra vị trí phía trên."
-      : (original ? hint : reason) +
-        "|" +
-        (original
-          ? "Lùi lại một ô rồi thử dự đoán hình cuối trước khi xem đáp án. Kiểm tra thêm một đặc điểm như vị trí, cách tô hoặc số lượng để loại các hình gần giống."
-          : "Thử dừng ở ô " + n + ". Tự dự đoán rồi bấm “Bước sau” để kiểm tra đặc điểm vừa theo dõi.");
-  const steps = frames.concat(q.options[0]);
-  const replay = `<div class="sequenceStudy">${id === 250 ? '<div class="parts" role="group" aria-label="Phần hình cần quan sát"><button type="button" onclick="revealPart(this,1)" aria-pressed="false">Nửa trên</button><button type="button" onclick="revealPart(this,2)" aria-pressed="false">Nửa dưới</button><button type="button" onclick="revealPart(this,0)" aria-pressed="true">Cả hai</button></div>' : ""}<div class="film">${steps.map((v, i) => `<button type="button" data-phase="${i}" aria-pressed="${i === 0}" onclick="showPhase(this,${i})">${v}<span>${i === n ? "Đáp án" : "Ô " + (i + 1)}</span></button>`).join("")}</div><div class="stepbar"><button type="button" disabled onclick="showPhase(this,-1,true)">← Trước</button><span aria-live="polite">Ô 1 / ${n + 1}</span><button type="button" onclick="showPhase(this,1,true)">Bước sau →</button></div></div>`;
-  const result = lesson(
-    hint,
-    id === 250
-      ? "Ô vuông nhỏ tiếp tục đi xuống bên phải và chạm đường ngang. Bên dưới, sau hình vuông lại đến tam giác."
-      : q.ex
-          .replace("theo chiều thuận chiều", "theo chiều")
-          .replace("theo chiều ngược chiều", "ngược chiều"),
-    deep,
-    replay,
-  );
-  result.example =
-    '<div class="lookPair">' +
-    pair.map((i) => "<span>" + frames[i] + "Ô " + (i + 1) + "</span>").join("") +
-    "</div>";
-  return result;
-}
-function revealPart(btn, part) {
-  const wrap = btn.closest(".sequenceStudy");
-  wrap.dataset.part = part;
-  wrap.querySelectorAll(".parts button").forEach((b) => b.setAttribute("aria-pressed", b === btn));
-  showPhase(btn, 0);
-}
-function showPhase(el, index, relative = false) {
-  const wrap = el.closest(".sequenceStudy"),
-    items = [...wrap.querySelectorAll("[data-phase]")],
-    bar = wrap.querySelector(".stepbar");
-  if (relative) index += items.findIndex((b) => b.getAttribute("aria-pressed") === "true");
-  items.forEach((item, i) => item.setAttribute("aria-pressed", i === index));
-  bar.firstChild.disabled = index === 0;
-  bar.lastChild.disabled = index === items.length - 1;
-  bar.querySelector("span").textContent =
-    index === items.length - 1 ? "Đáp án" : "Ô " + (index + 1) + " / " + items.length;
+  const nums = n.map((x) => Number(x.replace("$", ""))),
+    cols = vals.map(Number);
+  const guide = {
+    10: "Nếu lấy giá đã giảm rồi cộng 20%, bạn chỉ cộng 20% của tám phần. Muốn về giá cũ phải bù đủ hai phần ban đầu.",
+    40: "Khi sáu máy chạy năm giờ, bạn có 30 giờ máy. Nhân 30 với số món một máy làm trong một giờ.",
+    49: "Hai người đến sau chỉ tham gia khi nửa công việc đã hoàn tất.",
+    82: "Giả sử có 100 sản phẩm. Lúc đầu có 5 món lỗi, nay còn 3. Hai lỗi đã tránh được là 2 trong 5 lỗi cũ.",
+    87: "Thử lại với 60 người. Ban đầu có 24 nhân viên chính thức. Sau khi 12 người tạm thời nghỉ, 24 trong 48 người còn lại là chính thức.",
+    104: "Thử 3 lít loại 10% và 2 lít loại 40%. Lượng chất tan là 0,3 + 0,8 = 1,1 lít trong 5 lít, đúng 22%.",
+    159: "Chỉ tháng Một bị thay bằng tháng Tư. Toàn bộ chênh lệch giữa hai tổng phải đến từ hai tháng đó.",
+    167: "Nếu tính mỗi chiều dài sân ga thì lúc đầu tàu rời ga, phần đuôi vẫn còn ở trên sân ga.",
+    214: "Mỗi ngày nhóm mới làm được 100 giờ công. Sau hai ngày còn 50 giờ công, vừa bằng nửa ngày nữa.",
+  };
+  if (id === 11)
+    model = compareRows(
+      ["Cả hai bên", "3 + 5 = 8 phần"],
+      ["Mỗi phần", amount + " ÷ 8 = " + amount / 8 + " đô"],
+      ["Bên nhận nhiều", amount / 8 + " × 5 = " + ans + " đô"],
+    );
+  if (id === 12)
+    model = compareRows(
+      ["Vé online", nums[0] + " × 3/5 = " + (nums[0] * 3) / 5],
+      ["Đã hoàn", (nums[0] * 3) / 5 + " ÷ 4 = " + (nums[0] * 3) / 20],
+      ["Còn lại", ans + " vé"],
+    );
+  if (id === 40)
+    model = compareRows(
+      ["Nhóm đầu", "4 × 3 = 12 giờ máy"],
+      ["Một giờ máy", amount + " ÷ 12 = " + amount / 12 + " món"],
+      ["Nhóm mới", "6 × 5 × " + amount / 12 + " = " + ans + " món"],
+    );
+  if (id === 87)
+    concise =
+      "Hãy chia nhóm cũ thành 10 phần. Có 4 phần nhân viên chính thức. Để họ chiếm một nửa, nhóm mới phải còn 8 phần. Vậy 2 phần đã rời đi là 12 người, cả 10 phần là 60 người.";
+  if (id === 82)
+    concise = "Từ 5% xuống 3% là giảm 2 điểm phần trăm. So với 5% ban đầu, mức giảm là 2 ÷ 5 = 40%.";
+  if (id === 29) concise += " Ta được 1,25.";
+  if (id === 214)
+    model = compareRows(
+      ["30 sản phẩm", "15 × 5 × 10 = 750 giờ công"],
+      ["10 sản phẩm", "750 ÷ 3 = 250 giờ công"],
+      ["Nhóm mới", "10 × 10 = 100 giờ công mỗi ngày"],
+    );
+  if (how) {
+    if (q.q.startsWith("The ratio")) {
+      const u = nums[3];
+      concise =
+        "Tỉ lệ ban đầu có 8 phần. Nếu mỗi phần có " +
+        u +
+        " người thì sau khi thêm " +
+        nums[2] +
+        " người lớn và bớt " +
+        u +
+        " trẻ em, ta có đúng 5 phần người lớn và 4 phần trẻ em. Ban đầu có 8 × " +
+        u +
+        " = " +
+        ans +
+        " người.";
+      return lesson(
+        "Có " +
+          nums[2] +
+          " người lớn vào và " +
+          u +
+          " trẻ em ra. Nếu giữ cùng số người mỗi phần, mức tăng và giảm ấy có khớp với thay đổi từ 3 : 5 sang 5 : 4 không?",
+        concise,
+        "Thử coi mỗi phần là một hàng ghế. Từ 3 lên 5 hàng là thêm 2 hàng, còn từ 5 xuống 4 là bớt 1 hàng. Số người lớn vào đúng bằng hai lần số trẻ em ra nên ta có thể thử cùng cỡ hàng.|Kiểm tra lại cả hai nhóm. Số người lớn mới chia cho 5 và số trẻ em còn lại chia cho 4 cùng cho " +
+          u +
+          " người mỗi hàng.",
+        model,
+      );
+    }
+    if (q.q.startsWith("An investor"))
+      concise =
+        "Mỗi cổ phiếu bán cao hơn giá mua " +
+        (nums[2] - nums[1]) +
+        " đô. " +
+        quick +
+        " Trừ cả hai khoản phí còn lãi " +
+        ans +
+        ".";
+    if (q.q.startsWith("The last assessment")) {
+      const results = [0, 3, 6].map((i) => (cols[i] + cols[i + 1] + 2 * cols[i + 2]) / 4);
+      concise =
+        "Bài cuối tính hai lần, nên mỗi đội có bốn phần điểm. Điểm trung bình cao nhất trừ thấp nhất là " +
+        Math.max(...results) +
+        " − " +
+        Math.min(...results) +
+        " = " +
+        ans +
+        ".";
+    }
+    if (q.q.startsWith("How much must")) concise = quick.replace(/\.$/, "") + " = " + ans + " điểm.";
+    if (q.q.startsWith("A driver"))
+      concise =
+        "Chặng đầu mất 3 giờ, chặng sau 1 giờ. Xe nghỉ thêm nửa giờ nên cả chuyến mất 4,5 giờ. Vận tốc trung bình là " +
+        (nums[0] + nums[2]) +
+        " ÷ 4,5 = " +
+        ans +
+        " km/h.";
+    if (q.q.startsWith("If all returns")) concise = quick.replace(/\.$/, "") + " = " + ans + ".";
+    if (q.q.startsWith("Which number is incorrect")) {
+      const correction = cols[0] + 36;
+      concise =
+        "Mỗi bước cộng thêm một đơn vị so với bước trước. Sau " +
+        cols[7] +
+        " phải cộng 8, được " +
+        correction +
+        ". Vậy số sai là " +
+        ans +
+        ".";
+      model = compareRows(
+        ["Dãy đã cho", d],
+        ["Sửa vị trí 9", cols[7] + " + 8 = " + correction],
+        ["Kiểm tra tiếp", correction + " + 9 = " + cols[9]],
+      );
+    }
+    if (q.q.startsWith("Which pair of") || q.q.startsWith("Which value")) {
+      const series = d.split(/\s*·\s*/);
+      model = compareRows(
+        ["Vị trí lẻ", series.filter((_, j) => j % 2 === 0).join(" → ")],
+        ["Vị trí chẵn", series.filter((_, j) => j % 2).join(" → ")],
+        ["Điền vào dãy chẵn", ans],
+      );
+    }
+  }
+  const explanationText = id === 82 ? guide[id] : explain;
+  if (id === 164)
+    concise =
+      "Giả sử mỗi chặng dài 120 km. Chặng chậm mất 3 giờ, chặng nhanh mất 2 giờ. Cả 240 km mất 5 giờ, nên tốc độ trung bình là 240 ÷ 5 = 48 km/h.";
+  if (id === 126)
+    concise =
+      "Tháng Ba lệch 35 đơn vị giữa dự báo và thực tế, lớn hơn ba tháng còn lại dù số thực tế thấp hơn dự báo.";
+  if (id === 87)
+    model = compareRows(
+      ["Nhóm cũ", "10 phần, trong đó 4 phần chính thức"],
+      ["Sau khi có người nghỉ", "4 phần chính thức và 4 phần tạm thời"],
+      ["2 phần đã nghỉ", "12 người, tức 6 người mỗi phần"],
+    );
+  if (!model) {
+    const steps = quick.split(/(?<=\.)\s+(?=[A-ZÀ-Ỵ0-9(])/u);
+    const input = id < 200 && (q.t === 4 || q.t === 5) ? q.h : "";
+    const rows = steps.map((x, i) => [steps.length === 1 ? "Cách tính" : "Bước " + (i + 1), x]);
+    if (input && !quick.startsWith(input)) rows.unshift(["Cần tìm", input]);
+    if (!quick.includes(ans)) rows.push(["Đáp án", ans]);
+    model = compareRows(...rows);
+  }
+  const parts = explanationText.split(/(?<=\.)\s+/);
+  const before =
+    guide[id] && id !== 82
+      ? explanationText
+      : parts.length > 1
+        ? parts.slice(0, -1).join(" ")
+        : explanationText;
+  const after = guide[id] && id !== 82 ? guide[id] : parts.length > 1 ? parts.at(-1) : "";
+  return lesson(hint, concise, before + (after ? "|" + after : ""), model);
 }
 function hintMarkup(q, id) {
   if (s.mode || s.test) return "";

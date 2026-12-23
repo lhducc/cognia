@@ -205,3 +205,207 @@ Dùng sức chứa cả bể làm mốc. Phần trăm còn thiếu cho biết đ
     "\n",
   ),
 );
+
+const numberStarts =
+  `Chỉ nhìn sản phẩm A ở Q1 và Q3. Nếu gọi một thùng hàng Q1 là 100%, bạn cần so phần bán thêm với thùng nào?
+Phần Research đã có giá tiền. Khoảng cách giữa Sales và Operations lớn bằng mấy phần của Research?
+Hãy tưởng tượng mỗi quý đều có 100 đơn. Quý nào có nhiều đơn online nhất trên cùng 100 đơn ấy?
+Nếu gom sản lượng cả năm rồi chia đều cho từng quý, mỗi quý nhận bao nhiêu?
+So cột chỉ tiêu với cột thực tế từng quý. Khoảng hụt lớn nhất nằm ở cặp cột nào?
+Hãy lập hai nhóm cho nửa đầu năm. Mỗi nhóm cần lấy những quý nào trước khi so tỉ lệ?
+Tô kín phần của Sales và HR trên vòng tròn. Phần chưa tô chiếm bao nhiêu phần của cả vòng?
+Ở Q2, nếu để tiền của khách mới và khách quay lại vào hai ngăn, mỗi ngăn thu theo mức giá nào?
+Thử cộng hai loại trong cùng một quý rồi so với quý ngay sau. Tổng nào giảm mạnh nhất?
+Khoản chuyển sang HR được lấy từ riêng Sales. Nếu chia Sales làm năm phần bằng nhau thì một phần lớn đến đâu so với cả vòng?
+Hãy hình dung giá cũ là mười phần bằng nhau. Sau giảm giá, số tiền đang trả ứng với mấy phần?
+Hãy phát tiền vào các phong bì bằng nhau theo tỉ lệ 3 và 5. Bạn cần bao nhiêu phong bì cho cả hai bên?
+Khoanh riêng vé bán online. Khi hoàn một phần tư, người ta đang lấy một phần tư của nhóm nào?
+Thử với món đồ giá 100 đồng. Hai lần thay đổi 20% có dùng cùng một mức giá ban đầu không?
+Bạn đang đứng ở giá mới và muốn quay lại giá cũ. Phần phải bớt nên so với giá nào?
+Hãy viết hai tỉ lệ như số lượt thành công trên 100 lần. Đề hỏi số lượt chênh nhau hay tốc độ tăng?
+Hai dòng đều có B. Làm sao để số phần của B giống nhau ở cả hai dòng mà vẫn giữ đúng tỉ lệ?
+Chia chiều cao của bể thành mười vạch. Mực nước đi qua mấy vạch sau khi thêm nước?
+Chỉ nhóm thiết kế được thêm người. Khi mỗi nhóm chiếm một nửa, số người thiết kế phải bằng số người ở nhóm nào?
+Hãy dùng hóa đơn 100 đồng. Sau lần giảm đầu, lần giảm thứ hai sẽ tính trên bao nhiêu đồng?
+Ghi riêng quãng nhảy từ số đầu sang số thứ hai, rồi từ số thứ hai sang số thứ ba. Quãng nhảy thay đổi thế nào?
+Thử nhân đôi số đầu. Cần thêm hoặc bớt bao nhiêu để tới số kế tiếp?
+So bước thứ nhất với bước thứ ba, rồi bước thứ hai với bước thứ tư. Hai phép tính nào thay phiên nhau?
+Thử chia số đứng trước cho số ngay sau. Kết quả có giữ nguyên khi sang cặp kế không?
+Hãy thử xếp các số chấm thành những hình vuông. Độ dài mỗi cạnh tăng thế nào?
+Thử dùng hai số liên tiếp để tạo số thứ ba. Cách làm đó có đúng với cặp kế tiếp không?
+Tách các vị trí 1, 3, 5 ra một hàng. Ô trống sẽ tiếp nối hàng này hay hàng còn lại?
+Muốn từ một số đến số kế tiếp, mỗi lần phải nhân với bao nhiêu? Viết các hệ số đó ra riêng.
+Che dấu âm để tìm quy luật về độ lớn. Khi mở lại, ô sắp tới cần dấu gì?
+Hãy đổi mỗi số thành số phần trăm của một đơn vị rồi so khoảng cách giữa hai số cạnh nhau.
+Nếu mỗi chi nhánh tự trả chi phí từ doanh thu, phần tiền còn lại của cả ba là bao nhiêu?
+Nếu mỗi chi nhánh cùng bán được 100 đồng, nơi nào giữ lại được nhiều tiền lãi nhất?
+Gộp tất cả ứng viên vào một danh sách. Bạn sẽ đếm số người trúng tuyển trên tổng số người nào?
+Hãy tưởng tượng kho có hai cửa, một cửa nhập và một cửa bán. Khoản nào làm tồn kho tăng, khoản nào làm nó giảm?
+Đưa từng kênh về chi phí để có đúng một đơn bán thành công. Bạn cần chia cho cột nào?
+Dùng mức trung bình để tìm tổng của bốn tháng. Nếu đã có ba tháng thì còn thiếu phần nào?
+Một sản phẩm lãi ít mỗi món nhưng bán nhiều có thể thắng không? Hãy thử tính cho cả lô.
+Nếu hai vùng cùng tăng 10 món nhưng quy mô ban đầu khác nhau, vùng nào có tốc độ tăng lớn hơn?
+Từ “all staff” bao gồm những phòng nào? Khoanh riêng nhóm kỹ sư làm từ xa trong tổng ấy.
+Với mỗi nhà cung cấp, lập hóa đơn cho 100 món. Phí giao hàng xuất hiện mấy lần trên một hóa đơn?
+Bốn máy chạy ba giờ tương đương bao nhiêu giờ của một máy? Thử tìm số món làm ra sau một giờ máy chạy.
+Xe đi hai đoạn xa bằng nhau. Nó có dành thời gian bằng nhau trên từng đoạn không?
+Sau khi xếp đầy từng hộp 12 món, còn món nào chưa có chỗ không?
+Hãy tách các cốc được bán theo từng mức giá. Chi phí mua vào áp dụng cho nhóm nào?
+Trong cùng một giờ, mỗi máy bơm đầy bao nhiêu phần bể? Hai phần đó có cộng được với nhau không?
+Đặt mốc 0 giờ giữa thời điểm đi và đến. Mỗi phía có bao nhiêu phút?
+Hãy đo cạnh viên gạch và cạnh sàn bằng cùng một đơn vị. Mỗi hàng đặt vừa mấy viên?
+Đồng hồ xe ghi tốc độ theo giờ. Khoảng 25 phút chiếm bao nhiêu phần của một giờ?
+Khi chỉ thêm nước, lượng nước ép nguyên chất có thay đổi không?
+Trong nửa đầu thời gian dự kiến, sáu người đã làm được phần nào của công việc? Ai sẽ chia nhau phần còn lại?
+Đổi mỗi thừa số thành số tròn gần nhất. Kết quả ước tính nằm gần lựa chọn nào?
+Thử với 400 thay cho 398. Bạn đang ước tính cao hơn hay thấp hơn kết quả thực?
+Đổi mỗi phân số sang số thập phân. Những số nào vượt mốc ba phần tư?
+Thay số bị chia bằng 6.000 và số chia bằng 30. Bạn có thể nhẩm nhanh thương gần đúng không?
+Khoanh phần trong ngoặc và phần có số mũ. Sau khi tính chúng, phép chia và nhân còn lại được đọc theo thứ tự nào?
+Nếu mỗi đơn vị gồm 100 phần, 0,035 đơn vị chiếm bao nhiêu phần?
+Muốn lấy đi ba phần tư, bạn có thể chia cả phần ba và phần tư thành các miếng cùng cỡ nào?
+Tìm bội của 12 gần 250 nhất ở phía dưới. Muốn vượt 250 cần thêm mấy nhóm 12?
+Một triệu chứa bao nhiêu nghìn? Hãy đổi đơn vị của cả phần nguyên và phần thập phân.
+Tìm hai số nguyên liên tiếp có bình phương nằm hai phía của 630. Bình phương nào gần hơn?
+Nếu chia đều điểm cho từng học sinh, lớp đông hơn góp bao nhiêu vào tổng?
+Xếp sáu số từ nhỏ đến lớn. Có một hay hai vị trí nằm chính giữa?
+Năm số cùng có trung bình 32 thì tổng là bao nhiêu? Bỏ 48 đi còn mấy số để chia?
+Việc ghi sai làm hụt bao nhiêu điểm trong tổng? Chia phần hụt ấy cho bao nhiêu bài?
+Nếu điểm cuối có mười phần, dự án góp mấy phần và bài thi góp mấy phần?
+Mỗi lần gặp một số, gạch một vạch cạnh số đó. Số nào có nhiều vạch nhất?
+Từ nhiệt độ thấp nhất đi lên tới 0 độ, rồi tới mức cao nhất. Bạn đi qua tổng cộng bao nhiêu độ?
+Ngày thứ năm phải bù mức tăng trung bình cho mấy ngày? So tổng cần có với tổng bốn ngày đầu.
+Thử đếm số sản phẩm lỗi ở từng lô. Hai lô có cùng số sản phẩm để lấy trung bình hai tỉ lệ không?
+Ba số chẵn liên tiếp cách đều nhau. Số nào đứng đúng ở mức trung bình?
+Nếu mỗi euro tốn 1,20 đô, có bao nhiêu nhóm 1,20 đô trong khoản tiền đang có?
+Hãy chia giá bán thành phần vốn và phần lãi. Đề lấy giá bán hay vốn làm mốc cho 20%?
+Mỗi lần bán thêm một sản phẩm, sau khi trừ chi phí riêng còn bao nhiêu để bù chi phí cố định?
+Gạch phần doanh số chưa vượt ngưỡng. Phần nào còn lại được hưởng hoa hồng?
+Hóa đơn đã gồm thuế. Nếu trước thuế là 100 phần thì số đang trả tương ứng bao nhiêu phần?
+Nếu năm đầu bắt đầu từ 100, năm thứ hai bắt đầu tính lãi trên số nào?
+Gói có phí ban đầu cao hơn tiết kiệm bao nhiêu cho mỗi lượt? Khi nào bù hết chênh lệch ban đầu?
+Tách các món thành từng nhóm ba. Những món còn lẻ có đủ điều kiện khuyến mãi không?
+Giả sử thị trường lúc đầu có 100 đơn. Sau tăng trưởng, tổng thị trường và doanh số công ty là bao nhiêu?
+Chỉ những món đã giao mới có thể bị trả. Lần giảm thứ hai tính trên nhóm nào?
+Giả sử có 100 người. Nếu 35 người chọn A, nhóm còn lại hơn nhóm A bao nhiêu người?
+Nếu gạch đi các việc đã xong, còn bao nhiêu việc trong danh sách ban đầu?
+Hãy tưởng tượng lúc đầu cứ 100 món có 5 món lỗi. Sau cải thiện, bớt được bao nhiêu trong 5 lỗi cũ?
+Nếu mức lương cũ là 100 phần, lương mới gồm bao nhiêu phần? Đề hỏi lương cũ hay khoản tăng?
+Hãy thử giá 100 trước khi giảm. Sau cả hai lượt, bạn phải tính mức tăng mới từ mốc nào?
+Nếu 10% là 64, phần còn lại để đạt 96 lớn bằng bao nhiêu so với 64?
+Sau khi tăng 25%, con số hiện tại gồm bao nhiêu phần tư của số lượt cũ?
+Khi nhân viên tạm thời rời đi, số nhân viên chính thức vẫn giữ nguyên. Nếu ban đầu có 100 người thì phải còn lại mấy người để nhóm này chiếm một nửa?
+Công suất tối đa là một mốc, sản lượng đang làm là mốc khác. Đề hỏi tăng bao nhiêu so với mốc nào?
+Nếu đạt đúng chỉ tiêu là 100 phần thì vượt 8% là bao nhiêu phần?
+Nếu tổng tiền lương tăng nhưng số người giảm, bình quân mỗi người sẽ đổi theo hướng nào?
+Thử bắt đầu với 100 đồng trước khi lỗ. Từ số còn lại cần thêm bao nhiêu để chạm mục tiêu?
+Giả sử doanh thu cũ là 100. Hãy tăng riêng chi phí và doanh thu rồi so hai số mới.
+Hãy khoanh các kiện giao muộn trước. Tỉ lệ hư hỏng trong đề chỉ áp dụng cho nhóm nào?
+Cho mỗi phòng ban khởi đầu với 100 đồng. Tổng mới của cả hai phải bằng bao nhiêu?
+Vẽ hai nhóm gồm 4 và 5 ô bằng nhau. Mỗi ô chứa bao nhiêu mẫu?
+Ghép mỗi phần bút xanh với một phần bút đỏ. Có mấy phần bút đỏ không ghép được?
+Viết số thập phân thành một phân số có mẫu 1.000. Có thể chia cả hai số cho cùng một số nào?
+Đoạn 7,2 cm trên bản đồ tương ứng bao nhiêu cm ngoài thực tế trước khi đổi ra km?
+Khi A chuyển tiền sang B, chênh lệch giảm ở một bên hay cả hai bên?
+Tạm che phần bột. Nếu ba phần bơ nặng 240 g thì một phần nặng bao nhiêu?
+Sau khi lấy bớt bi đỏ, hai màu bằng nhau. Mười viên đã lấy ứng với chênh lệch mấy phần ban đầu?
+Sau khi trả tiền thuê, một phần ba được tính trên phần tiền nào?
+Ba phần của kiện hàng đã biết khối lượng. Phần còn lại gồm mấy phần như vậy?
+So mỗi nồng độ với 22%. Một lít loại đậm bù được phần thiếu của bao nhiêu lít loại loãng?
+Một cm trên bản vẽ tương ứng mấy mét trên tường thật?
+Thử chia khoản của B thành hai phần bằng nhau. A và C lần lượt nhận mấy phần như thế?
+Mỗi nhóm vé đủ điều kiện có cả vé trả tiền lẫn vé tặng. Trong tổng vé phát ra, mỗi nhóm gồm mấy vé?
+Đổi mức đầy ban đầu sang phần tám. Sau khi lấy đi 18 món, số phần còn trống là bao nhiêu?
+Từ lượng dùng cho 36 món, hãy tìm một lít làm được bao nhiêu món.
+Thử lấy số đầu trừ số thứ hai rồi so với khoảng giảm tiếp theo.
+Nếu nhân đôi số đứng trước, kết quả cách số đứng sau bao nhiêu đơn vị?
+Ghi riêng các bước nhảy thứ nhất, ba và năm. Các bước nằm giữa chúng thay đổi thế nào?
+Thử xếp 8 viên thành khối có cạnh 2 và 27 viên thành khối có cạnh 3. Khối tiếp theo có cạnh bao nhiêu?
+So mỗi số với số đứng ngay trước. Khi điền thử, quy luật có khớp cả số sau ô trống không?
+Ghi các bước tăng từ đầu dãy. Bạn có thấy một dãy số lẻ không?
+So phép tính ở bước đầu với bước thứ ba. Giữa chúng có một phép tính nào khác?
+Bỏ dấu cộng trừ rồi nhìn độ lớn của các bước nhảy. Chúng là bình phương của những số nào?
+Khoanh từng cặp số. Trong một cặp, hai số cách nhau bao nhiêu? Từ cặp này sang cặp khác thì sao?
+Thử chia mỗi số thập phân cho số trước nó. Hệ số đó có lặp lại không?
+Khoanh cột May. Trong cột này, những hàng nào thuộc hai cơ sở cần gộp?
+Nếu mỗi nhóm đều nhận 100 yêu cầu, nhóm nào sẽ giải quyết được nhiều nhất?
+Trừ chi phí trước khi so. Mỗi đồng chi ra đem về bao nhiêu tiền ròng?
+Ở từng chuyến, ghế nào còn bán được? Hãy trừ số khách khỏi sức chứa.
+Nếu hoàn đủ tiền, những món bị trả có còn góp doanh thu không?
+Tỉ giá của bảng Anh và euro khác nhau. Mỗi khoản đổi riêng được bao nhiêu đô?
+Nếu bỏ qua dấu âm dương, tháng nào có khoảng cách xa nhất giữa dự báo và thực tế?
+Quy đổi từng tỉ lệ đúng giờ thành số lượt thật trước. Hai nhóm có đông bằng nhau không?
+Tính riêng mỗi cơ sở đủ dùng mấy ngày. Khi một nơi cạn trước, cả hai có còn cùng hoạt động không?
+Đưa hai dây chuyền về cùng một giờ hoạt động trước. Mỗi dây chuyền làm được bao nhiêu món?
+Cột quý 4 là phần cần so. Bạn sẽ dùng những cột nào để tính tổng cả năm?
+Từ quý 2 đến quý 3, sản lượng tăng gấp mấy lần? Hãy thử áp dụng cùng hệ số lần nữa.
+Tìm cột đầu tiên cao hơn 300. Cột vừa chạm mốc có thỏa chữ “exceed” không?
+Chỉ xét những cặp quý liền nhau mà cột sau thấp hơn. Cặp nào giảm nhiều nhất?
+Nếu quý nào cũng đạt đúng 350, cả năm cần bao nhiêu? So với tổng bốn cột thực tế.
+Gộp hai quý đầu và hai quý cuối thành hai nhóm. Có thể chia cả hai tổng cho cùng số nào?
+Đánh dấu lúc đơn giá đổi từ 12 xuống 10 đô. Những quý nào dùng chung một giá?
+Nhu cầu giảm từ quý 1 đến quý 4. Nếu coi lúc xuất phát là 100%, quý nào là mốc?
+Tìm hai cột cao nhất và thấp nhất. Khoảng cách giữa chúng là bao nhiêu?
+Nếu cộng số cuộc gọi cả năm, bạn phải chia cho bao nhiêu ngày làm việc thực tế?
+Dịch dấu phẩy cùng số vị trí ở cả hai số. Khi nào số chia trở thành số nguyên?
+20% của 2.000 là một mốc tính nhẩm. Hai số thật nằm gần mốc đó đến đâu?
+Hãy tách biểu thức ở dấu cộng. Mỗi vế cần thực hiện phép tính nào trước?
+Thử thay 298 bằng 300 và 19,8 bằng 20. Bạn ước lượng được kết quả gần bao nhiêu?
+Đổi cả bình sang ml. Bạn rót được bao nhiêu cốc đủ 125 ml?
+Viết 1,08 triệu thành số đầy đủ. Hai số có thể cùng bỏ mấy số 0 cuối?
+Trong các tích gần 50 nhân 50, thừa số nào nằm hai bên 50 và cách đều nhau?
+Đề yêu cầu làm tròn tổng. Nếu làm tròn từng số trước, phần lẻ nào có thể mất đi?
+Lấy giá của 80 món làm mốc. Bạn cần trừ đi khoản nào để còn 79 món?
+Lần cuối người ta nhân với 0,6. Bạn sẽ làm gì đầu tiên nếu muốn quay ngược về số xuất phát?
+Tổng của 8 số cũ và tổng của 9 số mới chênh nhau đúng bằng khoản nào?
+Biết trung bình của 12 lần đo thì tìm được tổng. Hai nhóm đã biết chiếm bao nhiêu trong tổng đó?
+Xếp năm giá trị theo thứ tự. Vị trí nào có số lượng giá trị bên trái và bên phải bằng nhau?
+Mỗi món bán ra có một phiếu ghi giá. Số phiếu mang hai mức giá có bằng nhau không?
+So hai mức trung bình của từng nhóm với 72. Phần vượt của một nhóm cần bù cho phần hụt nào?
+Muốn trung bình 5 lần là 13 phút, tổng thời gian phải là bao nhiêu?
+Chỉ một giá trị bị thay. Tổng của sáu số tăng bao nhiêu sau khi thay?
+Nếu phân đều tất cả món bán được trong ba ngày, mỗi ngày nhận mấy món?
+Đổi 30 thành 100 có làm thay đổi phần tử đứng giữa sau khi sắp xếp không?
+Hai giai đoạn có những tháng nào chung? Khi trừ hai tổng, những tháng ấy có còn ảnh hưởng không?
+Gạch quãng đường đã chạy và thời gian đã dùng. Phần nào còn lại cho chặng cuối?
+Trong ba ngày đầu, A và B mỗi người làm bao nhiêu phần việc? Ai làm tiếp sau đó?
+Một giờ 45 phút ứng với bao nhiêu phần tư giờ?
+Đổi 8 phút sang giây. Có bao nhiêu khoảng 45 giây trong đó, kể cả phần lẻ?
+Thử chọn hai chặng đều dài 120 km. Chặng nào đòi hỏi nhiều thời gian hơn?
+Sau một giờ, khoảng cách giữa hai tàu giảm nhờ một tàu hay cả hai tàu?
+Trong một giờ, nước vào bao nhiêu phần bể và thoát ra bao nhiêu phần bể?
+Từ lúc đầu tàu chạm sân ga đến lúc đuôi tàu ra hẳn, đầu tàu đi xa hơn chiều dài sân ga bao nhiêu?
+Khi xe sau xuất phát thì xe trước đã đi được bao xa? Mỗi giờ khoảng cách giảm bao nhiêu?
+Tổng số phút chạy của tất cả máy in có đổi khi bạn thêm máy giống hệt nhau không?
+Mức tăng áp dụng cho giá vốn. Mức giảm ngay sau đó tính trên giá nào?
+Tính lãi cũ và lãi mới riêng. Mức tăng lợi nhuận phải so với khoản nào của kỳ trước?
+Hãy chia tổng tiền hóa đơn thành 45 khoản bằng nhau. Mỗi khoản là tiền của mấy món?
+Khoản lãi trên mỗi món được so với giá bán hay với giá vốn?
+Mỗi món bán ra còn lại bao nhiêu sau chi phí riêng? Khoản ấy phải bù những gì?
+Lãi suất được ghi cho một năm. Kỳ gửi tiền kéo dài bao nhiêu phần của năm ấy?
+Hãy đổi bảng Anh sang đô trước. Khoản phí được khấu trừ từ số tiền nào?
+Từ 60 lượt mua, tính phần tiền thu được trước quảng cáo. Khoản nào chỉ trừ một lần?
+Nếu chưa làm sản phẩm nào, cửa hàng vẫn phải trả khoản nào mỗi tháng?
+Phí nền tảng tính trên giá bán. Sau phí còn bao nhiêu cho một món trước khi trừ vốn?
+Hàng không qua kiểm tra có được đưa vào nhóm giao đi không? Tách từng lượt lọc hàng.
+Thử coi mọi vé đều là vé giá thấp. Mỗi lần đổi sang vé người lớn, tổng thu tăng bao nhiêu?
+Viết số tồn ngay sau mỗi lần bán hoặc nhập. Lượt bán cuối tính trên mốc nào?
+Trong hóa đơn, bao nhiêu GB đã nằm trong gói? Phần vượt gói có chịu thuế cùng với phí gốc không?
+Sau khi giữ lại chi phí quản lý, khoản còn lại bằng bao nhiêu phần trăm tiền quyên góp ban đầu?
+Một lô có 25 món nhưng dùng được bao nhiêu món? Hãy tính bằng số đạt chuẩn.
+Tính tổng số đêm của tất cả phòng. Phí dọn dẹp xuất hiện mấy lần trên hóa đơn?
+Hai chiếc xe bán cùng giá nhưng có cùng giá vốn không? Thử suy ngược từng giá vốn.
+Cộng lại khoản giảm giá để khôi phục hóa đơn. Phần nào của hóa đơn không phụ thuộc số km?
+Từ người đăng ký đến người có mặt rồi đến người trả tiền, mỗi bước loại nhóm nào?
+Gạt riêng khoản vận chuyển. Phần tiền còn lại mua được bao nhiêu gói trước khi đổi sang số món?
+Có tất cả bao nhiêu chỗ trong năm chuyến? Hãy tính số chỗ thực sự có khách trước.
+Tốc độ thay đổi ở thời điểm nào? Gộp sản lượng hai giai đoạn trước khi loại hàng lỗi.
+Khoản đã biết là một phần của cửa hàng lớn nhất. Từ ngân sách cửa hàng đó, bạn tìm được mấy phần của tổng?
+Sau khi tính đủ số vở cần mua, nếu còn thiếu vài quyển thì có thể mua lẻ hay phải mua thêm cả gói?
+Chỉ một phần người thêm hàng vào giỏ mua thật. Yêu cầu hoàn tiền lại tính trên nhóm nào?
+Tìm khối lượng công việc trong một ngày cũ. Sau khi tăng năng suất, mỗi ngày làm được thêm bao nhiêu?
+Đổi cà phê sang gam. Trước khi chia theo mỗi cốc, có phần nào không sử dụng được?
+Sáu người chỉ đổi nơi làm việc. Khi một nhóm bớt sáu, nhóm kia thay đổi thế nào?
+Mỗi phút nước vừa vào vừa rò ra. Mực nước thực tăng bao nhiêu lít và cần lên thêm bao nhiêu phần bể?`.split(
+    "\n",
+  );

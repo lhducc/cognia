@@ -144,6 +144,7 @@ function retry(i) {
 }
 function goto(id) {
   modal.close();
+  if (Object.hasOwn(publicPages,id) && location.protocol !== "file:") return navigatePublic(id);
   if (location.hash === "#" + id) route();
   else location.hash = id;
 }

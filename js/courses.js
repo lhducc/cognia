@@ -100,5 +100,5 @@ function course(i) {
  <button class="wide" onclick="playCourse(${i},selectedSets[${i}],2)">${ic("right")} Thử thách</button><p>Chuyển câu sẽ khóa đáp án. Câu bỏ qua được tính 0 điểm.</p>
  <button class="wide self" onclick="playCourse(${i},selectedSets[${i}])">Luyện đề này không tính giờ</button></section>
  ${d.miss.length ? `<button class="wide" onclick="retry(${i})">Ôn lại ${d.miss.length} câu sai hoặc trống</button>` : ""}
- </aside></div></div>`;
+ </aside></div>${sample(i)}</div>`;
 }
