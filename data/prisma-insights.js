@@ -1,25 +1,25 @@
 // A witness, alternative scenario or consistency check, keyed by the original question ID.
 const logicChecks =
-  `Chọn thử một kiểm toán viên. Người này phải là người hướng dẫn, và mọi người hướng dẫn đều là người đào tạo. Nếu công ty chưa có kiểm toán viên nào, cả hai quy tắc vẫn đúng nên chưa thể khẳng định có ít nhất một người.
-Giả sử một người vừa làm phản biện vừa là tác giả. Vì họ phải thuộc nhóm biên tập viên, ta sẽ có một biên tập viên là tác giả, trái với điều 2.
-Chọn một tài xế kiêm giám sát viên mà câu đầu bảo đảm có thật. Người ấy cũng làm kiểm tra, nên bạn đã tìm được một người kiểm tra là tài xế.
-Giữ nguyên người vừa là đại biểu vừa là diễn giả. Vì không đại biểu nào là tình nguyện viên nên ta có một diễn giả ngoài nhóm tình nguyện viên.
-Bắt đầu từ giáo viên cũng làm thiết kế. Mọi giáo viên đều là nghệ sĩ nên chính người thiết kế này là nghệ sĩ.
-Chọn thực tập sinh làm phân tích. Nếu người ấy còn là quản lý thì sẽ trái điều đầu tiên.
-Tìm một cầu thủ không làm trọng tài. Người này không thể là huấn luyện viên vì khi ấy họ bắt buộc phải làm trọng tài.
-Ta biết có một phi công không làm giảng viên. Dù có giảng dạy hay không thì phi công này vẫn là kỹ sư.
-Một người vừa đăng ký vừa là thành viên không thể là nhà tài trợ. Chỉ cần người ấy để chứng minh có người đăng ký mà không tài trợ.
-Thử cho một diễn viên làm ca sĩ. Diễn viên phải là vũ công, nên ta sẽ có một vũ công làm ca sĩ, trái điều 2.
-Chọn người lập kế hoạch cũng là cố vấn theo điều 3. Điều 2 đưa người ấy vào nhóm điều phối viên. Từng đó đã đủ chứng minh kết luận.
-Điều 3 cho ta một giảng viên có thật. Giảng viên này làm nghiên cứu nên không thể là kiến trúc sư.
-Hai chữ “some” có thể chỉ hai nhà đầu tư khác nhau. Chọn nhà đầu tư là đối tác. Điều cuối loại người ấy khỏi nhóm sáng lập.
-Điều 2 xác nhận có người ký. Dù người ấy có làm chứng hay không, điều 1 vẫn xếp người ấy vào nhóm xác nhận.
-Bắt đầu từ một người chạy bộ rồi theo họ qua nhóm bơi tới nhóm đạp xe. Có người đạp xe không chạy bộ cũng không phá vỡ chiều này.
-Thử thêm một nhà sản xuất bất kỳ. Họ phải là người dẫn chương trình, nên theo điều 2 họ cũng là khách mời.
-Chọn người mua không bán hàng. Nếu họ là môi giới thì điều 2 buộc họ bán hàng, trái với người vừa chọn.
-Xét người kiểm thử không có quyền quản trị. Nếu họ là lập trình viên, điều 2 buộc họ có quyền quản trị.
-Chọn phóng viên có thật theo điều 3. Người ấy không thể là nhiếp ảnh gia, nên cũng không thể là dịch giả.
-Lấy người tư vấn kiêm nhà thầu ở câu đầu. Quy tắc áp dụng cho mọi nhà thầu nên người này biết đàm phán. Không cần xét người khác.
+  `Theo quy tắc đầu, mọi kiểm toán viên đều là người hướng dẫn. Vì mọi người hướng dẫn đều là người đào tạo, quy tắc này cũng đúng với mọi kiểm toán viên.
+Nếu một người vừa phản biện vừa là tác giả, người đó sẽ là biên tập viên kiêm tác giả. Điều này trái với quy tắc thứ hai, nên không ai có thể kiêm cả hai vai trò ấy.
+Đề xác nhận có ít nhất một tài xế kiêm giám sát viên. Người này cũng làm công việc kiểm tra, nên có ít nhất một người kiểm tra là tài xế.
+Đề cho biết có người vừa là đại biểu vừa là diễn giả. Vì không đại biểu nào là tình nguyện viên, chính diễn giả đó nằm ngoài nhóm tình nguyện viên.
+Trong nhóm giáo viên có người làm thiết kế. Mọi giáo viên đều là nghệ sĩ, nên ít nhất một người làm thiết kế cũng là nghệ sĩ.
+Trong nhóm thực tập sinh có người làm phân tích. Theo quy tắc đầu, thực tập sinh này không thể đồng thời là quản lý.
+Có một cầu thủ không làm trọng tài. Người này không thể là huấn luyện viên vì mọi huấn luyện viên đều phải làm trọng tài.
+Có một phi công không làm giảng viên. Vì mọi phi công đều là kỹ sư, ta đã tìm được một kỹ sư ngoài nhóm giảng viên.
+Đề xác nhận có người vừa đăng ký vừa là thành viên. Quy tắc dành cho thành viên loại người này khỏi nhóm nhà tài trợ.
+Nếu một diễn viên cũng là ca sĩ thì người đó sẽ vừa là vũ công vừa là ca sĩ. Điều thứ hai loại trừ khả năng này.
+Theo điều thứ ba, có người vừa lập kế hoạch vừa làm cố vấn. Điều thứ hai cho biết chính người ấy cũng thuộc nhóm điều phối viên.
+Điều thứ ba xác nhận có ít nhất một giảng viên. Người đó làm nghiên cứu nên không thể đồng thời là kiến trúc sư.
+Hai lần xuất hiện của “some” có thể chỉ hai nhà đầu tư khác nhau. Với nhà đầu tư là đối tác, quy tắc cuối cho biết người này không thể là nhà sáng lập.
+Điều thứ hai xác nhận có người ký. Dù có làm chứng hay không, người ký này vẫn thuộc nhóm xác nhận theo điều thứ nhất.
+Mọi người chạy bộ đều bơi và mọi người bơi đều đạp xe. Vì vậy, người chạy bộ nào cũng đạp xe, dù chiều ngược lại có thể không đúng.
+Mỗi nhà sản xuất đều là người dẫn chương trình. Quy tắc thứ hai áp dụng cho mọi người dẫn chương trình, nên các nhà sản xuất cũng là khách mời.
+Đề cho biết có người mua hàng nhưng không bán hàng. Nếu là môi giới, họ phải bán hàng theo điều thứ hai, nên người này không thể là môi giới.
+Có người kiểm thử không có quyền quản trị. Người này không thể là lập trình viên vì mọi lập trình viên đều được cấp quyền đó.
+Điều thứ ba xác nhận có phóng viên. Người này không thể là nhiếp ảnh gia, vì thế cũng không thể là dịch giả.
+Câu đầu xác nhận có người vừa tư vấn vừa làm nhà thầu. Vì mọi nhà thầu đều biết đàm phán, người tư vấn này cũng vậy.
 Đơn đã gửi nên thanh toán đã hoàn tất. Khoản thanh toán ấy khiến khách được báo. Hãy dùng điều 2 trước điều 1.
 Nếu khách được báo thì hồ sơ phải được lưu. Hồ sơ chưa lưu nghĩa là khách chưa được báo. Vậy thanh toán cũng chưa thể hoàn tất.
 Khách được báo nên hồ sơ không được lưu. Nếu đã gửi hàng thì hồ sơ phải được lưu, trái với điều vừa tìm.

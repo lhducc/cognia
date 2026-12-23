@@ -35,7 +35,7 @@ const guides = [
     question:
       "A store sold 240 tickets on Friday and 300 on Saturday. By what percentage did ticket sales increase from Friday to Saturday?",
     options: ["20%", "25%", "60%", "80%"],
-    quick: "B · 25%. Cửa hàng bán thêm 60 vé. So với 240 vé ban đầu, mức tăng là 60 ÷ 240 = 25%.",
+    quick: "B · 25%. Cửa hàng bán thêm 300 − 240 = 60 vé. So với 240 vé ban đầu, mức tăng là 60 ÷ 240 × 100 = 25%.",
     deep: "Cụm “from Friday” cho biết thứ Sáu là mốc so sánh. Nếu bạn chia 60 cho 300 và ra 20%, bạn đang tính mức giảm từ 300 vé xuống 240 vé. Cùng chênh lệch 60 vé, nhưng đổi mốc thì phần trăm cũng đổi.",
   },
   {
@@ -58,8 +58,8 @@ const guides = [
       ["square", "white", "navy"],
     ],
     answer: "B",
-    quick: "B · Tam giác trắng, chấm xanh đậm ở góc trên bên trái.",
-    deep: "Tam giác và hình vuông thay phiên nhau, nên ô thứ năm phải là tam giác. Bây giờ so sánh ô 1 và ô 4. Cả hai đều có hình lớn màu xanh ngọc và chấm trắng. Cặp màu lặp lại sau ba bước, nên ô 5 lấy màu của ô 2. Đáp án E đúng màu nhưng sai hình.",
+    quick: "B · Các ô lẻ đều có tam giác. Màu lặp sau ba bước nên ô 5 có tam giác trắng và chấm xanh đậm như ô 2.",
+    deep: "Dáng hình và màu sắc thay đổi theo hai quy luật riêng. Ô 1 và ô 4 khác dáng nhưng cùng có hình lớn màu xanh ngọc và chấm trắng. Đến ô 5, cặp màu của ô 2 xuất hiện lại, còn dáng hình vẫn theo ô 3. Đáp án E đúng màu nhưng sai hình.",
   },
   {
     skill: "Tư duy ngôn ngữ",
@@ -72,7 +72,7 @@ const guides = [
     options: ["True", "False", "Cannot say"],
     quick:
       "C · Cannot say. Đoạn văn cho biết có buổi trực tuyến, nhưng chưa cho biết ai tham dự các buổi đó.",
-    deep: "Có thể tất cả nhân viên mới đều dự một buổi trực tuyến. Cũng có thể một số người chỉ dự trực tiếp. Cả hai tình huống đều khớp với đoạn văn. Muốn chọn False, bạn cần biết có ít nhất một nhân viên mới không dự buổi trực tuyến nào.",
+    deep: "Biết một buổi học được tổ chức chưa cho ta biết ai đã tham dự. Có thể tất cả nhân viên mới đều dự một buổi trực tuyến, cũng có thể vài người chỉ dự trực tiếp. Cả hai tình huống đều khớp với đoạn văn. Muốn chọn False, bạn cần biết có ít nhất một nhân viên mới không dự buổi trực tuyến nào.",
   },
   {
     skill: "Tư duy phản biện",
@@ -88,7 +88,7 @@ const guides = [
       "The team plans to keep flexible hours.",
     ],
     quick: "B · Việc kết thúc đình công đường sắt có thể giúp nhân viên đến đúng giờ hơn.",
-    deep: "Người quản lý thấy hai việc xảy ra liên tiếp rồi gán cho chúng quan hệ nhân quả. Đáp án B đưa ra một nguyên nhân khác cũng giải thích được thay đổi về giờ đến. Ta chỉ cần làm kết luận yếu đi, chưa cần chứng minh nó sai.",
+    deep: "Người quản lý cho rằng thay đổi của mình giúp nhân viên đến đúng giờ vì hai việc xảy ra liên tiếp. Đáp án B đưa ra một nguyên nhân khác cũng giải thích được thay đổi về giờ đến. Ta chỉ cần làm kết luận yếu đi, chưa cần chứng minh nó sai.",
   },
 ];
 mods.forEach((m, i) => {

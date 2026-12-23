@@ -46,10 +46,10 @@ Giả sử 9 người đồng ý và 1 người phản đối. Bạn còn gọi 
 Sau khi thắt dây an toàn, rủi ro vẫn còn. Vậy hành động này đã làm gì với rủi ro?
 Nếu ngày hẹn vẫn có thể thay đổi, bạn có ghi nó vào lịch bằng bút chì hay bút mực?
 Khi đối chiếu một con số với hóa đơn, bạn có nhất thiết phải sửa con số đó không?
-Nhìn vào mốc tháng Sáu. Qua mốc đó, thứ đang được nhắc đến còn hiệu lực không?
+Sau tháng Sáu, hợp đồng thuê còn hiệu lực không?
 Hai báo cáo ghi hai con số khác nhau cho cùng một mục. Từ nào mô tả vấn đề giữa chúng?
 Nếu bạn không muốn làm thì có được phép bỏ qua yêu cầu này không?
-Chú ý cụm “into one database”. Trước và sau thao tác có bao nhiêu nơi lưu dữ liệu?
+Cụm “into one database” cho biết dữ liệu sẽ được lưu ở bao nhiêu nơi sau thay đổi này?
 Một người có thể được phép làm nhưng vẫn chần chừ. Câu này đang nói đến quyền hay ý muốn?
 Nếu bỏ qua một tác động mà kết quả hầu như vẫn vậy, tác động đó lớn đến đâu?
 Nếu công ty muốn “curb travel”, số chuyến đi sẽ thay đổi theo hướng nào?
@@ -145,14 +145,14 @@ Muốn nhận lời nhắc thứ hai thì hóa đơn phải ở tình trạng n�
 Tìm xem quy định nói về toàn bộ hàng giảm giá hay chỉ hàng thanh lý.
 Ba người chắc chắn được mời. Có dòng nào khẳng định danh sách đã hết không?
 Thiết bị K có gặp đúng tình huống đứng sau chữ “if” không?
-Tìm thứ Leo cần xuất trình trước khi được vào.
+Leo cần xuất trình thứ gì trước khi được phép vào?
 Nếu tệp đã mã hóa, bạn sẽ phải làm gì khi mở nó?
 Hãy nghĩ xem ngoài lý do được nêu, trận đấu còn có thể bị hủy vì lý do khác không.
 Đối chiếu từng giấy tờ của Ria với cả hai yêu cầu vào cửa.
 Sau khi nhận thông báo trễ hạn, biên tập viên phải làm gì tiếp?
 Lần ngược từ giấy phép về khóa học rồi về thủ tục trước khóa học.
 Đúng 100 có thỏa từ “exceeds” không?
-Tìm xem đề có nói đây là cách duy nhất để kết quả xảy ra không.
+Đề có khẳng định đây là cách duy nhất để dẫn đến kết quả đó không?
 Đã có khói. Muốn báo động kêu, điều kiện nào nữa phải đúng?
 Có bao nhiêu đội được phép dẫn đầu cùng lúc?
 Đọc kỹ ngoại lệ liên quan đến chữ ký rồi kiểm tra hồ sơ X.
@@ -174,13 +174,13 @@ Ai bắt buộc có mặt ngoài nhóm học viên?
 Hồ sơ được lưu phải có đủ những gì? P còn thiếu gì?
 Nếu chia 20 người thành hai nhóm không trùng nhau, mỗi nhóm có thể có hơn 10 người không?
 Nếu hộp dễ vỡ thì mọi nhãn phải có màu nào?
-Gạch một vạch giữa RED và MAP. Thao tác nào được phép vượt qua vạch đó?
+Quy tắc đảo chữ áp dụng cho từng từ RED và MAP hay cho cả cụm từ?
 Nhấc riêng chữ T ra. Phần còn lại có phải đổi thứ tự không?
 Che ba chữ Coa giống nhau và so ký tự tiếp theo.
 Gạch dưới nguyên âm trong NOTE rồi thực hiện thao tác thay chữ trước.
 Viết riêng chữ đầu của từng từ rồi mới xếp theo bảng chữ cái.
 Tách nhóm khẩn ra trước khi so giờ trong từng nhóm.
-Đổi vị trí các chữ số trước. Lúc này chữ số nào đứng ở giữa?
+Sau khi hoán đổi chữ số đầu và chữ số cuối, chữ số nào nằm ở giữa?
 Viết số thứ tự của từng chữ C, A, B dưới chữ đó.
 Đánh số vị trí ban đầu rồi khoanh những chữ phải giữ trước khi đảo.
 OPEN bắt đầu bằng loại chữ gì? Kiểm tra điều kiện này trước khi bớt chữ.
@@ -196,9 +196,9 @@ function wordLesson(q, id) {
   const mark = q.v.match(/<mark>(.*?)<\/mark>/)?.[1];
   if (id === 150)
     return lesson(
-      "Hãy thử vẫy chào một người ở xa. Bạn vừa làm động tác gì và dùng bộ phận nào để làm động tác đó?",
+      "Khi bạn vẫy chào một người ở xa, bạn dùng bộ phận nào để thực hiện động tác đó? Hai từ trong cặp mẫu được xếp theo thứ tự nào?",
       "Bạn dùng tay để vẫy, cũng như dùng chân để đá. Vì thế “Kick : Foot” giữ đúng vai trò của hai từ.",
-      "Thử đặt mỗi cặp vào câu “Mình dùng … để …”. Chú ý bộ phận nào thực hiện động tác.|“Rub : Back” dễ gây nhầm vì ta vẫn nói “xoa lưng”. Khi bạn xoa lưng cho bạn mình, bàn tay thực hiện động tác, còn lưng là nơi được xoa.",
+      "Cặp mẫu nêu động tác trước, rồi mới đến bộ phận cơ thể thực hiện động tác ấy. Đó là điểm giúp bạn phân biệt hai lựa chọn dễ nhầm.|“Rub : Back” dễ gây nhầm vì ta vẫn nói “xoa lưng”. Khi bạn xoa lưng cho bạn mình, bàn tay thực hiện động tác, còn lưng là nơi được xoa.",
       compareRows(
         ["Wave · Hand", "Dùng tay để vẫy"],
         ["Kick · Foot", "Dùng chân để đá"],
@@ -230,30 +230,73 @@ function wordLesson(q, id) {
     const gloss = q.e.match(/Ở cặp đầu, (.*?)\. Với “.*?”, (.*?)\./);
     const relation = (l, r) => l + " " + rule + " " + r;
     const detail = [
-      "Hãy đọc hai từ trong cùng một tình huống. Khi chỉ thay cách gọi mà ý chính vẫn giữ nguyên, bạn đã tìm đúng quan hệ gần nghĩa.",
+      "Hai từ gần nghĩa có thể thay nhau trong tình huống đang xét mà vẫn giữ được ý chính. Ở ngữ cảnh khác, sắc thái của chúng có thể khác nhau.",
       "Mỗi cặp diễn tả hai phía đối lập của cùng một đặc điểm. Đặc điểm ở cặp thứ hai có thể khác cặp đầu.",
-      "Thử chỉ vào vật lớn rồi tìm bộ phận nhỏ ở bên trong. Nếu đổi chỗ hai từ, bạn sẽ biến vật lớn thành một phần của vật nhỏ.",
-      "Hãy hình dung mình cầm vật ở bên trái để thực hiện việc ở bên phải. Một cặp đặt hành động trước dụng cụ sẽ đảo thứ tự.",
+      "Thứ tự ở đây rất quan trọng. Nếu đảo hai từ, bạn sẽ nói cả vật là một bộ phận của chính chi tiết cấu tạo nên nó.",
+      "Bạn có thể kiểm tra bằng câu “Mình dùng … để …”. Cả hai cặp phải điền được vào câu này theo cùng thứ tự.",
       "Từ bên phải diễn tả mức độ mạnh hơn. Thử đi từ nhẹ đến mạnh ở cả hai cặp, kể cả khi chúng nói về hai cảm giác khác nhau.",
-      "Nếu cần ghi nhãn cho một ngăn chứa nhiều thứ cùng loại, từ bên phải là nhãn ngăn. Từ bên trái là một ví dụ cụ thể trong ngăn đó.",
+      "Từ bên phải gọi tên cả nhóm. Bạn có thể kể thêm những ví dụ khác thuộc nhóm đó để kiểm tra xem mình đã xác định đúng chiều quan hệ chưa.",
       id === 155
         ? "Dược sĩ không nhất thiết sản xuất thuốc, cũng như nhà môi giới không tạo ra cổ phiếu. Họ giúp khách có được sản phẩm ấy."
         : "Người đứng trước có thể tạo ra thứ đứng sau. Hãy phân biệt tác phẩm với dụng cụ người ấy dùng để làm việc.",
     ][q.g];
     const quick = gloss
-      ? relation(x, y) +
-        " (" +
-        gloss[1] +
-        "). Tương tự, " +
-        relation(left, right) +
-        " (" +
-        gloss[2] +
-        ")."
+      ? [
+          "Trong cặp “" +
+            q.q +
+            "”, cả hai từ đều có nghĩa là " +
+            gloss[1] +
+            ". Cặp “" +
+            a +
+            "” cũng gồm hai từ gần nghĩa, cùng chỉ ý “" +
+            gloss[2] +
+            "”.",
+          "Hai từ trong cặp đầu mang nghĩa đối lập (" +
+            gloss[1] +
+            "). Cặp “" +
+            a +
+            "” cũng diễn tả hai ý trái ngược nhau (" +
+            gloss[2] +
+            ").",
+          "Ở cặp đầu, " +
+            gloss[1] +
+            ". Cặp “" +
+            a +
+            "” cũng đi từ bộ phận đến tổng thể vì " +
+            gloss[2] +
+            ".",
+          "Cặp đầu cho biết công dụng của một dụng cụ (" +
+            gloss[1] +
+            "). Cặp “" +
+            a +
+            "” giữ đúng thứ tự dụng cụ rồi đến công dụng (" +
+            gloss[2] +
+            ").",
+          "Cặp đầu diễn tả mức độ tăng dần, từ " +
+            gloss[1] +
+            ". Cặp “" +
+            a +
+            "” cũng đi từ " +
+            gloss[2] +
+            ".",
+          "Trong cặp đầu, " +
+            gloss[1] +
+            ". Cặp “" +
+            a +
+            "” cũng đi từ một ví dụ đến nhóm chứa nó vì " +
+            gloss[2] +
+            ".",
+          "Ở cặp đầu, " +
+            gloss[1] +
+            ". Tương tự, " +
+            gloss[2] +
+            ". Cả hai cặp đều nêu người sáng tạo trước rồi mới đến sản phẩm.",
+        ][q.g]
       : q.e;
     return lesson(
       "Với cặp “" + q.q + "”, " + tests[q.g].replace(/^./, (s) => s.toLowerCase()),
       quick,
-      "Thử đọc hai cặp từ thành câu, giữ nguyên phần nối ở giữa.|" + detail,
+      detail,
       compareRows(["Cặp mẫu", relation(x, y)], ["Cặp phù hợp", relation(left, right)]),
     );
   }
@@ -295,7 +338,7 @@ function wordLesson(q, id) {
       q.e
         .replace("Nhận định diễn đạt đúng hệ quả này.", verdict)
         .replace("Nhận định trái với thông tin này.", verdict),
-      "Đối chiếu nhận định với phần liên quan trong bài.|" + readingCheck(id, bits),
+      readingCheck(id, bits),
       compareRows(["Bằng chứng", evidence], ["Nhận định", bits]),
     );
   }
@@ -303,43 +346,17 @@ function wordLesson(q, id) {
     check = wordInsights[id];
   if (q.t <= 2) {
     const opposite = q.t === 2;
-    const quick =
-      "“" +
-      a +
-      "” " +
-      (opposite ? "trái nghĩa" : "gần nghĩa") +
-      " với “" +
-      mark +
-      "” trong câu này. " +
-      q.e;
     const replaced =
       id === 4
         ? "Everyone on the committee agreed on the decision."
         : v.replace(mark, a).replace("a insignificant", "an insignificant");
     return lesson(
       cue,
-      quick,
-      (opposite
-        ? "Hình dung điều xảy ra trước và sau khi thay từ."
-        : "Thử đọc lại câu với cách nói thứ hai.") +
-        "|" +
-        check,
+      wordMeanings[id],
+      check,
       compareRows(["Câu gốc", v], [opposite ? "Nghĩa ngược lại" : "Cùng ý", replaced]),
     );
   }
-  const focuses = [
-    "",
-    "",
-    "",
-    "So hai cặp từ theo cùng thứ tự.",
-    "Đọc cả câu sau khi điền từ và chú ý phần ngay sau chỗ trống.",
-    "Thử một trường hợp cụ thể xem hai câu có cho cùng kết quả không.",
-    "Đặt nhận định cạnh đoạn văn để kiểm tra từng chi tiết.",
-    "Giữ lại những gì đề cho phép khẳng định.",
-    "Đọc quy tắc trước, rồi xét đúng trường hợp trong đề.",
-    "Theo dõi cùng một người hoặc vật qua từng điều kiện.",
-    "Làm theo đúng thứ tự được giao và giữ lại kết quả sau mỗi bước.",
-  ];
   const rows =
     q.t === 3
       ? [
@@ -363,15 +380,28 @@ function wordLesson(q, id) {
                 [q.t === 5 ? "Câu gốc" : "Đề cho", v],
                 [q.t === 5 ? "Cùng ý" : "Đề hỏi", q.t === 5 ? a : question],
               ];
-  const direct = q.t === 3 || q.t === 4 ? "Chọn “" + a + "”. " : q.t === 6 ? a + ". " : "";
-  return lesson(
-    cue,
-    id === 61
-      ? "Văn phòng đóng cửa cả ngày thứ Sáu. Vì thế “does not open” giữ đúng nghĩa, còn “closes early” vẫn cho phép mở cửa một lúc."
-      : direct + q.e,
-    focuses[q.t] + "|" + check,
-    compareRows(...rows),
-  );
+  const explanations = {
+    61: "Văn phòng đóng cửa cả ngày thứ Sáu. Vì thế “does not open” giữ đúng nghĩa, còn “closes early” vẫn cho phép mở cửa một lúc.",
+    63: "Cụm “not all” cho biết có ít nhất một ứng viên chưa được phỏng vấn. Ta chưa biết chính xác có bao nhiêu người như vậy.",
+    64: "Từ “through” tính cả ngày cuối của khoảng thời gian. Vậy đến hết thứ Hai, bạn vẫn dùng được ưu đãi.",
+    65: "Từ “may” cho biết người được nhắc đến có quyền lựa chọn. Họ có thể làm điều đó nếu muốn.",
+    71: "Muốn được thanh toán thì cần có phê duyệt. Ngay cả khi đã được duyệt, vẫn có thể còn điều kiện khác phải đáp ứng.",
+    75: "Thư viện mở cửa lúc 9 giờ vào ngày thường và 10 giờ vào thứ Bảy. Như vậy ngày thường thư viện mở sớm hơn một giờ.",
+    79: "Văn phòng phía Nam tuyển nhiều người hơn, nhưng ta chưa biết chênh lệch nhân sự ban đầu và số người đã nghỉ. Vì thế chưa thể xác định văn phòng nào đông hơn hiện nay.",
+    88: "Cả hai chuyến tàu đều đến trễ. Nếu chưa biết mỗi chuyến trễ bao lâu thì lịch dự kiến chưa đủ để xác định chuyến nào đến trước.",
+    110: "Vì báo cáo bị trễ nên biên tập viên nhận được thông báo. Theo quy định thứ hai, khi nhận thông báo họ phải ghi lại sự việc.",
+    115: "Chỉ có một đội dẫn đầu. Khi đội xanh đã bị loại, khả năng duy nhất còn lại là đội đỏ.",
+    121: "Tia là thực tập sinh. Quy tắc loại tất cả thực tập sinh khỏi nhóm quản lý, nên Tia không thể là quản lý.",
+    128: "Mọi cây sồi trong vườn đều cao. Vì không cây cao nào trong vườn mới được trồng, ta biết điều đó cũng đúng với mọi cây sồi ở đây.",
+    135: "Quy tắc chỉ đảo chữ cái bên trong từng từ. RED thành DER và MAP thành PAM, nên kết quả là DER PAM.",
+    136: "Chữ T đứng đầu TRAIN sẽ chuyển xuống cuối. Bốn chữ còn lại vẫn theo thứ tự RAIN, nên kết quả là RAINT.",
+    137: "Bốn từ đều bắt đầu bằng “Coa”. Chữ tiếp theo theo thứ tự bảng chữ cái là c, l, r, s nên Coarse đứng thứ ba.",
+    138: "Trong NOTE, hai nguyên âm O và E được thay bằng X. Khi đảo chuỗi NXTX vừa tạo, ta được XTXN.",
+    141: "Sau thao tác đầu, 583 trở thành 385. Chữ số giữa giảm một đơn vị từ 8 xuống 7, nên kết quả là 375.",
+    143: "Các chữ được giữ lại từ MARKET lần lượt là M, R và E. Khi đọc ngược lại, ta được ERM.",
+    149: "A đã được xử lý, còn B bị trùng. Vì thế chỉ còn yêu cầu C cần chuyển lên cấp trên.",
+  };
+  return lesson(cue, wordMeanings[id] || explanations[id] || q.e, check, compareRows(...rows));
 }
 const reasoningCues =
   `210 người là đa số trong nhóm nào? Thử so với cả số người đã trả lời lẫn toàn công ty.
@@ -381,7 +411,7 @@ Bạn nhìn thấy sân ga trống vào một thời điểm. Bạn có nhìn th
 Nếu số màu xanh vừa bằng nửa tổng số thì đã được gọi là đa số chưa?
 Thử phát 61 lượt cho 50 cửa hàng, mỗi cửa hàng nhận một lượt trước.
 Đặt mức tăng của phần đang xét cạnh mức tăng của tổng. Phần nào tăng nhanh hơn?
-Chia doanh thu cho số lượt. Nếu doanh thu tăng mà lượt lại giảm thì mỗi lượt đem về bao nhiêu?
+Doanh thu mỗi lượt bằng tổng doanh thu chia cho số lượt. Nếu tử số tăng mà mẫu số lại giảm, kết quả sẽ thay đổi thế nào?
 Hãy khoanh riêng nhóm đã hoàn thành. Câu hỏi đang dùng nhóm nào làm mốc?
 Thử viết hai phân số với cùng mức tăng 20 nhưng số ban đầu khác nhau.
 Mỗi nơi đóng góp bao nhiêu sản phẩm vào số trung bình chung?
@@ -420,7 +450,7 @@ Thử nghĩ thêm một lựa chọn ngoài hai phương án mà người nói �
 Bỏ đi những từ đồng nghĩa. Lý do còn cung cấp thông tin gì mới không?
 Ngoài việc xảy ra trước, sự kiện đầu có bằng chứng nào cho thấy nó gây ra sự kiện sau?
 Nhiều người cùng tin một dự báo thì dự báo có thể vẫn sai không?
-So sánh việc bớt họp với việc ngừng liên lạc hoàn toàn.
+Nếu công ty bớt họp, nhân viên có còn cách nào khác để liên lạc với nhau không?
 Chưa thấy bằng chứng thất bại thì ta đã quan sát được thành công chưa?
 Thành tích thể thao cho biết điều gì về chuyên môn đang cần đánh giá?
 Ngoài lỗi tệp, còn lý do nào khác khiến bước kiểm tra thất bại không?
@@ -440,7 +470,7 @@ Nếu hai văn phòng khác nhau từ đầu, bạn sẽ chọn nơi áp dụng 
 Khi đám cháy lớn hơn, số người chữa cháy và mức thiệt hại cùng thay đổi thế nào?
 Một ngày mưa có thể làm thay đổi đồng thời nhu cầu đi xe và mua ô không?
 Nhìn vào nhóm vẫn dùng giao diện cũ. Kết quả của họ có đổi không?
-Tách thời điểm khách đặt chỗ khỏi thời điểm hệ thống ghi nhận giao dịch.
+Khách đã đặt chỗ khi nào? Thời điểm đó có trùng với lúc hệ thống ghi nhận giao dịch không?
 Khách cần hỗ trợ nhiều hơn trước hay sau khi quyết định nâng cấp?
 Nếu đơn hàng dễ hơn, năng suất có thể tăng dù lịch làm việc giữ nguyên không?
 Thử so tháng này với đúng tháng ấy ở các năm trước.
@@ -485,7 +515,7 @@ function logicLesson(q, id) {
     return lesson(
       "Giả sử hôm nay bạn vào công ty làm SEO Writer. Theo câu đầu bạn thuộc phòng nào? Câu sau nói gì về giờ làm của phòng đó?",
       "Bạn viết SEO nên thuộc phòng Marketing. Mọi người trong phòng đều làm toàn thời gian, vậy bạn cũng làm toàn thời gian.",
-      "Hãy tưởng tượng phòng Marketing có thêm một bạn thiết kế làm toàn thời gian và không viết SEO. Cả hai thông tin đề cho vẫn đúng.|Vậy một người làm toàn thời gian vẫn có thể làm công việc khác. Chỉ cần tìm được một trường hợp như thế là bạn đã bác bỏ được kết luận ngược.",
+      "Phòng Marketing có thể có cả nhân viên thiết kế làm toàn thời gian. Dù bạn ấy không viết SEO, cả hai thông tin đề cho vẫn đúng.|Vậy một người làm toàn thời gian vẫn có thể làm công việc khác. Chỉ cần tìm được một trường hợp như thế là bạn đã bác bỏ được kết luận ngược.",
       compareRows(
         ["Bạn", "Viết SEO · Thuộc Marketing · Toàn thời gian"],
         ["Bạn thiết kế", "Không viết SEO · Thuộc Marketing · Toàn thời gian"],
@@ -495,7 +525,7 @@ function logicLesson(q, id) {
     return lesson(
       reasoningCues[0],
       "Trong 300 người trả lời có 210 người ủng hộ, tức hơn một nửa. Ta chưa biết đa số trong cả công ty nghĩ gì.",
-      "Thử giữ nguyên 210 phiếu ủng hộ và thay đổi ý kiến của 700 người chưa trả lời.|Cả hai kịch bản đều khớp với khảo sát nhưng kết luận cho toàn công ty lại trái ngược. Chỉ nhóm 300 người đã phản hồi cho ta câu trả lời chắc chắn.",
+      "Điểm còn thiếu là ý kiến của 700 người chưa trả lời. Hai trường hợp dưới đây cho thấy họ có thể thay đổi kết quả đến mức nào.|Cả hai kịch bản đều khớp với khảo sát nhưng kết luận cho toàn công ty lại trái ngược. Chỉ nhóm 300 người đã phản hồi cho ta câu trả lời chắc chắn.",
       compareRows(
         ["Nếu 700 người đều phản đối", "210 / 1.000 người ủng hộ"],
         ["Nếu 700 người đều ủng hộ", "910 / 1.000 người ủng hộ"],
@@ -504,8 +534,8 @@ function logicLesson(q, id) {
   if (id === 162)
     return lesson(
       "Hãy thử giả sử phần mềm có lỗi. Theo quy tắc trong đề, bạn buộc phải nhìn thấy điều gì?",
-      "Nếu có lỗi thì phần mềm chắc chắn bị sập. Phần mềm này không sập, nên theo đề nó không có lỗi. Chỉ kết luận 1 đúng.",
-      "Thử hai khả năng với cùng một chương trình và cùng quy tắc của đề.|Chỉ riêng chương trình này đã đủ bác bỏ câu “Không có phần mềm nào sạch lỗi”. Khi làm dạng này, tạm gác kinh nghiệm thực tế và dùng đúng quy tắc đề cho.",
+      "Theo đề, nếu phần mềm có lỗi thì nó chắc chắn bị sập. Chương trình này vẫn chạy, nên ta loại được khả năng nó có lỗi. Chỉ kết luận 1 đúng.",
+      "Điểm quyết định là quy tắc trong đề nói mọi lỗi đều khiến phần mềm bị sập. Điều gì sẽ mâu thuẫn nếu ta giả sử chương trình vẫn có lỗi?|Chỉ riêng chương trình này đã đủ bác bỏ câu “Không có phần mềm nào sạch lỗi”. Khi làm dạng này, tạm gác kinh nghiệm thực tế và dùng đúng quy tắc đề cho.",
       compareRows(
         ["Giả sử có lỗi", "Phải bị sập, trái với quan sát."],
         ["Không có lỗi", "Phù hợp với việc chương trình vẫn chạy."],
@@ -514,15 +544,21 @@ function logicLesson(q, id) {
   if (id < 20) {
     const first = facts.find((x) => x.startsWith("Some ")) || facts[0];
     const hint = first.startsWith("Some")
-      ? "Giữ nguyên một người mà câu này nhắc tới. Họ còn thuộc nhóm nào, hay bị loại khỏi nhóm nào?"
-      : "Thử theo một người từ nhóm đầu sang nhóm kế tiếp. Quy tắc nào áp dụng cho cả nhóm ấy?";
+      ? "Trong câu “" +
+        first +
+        "” có ít nhất một người thuộc nhóm được nhắc đến. Các điều kiện khác cho ta biết thêm gì về người ấy?"
+      : "Quy tắc “" + first + "” áp dụng cho những ai? Trong số đó, ai cũng chịu quy tắc tiếp theo?";
+    const why = /Some/i.test(a)
+      ? "Từ “some” chỉ cần một trường hợp thỏa mãn. Khi đã tìm được người đáp ứng cả hai điều kiện, ta có đủ căn cứ cho kết luận này, dù chưa biết gì thêm về những người khác."
+      : id === 0
+        ? "Ngay cả khi công ty chưa có kiểm toán viên nào, hai quy tắc vẫn đúng. Chúng cho biết một kiểm toán viên sẽ có vai trò gì, nhưng chưa cho biết công ty có bao nhiêu kiểm toán viên."
+        : a.startsWith("No ")
+          ? "Bạn có thể kiểm tra bằng cách giả sử một người thuộc cả hai nhóm trong kết luận. Nếu người đó buộc phải thỏa hai điều kiện loại trừ nhau, hai nhóm không thể có thành viên chung."
+          : "Quy tắc áp dụng cho cả một nhóm cũng áp dụng cho từng nhóm nhỏ nằm trong đó. Chiều ngược lại cần thêm dữ kiện vì nhóm lớn có thể còn những thành viên khác.";
     return lesson(
-      "Bắt đầu với “" + first + "” " + hint,
+      hint,
       logicChecks[id],
-      "Áp dụng từng điều cho cùng một người. Hãy để ý xem đề nói về cả nhóm hay chỉ một vài người.|" +
-        (/Some/.test(a)
-          ? "Chỉ cần tìm được một người thỏa câu kết luận. Người đó chưa chắc đại diện cho những người còn lại."
-          : "Nếu có ngoại lệ, người đó sẽ vi phạm ít nhất một trong các quy tắc trên. Hãy thử đi ngược từ kết luận để tìm xem quy tắc nào bị phá vỡ."),
+      why,
       compareRows(...facts.map((x, i) => ["Điều " + (i + 1), x]), ["Suy ra", a]),
     );
   }
@@ -532,13 +568,13 @@ function logicLesson(q, id) {
     const subject = start.toLowerCase().split(" ").slice(0, 2).join(" ");
     const linked = facts.slice(0, -1).find((f) => f.toLowerCase().includes(subject)) || facts[0];
     return lesson(
-      "Đề đã xác nhận “" +
+      "Ta đã biết “" +
         start +
-        "” Thử đối chiếu với “" +
+        "” Quy tắc liên quan là “" +
         linked +
-        "” Bạn có thể đi xuôi theo quy tắc hay cần kiểm tra điều gì bị loại?",
+        "” Từ đó, điều gì chắc chắn xảy ra và khả năng nào bị loại?",
       logicChecks[id],
-      "Đọc từ sự việc đã biết rồi tìm từng hệ quả. Mỗi dòng bên dưới là một điều bạn đã có đủ căn cứ để ghi lại.|Bạn có thể đọc xuôi khi điều kiện đã xảy ra. Nếu đề cho biết kết quả bắt buộc đã không xảy ra, hãy đọc ngược để loại điều kiện dẫn đến kết quả ấy.",
+      "Với quy tắc “nếu A thì B”, biết A xảy ra là đủ để kết luận B. Nếu B không xảy ra, ta cũng loại được A.|Bạn có thể kiểm tra từng dòng bên trên bằng cách tìm quy tắc nối nó với dữ kiện trước đó. Chỉ biết B xảy ra thì chưa đủ để kết luận A.",
       compareRows(["Đã biết", start], ...chain.map((part, i) => ["Bước " + (i + 1), part])),
     );
   }
@@ -558,13 +594,19 @@ function logicLesson(q, id) {
     });
     const position = order.indexOf(a);
     return lesson(
-      "Hãy xếp thử theo điều kiện “" +
+      "Trong điều kiện “" +
         anchor +
-        "”. Đâu là hai vị trí có thể đặt trước khi điền phần còn lại?",
+        "”, hai vị trí phải cách nhau bao xa? Điều này giúp bạn loại được những cách xếp nào?",
       position < 0
-        ? "Xếp từ trái qua phải được " + order.join(" → ") + ". " + anchor + "."
+        ? "Thứ tự duy nhất thỏa tất cả điều kiện là " +
+            order.join(" → ") +
+            ". Chẳng hạn, với điều kiện “" +
+            anchor +
+            "”, " +
+            trace[clues.indexOf(anchor)][1] +
+            "."
         : a + " ở vị trí thứ " + (position + 1) + " từ trái sang. Thứ tự là " + order.join(" → ") + ".",
-      "Hãy đánh số từ trái sang phải, bắt đầu bằng 1. Kiểm tra từng điều kiện trên hàng vừa xếp.|" +
+      "Bảng dưới đây đánh số vị trí từ trái sang phải để bạn có thể đối chiếu từng điều kiện với thứ tự vừa tìm được.|" +
         (anchor.includes("immediately")
           ? "“Immediately before” yêu cầu hai vị trí liền nhau. Nếu giữa hai tên còn chỗ trống, dù thứ tự đúng thì vẫn phải xếp lại."
           : anchor.includes("exactly")
@@ -574,18 +616,26 @@ function logicLesson(q, id) {
     );
   }
   if (id < 160) {
-    const how = [
-      "Kiểm tra kết luận bằng một trường hợp cụ thể.",
-      "Thử bỏ điều mà kế hoạch đang dựa vào.",
-      "Thử giữ nguyên dữ kiện và đổi kết luận.",
-      "Hãy xét thêm một cách để kiểm tra nguyên nhân.",
-      "Hãy xem thông tin nào có thể làm bạn đổi quyết định.",
-    ][q.t - 4];
-    const cue = reasoningCues[id - 60];
+    const clearer = {
+      61: "Hai cửa hàng có lợi nhuận giảm và hai cửa hàng giữ nguyên mức lãi. Vậy không cửa hàng nào tăng lợi nhuận, dù chưa chắc có cửa hàng bị lỗ.",
+      71: "Trong 70 khách gia hạn đã có 20 người nâng cấp. Vì vậy còn 70 − 20 = 50 người gia hạn mà không nâng cấp.",
+      100: "Ý kiến của hai người chỉ cho biết họ nghĩ gì. Mẫu này quá nhỏ để suy ra quan điểm của cả công ty.",
+      101: "Cách ăn mặc của người làm phép tính không cho biết kết quả đúng hay sai. Muốn bác bỏ kết quả, ta cần tìm lỗi trong chính phép tính.",
+      102: "Lập luận coi hai lựa chọn đã nêu là tất cả khả năng, dù chưa có dữ kiện nào loại trừ một phương án khác.",
+      104: "Việc này xảy ra trước việc kia chỉ cho biết thứ tự thời gian. Vẫn có thể có nguyên nhân khác dẫn đến kết quả ấy.",
+      105: "Nhiều người cùng tin vào một dự báo vẫn có thể cùng dựa trên một giả định sai. Mức độ đồng thuận chưa đủ để xác nhận dự báo.",
+      106: "Đề xuất ban đầu chỉ muốn giảm số cuộc họp. Phản bác việc ngừng mọi giao tiếp là phản bác một đề xuất khác hẳn.",
+      107: "Khi chưa thấy bằng chứng thất bại, ta vẫn có thể chưa có đủ dữ liệu. Vì vậy chưa thể kết luận kế hoạch chắc chắn thành công.",
+      123: "Đám cháy lớn thường cần nhiều lính cứu hỏa hơn và cũng gây thiệt hại lớn hơn. Quy mô đám cháy có thể giải thích vì sao hai con số cùng tăng.",
+      136: "Nếu hai nhóm được giảm giá như nhau và chỉ khác phí giao hàng, ta sẽ dễ xác định tác động riêng của phí giao hàng hơn.",
+      143: "Tên đường dễ đọc hơn chưa cho biết chi phí vận chuyển có giảm hay không. Vì vậy đây là lý do yếu nhất để chuyển kho.",
+      145: "Một mệnh đề dùng từ “luôn luôn” phải đúng trong mọi trường hợp. Chỉ cần một ngoại lệ đáng tin cậy là đủ để bác bỏ nó.",
+      157: "Phân vị 99 cho biết ngưỡng thời gian chờ mà khoảng 99% người dùng không vượt quá. Chỉ số này giúp phát hiện những lần chờ rất lâu mà số trung bình có thể che khuất.",
+    };
     return lesson(
-      cue,
-      q.e,
-      how + "|" + argumentChecks[id - 61],
+      reasoningCues[id - 60],
+      clearer[id] || q.e,
+      argumentChecks[id - 61],
       compareRows([v ? "Tình huống" : "Đề hỏi", v || q.q], ["Cần xét", a]),
     );
   }
@@ -600,9 +650,9 @@ function logicLesson(q, id) {
     const check =
       checks[id] ||
       (text.startsWith("Either")
-        ? "Hãy gạch phương án thuê ngoài vì câu thứ hai đã loại nó. Trong hai cách kiểm tra chỉ còn cách tại chỗ."
+        ? "Câu thứ hai đã loại khả năng thuê ngoài. Trong hai cách kiểm tra chỉ còn cách tại chỗ."
         : text.startsWith("Some")
-          ? "Chọn một nhân viên nằm trong cả hai nhóm. Quyền xem tài liệu áp dụng cho tất cả người thuộc nhóm thứ hai, nên nhân viên vừa chọn cũng có quyền ấy."
+          ? "Đề xác nhận có ít nhất một nhân viên thuộc cả hai nhóm. Quyền xem tài liệu áp dụng cho tất cả người thuộc nhóm thứ hai, nên nhân viên này cũng có quyền ấy."
           : text.startsWith("Only")
             ? second.startsWith("None")
               ? "Giả sử một người trong cuộc họp có thể đổi trạng thái. Người ấy phải thuộc nhóm được cấp quyền. Câu thứ hai lại loại toàn bộ người dự họp khỏi nhóm này."
@@ -615,15 +665,14 @@ function logicLesson(q, id) {
                 ? "Giả sử một người thuộc cả nhóm đầu lẫn nhóm bị loại ở điều 2. Điều 1 đưa họ vào nhóm thứ hai, nơi điều 2 cấm chính sự kết hợp ấy."
                 : "Người này có làm ca tối. Nếu họ thuộc nhóm được nhắc ở đầu quy tắc, họ phải được nhận phụ cấp. Thực tế họ không nhận phụ cấp.");
     const cue = text.startsWith("Either")
-      ? "Gạch bỏ một khả năng trong “" + text + "” bằng thông tin ở câu sau. Còn lại cách nào?"
+      ? "Trong hai khả năng ở câu “" + text + "”, câu sau loại trừ khả năng nào?"
       : text.startsWith("If")
         ? "Trong câu “" + text + "”, điều gì phải xảy ra trước? Câu sau cho biết điều gì về kết quả?"
         : "Đọc “" + second + "” rồi quay lại câu đầu. Ai trong câu này phải tuân theo quy tắc ấy?";
     return lesson(
       cue,
       q.e,
-      "Giữ nguyên hai điều đề cho. Hãy thử xem một trường hợp cụ thể có làm chúng mâu thuẫn không.|" +
-        check,
+      check,
       compareRows(...blocks.map((x, i) => [i < 2 ? "Điều " + (i + 1) : "Kết luận " + (i - 1), x]), [
         "Suy ra",
         a,
@@ -636,14 +685,14 @@ function logicLesson(q, id) {
       : a.includes("irrelevant")
         ? "Thử đổi chi tiết ở câu 2 thành điều ngược lại. Nếu việc đó không giúp kiểm tra câu 1 thì hai câu chỉ tình cờ nói về cùng người hoặc chủ đề."
         : a.includes("supports")
-          ? "Bỏ câu 2 đi thì ta mất kết quả thử nghiệm. Đây là dữ liệu mới để kiểm tra nhận định, nên câu sau củng cố câu đầu."
-          : "Che câu 1 rồi đọc câu 2. Bạn vẫn nhận được cùng một thông tin, chỉ là cách diễn đạt đã đổi. Không có thêm phép đo hay quan sát mới.";
+          ? "Câu thứ hai cung cấp kết quả thử nghiệm mà câu đầu chưa nêu. Đây là dữ liệu mới để kiểm tra nhận định, nên câu sau củng cố câu đầu."
+          : "Dù đọc riêng câu nào, bạn vẫn nhận được cùng một thông tin. Không có thêm phép đo hay quan sát mới.";
     return lesson(
       "Ở câu “" +
         text +
         "”, người viết muốn khẳng định điều gì? Câu 2 có làm bạn tin điều ấy hơn, bác bỏ nó hay chỉ đổi cách nói?",
       q.e,
-      "Đọc hai câu cạnh nhau và tìm phần thông tin chỉ có ở câu thứ hai.|" + note,
+      note,
       compareRows(["Câu 1", text], ["Câu 2", second], ["Quan hệ", a]),
     );
   }
@@ -670,7 +719,7 @@ function logicLesson(q, id) {
     return lesson(
       cue,
       q.e,
-      "Tự chấm hai lần. Lần đầu chỉ xét người đó đã làm gì. Lần sau mới xét cách hệ thống hoặc tổ chức phản ứng.|" +
+      "Câu hỏi này có hai ý riêng. Hành động có tuân thủ quy định không? Sau hành động ấy, hệ thống có phản ứng đúng như quy định dự báo không?|" +
         (valid
           ? expected
             ? "Ở đây người thực hiện đã làm đúng và kết quả cũng khớp quy định."
@@ -720,10 +769,9 @@ function logicLesson(q, id) {
             ? "Bằng chứng nào đo đúng kết quả được dự báo?"
             : "Còn điều gì có thể giải thích cùng kết quả?"),
     dependencies[id] ? check : q.e,
-    "Đặt điều được chọn cạnh dự đoán ban đầu. Hãy thử thay đổi riêng điều này.|" +
-      (dependencies[id]
-        ? "Chỉ cần giả định này mất đi, cách tạo ra kết quả mà đề nêu đã thiếu một bước. Ngay cả khi điều kiện này có thật, ta vẫn cần số liệu để biết kết quả có tăng hay không."
-        : check),
+    dependencies[id]
+      ? "Chỉ cần giả định này mất đi, cách tạo ra kết quả mà đề nêu đã thiếu một bước. Ngay cả khi điều kiện này có thật, ta vẫn cần số liệu để biết kết quả có tăng hay không."
+      : check,
     compareRows(["Lập luận", text], ["Điều cần xét", a]),
   );
 }
@@ -749,7 +797,7 @@ const numberCases = [
   [
     "After ",
     "Sau khi kiểm tra lượt đầu, còn bao nhiêu trong số @ món? Đội thứ hai lấy 40% của phần nào?",
-    "Hãy tưởng tượng dời các món đã kiểm tra sang một thùng riêng. Khi đội thứ hai đến, họ chỉ thấy các món còn trong thùng cũ. Sau khi họ lấy 40%, trong thùng ấy còn 60% của số vừa thấy.",
+    "Đội thứ hai chỉ kiểm tra những món chưa được đội đầu xem qua. Vì họ kiểm tra 40% số này, phần còn lại sau hai lượt bằng số món ban đầu × tỉ lệ còn sau lượt đầu × 60%.",
   ],
   [
     "How much must",
@@ -759,7 +807,7 @@ const numberCases = [
   [
     "A driver",
     "Tính thời gian đi từng chặng @ km. Đồng hồ có dừng khi tài xế nghỉ không?",
-    "Bạn có thể nghĩ đến số trên đồng hồ xe khi xuất phát và khi tới nơi. Muốn biết mỗi giờ cả chuyến đi được bao xa, hãy chia tổng quãng đường cho toàn bộ thời gian, kể cả nửa giờ nghỉ.",
+    "Vận tốc trung bình cho cả chuyến bằng tổng quãng đường chia cho thời gian từ lúc khởi hành đến lúc tới nơi. Nửa giờ nghỉ vẫn tính vào thời gian đó.",
   ],
   [
     "An event",
@@ -769,7 +817,7 @@ const numberCases = [
   [
     "Two scanners",
     "Máy nhanh cần @ phút cho cả lô. Trong thời gian chạy chung, từng máy đã xử lý được phần nào?",
-    "Coi cả lô là một chồng giấy. Hai máy cùng rút giấy khỏi chồng nên lượng đã quét được cộng lại. Sau khi máy chậm dừng, chỉ lấy phần giấy còn sót chia cho tốc độ máy nhanh.",
+    "Khi hai máy cùng chạy, số tài liệu đã quét bằng tổng phần việc của cả hai máy. Từ lúc máy chậm dừng, thời gian còn lại chỉ phụ thuộc vào số tài liệu chưa quét và tốc độ của máy nhanh.",
   ],
   [
     "The bars",
@@ -799,7 +847,7 @@ const numberCases = [
   [
     "The table shows",
     "Đề hỏi hai cơ sở ngoài A. Ở mỗi nơi, bạn cần loại những sản phẩm nào trước khi cộng?",
-    "Dùng hai thùng cho mỗi cơ sở, một thùng đạt và một thùng bị loại. Chỉ cộng hai thùng đạt của B và C. Số dư của A không làm thay đổi hai thùng này.",
+    "Đề chỉ hỏi sản phẩm đạt chuẩn của B và C. Ở mỗi cơ sở, số đạt chuẩn bằng tổng sản lượng trừ số bị loại. Dữ liệu của A sẽ không ảnh hưởng đến tổng này.",
   ],
   [
     "East refunds",
@@ -824,12 +872,12 @@ const numberCases = [
   [
     "A price",
     "Giá cuối là @. Khi cửa hàng giảm bao nhiêu phần trăm, giá trị nào được xem là 100%?",
-    "Hãy tua ngược hai lần đổi giá. Trước hết khôi phục số tiền ngay trước lần giảm. Giá đó bằng 125% giá ban đầu, nên chia tiếp cho 1,25 để trở về lúc đầu.",
+    "Giá cuối đã trải qua hai lần điều chỉnh. Muốn tìm lại giá ban đầu, ta lần lượt đảo hai phép tính, bắt đầu từ lần giảm gần nhất.|Giá gốc = Giá cuối ÷ (100% − Tỉ lệ giảm) ÷ (100% + Tỉ lệ tăng).",
   ],
   [
     "A pump",
     "Trong một phút máy bơm đưa vào bao nhiêu phần của bể nếu mất @ phút để bơm đầy? Cống lấy đi bao nhiêu?",
-    "Hãy đánh dấu mực nước ngay lúc đầu. Nước vừa vào vừa ra, nên mực nước chỉ tăng bằng phần chênh mỗi phút. Bể đã chứa một nửa, bạn chỉ cần tính thời gian cho nửa còn trống.",
+    "Bể đã đầy một nửa, nên ta chỉ cần tính thời gian cho nửa bể còn lại. Lượng nước thực tăng mỗi phút bằng lượng bơm vào trừ lượng thoát ra.",
   ],
   [
     "A quality",
@@ -839,17 +887,17 @@ const numberCases = [
   [
     "Which pair of",
     "Đánh dấu cách một số bắt đầu từ @, rồi đọc những vị trí còn lại. Hai ô trống cùng nằm trên dãy nào?",
-    "Các số ở vị trí lẻ và chẵn giống hai hàng ghế xen kẽ. Cả hai ô trống nằm ở hàng chẵn, vì vậy hãy dùng các số ở hàng đó để dự đoán.",
+    "Cả hai ô trống đều ở vị trí chẵn. Dãy ở vị trí lẻ tăng bằng phép cộng, còn các số ở vị trí chẵn gấp đôi sau mỗi lượt. Vì vậy ta chỉ cần tiếp tục nhân đôi để điền hai ô này.",
   ],
   [
     "Which value",
-    "Bắt đầu ở @, đọc cách một số rồi chuyển sang hàng còn lại. Dấu hỏi thuộc hàng nào?",
+    "Nếu chỉ đọc các số ở vị trí lẻ, bắt đầu từ @, bạn thấy chúng tăng thế nào? Các vị trí chẵn có theo cùng quy luật đó không?",
     "Tách hai dãy ra giúp bỏ qua khoảng nhảy lớn giữa hai số đứng sát nhau. Sau khi điền, hãy kiểm tra cả bước từ số vừa điền sang số đã biết phía sau.",
   ],
   [
     "A $",
     "Từ giá @, cửa hàng giảm trước rồi mới thu phí. Phí 10% tính trên hóa đơn ở bước nào?",
-    "Hãy hình dung nhân viên in hai hóa đơn. Tờ đầu đã trừ tiền giảm giá. Phí dịch vụ chỉ được tính trên số tiền in trên tờ đó, nên không thể cộng trừ thẳng hai tỉ lệ.",
+    "Khi tính phí dịch vụ, cửa hàng lấy giá đã giảm làm mốc. Tổng phải trả bằng giá niêm yết nhân với tỉ lệ giá còn lại rồi nhân với 110%.",
   ],
   [
     "The last assessment",
@@ -859,12 +907,12 @@ const numberCases = [
   [
     "The chart shows new",
     "Ghép tháng 1 với tháng 2, rồi tháng 3 với tháng 4. Hai cặp này chênh nhau bao nhiêu?",
-    "Hãy tưởng tượng mỗi cột là một danh sách người mới. Đề muốn so hai giai đoạn dài bằng nhau, nên ghép các danh sách trong mỗi giai đoạn trước khi tìm chênh lệch.",
+    "Đề so tổng số người mới của hai giai đoạn dài bằng nhau. Vì vậy ta cộng số người trong từng cặp tháng trước khi tìm chênh lệch.",
   ],
   [
     "The chart shows monthly expenses",
     "Muốn đạt trung bình @ trong năm tháng, cả năm tháng được chi tổng cộng bao nhiêu?",
-    "Hãy coi đây là một phong bì ngân sách cho năm tháng. Lấy tổng tiền được chi trừ lần lượt bốn khoản đã biết. Phần còn lại chính là số tiền của tháng 5.",
+    "Để đạt mức trung bình yêu cầu, tổng chi trong năm tháng phải bằng mức đó nhân với 5. Sau khi trừ chi phí bốn tháng đầu, ta biết tháng cuối còn được chi bao nhiêu.",
   ],
 ];
 function numberLesson(q, id) {
@@ -877,21 +925,14 @@ function numberLesson(q, id) {
     return lesson(
       numberPrompts[id],
       "Bạn được 100 điểm và còn thiếu 20 điểm để đậu. Mức vừa đủ đậu là 120 điểm. Đó là một nửa tổng điểm, nên cả bài có 120 × 2 = 240 điểm.",
-      "Hãy đặt điểm đậu vào đúng giữa thang điểm vì đề cho biết đạt 50% là đậu. Bạn đang đứng ở mốc 100, cách điểm giữa 20 điểm.|Nếu bạn ra 200, hãy thử kiểm tra ngược. Một nửa của 200 là 100, vậy bạn đã vừa đủ đậu. Điều này trái với chi tiết còn thiếu 20 điểm.",
+      "Mốc đậu là 50% tổng điểm. Vì 100 điểm vẫn còn thiếu 20 điểm nên mốc giữa thang điểm phải là 120.|Nếu tổng điểm chỉ là 200 thì 100 điểm đã đủ đậu, trái với dữ kiện còn thiếu 20 điểm.",
       '<div class="halfMarks"><span>120 điểm đầu</span><span>120 điểm còn lại</span></div><div class="marksScale"><span>0</span><span>Đậu · 50%</span><span>240</span></div>',
-    );
-  if (id === 60)
-    return lesson(
-      "Thử gộp hai lớp thành một hàng 50 học sinh. Lớp đông hơn đóng góp bao nhiêu điểm vào tổng của hàng đó?",
-      "Lớp 20 bạn góp 20 × 70 = 1.400 điểm. Lớp 30 bạn góp 30 × 80 = 2.400 điểm. Chia đều 3.800 điểm cho 50 bạn được 76 điểm mỗi bạn.",
-      "Chia học sinh thành từng nhóm 10 bạn. Lớp đầu tương đương hai nhóm, lớp sau tương đương ba nhóm.|Nếu lấy trung bình 70 và 80, bạn đang cho hai lớp sức nặng bằng nhau. Lớp có điểm cao lại đông hơn nên kết quả phải nghiêng về 80 một chút.",
-      compareRows(["20 học sinh", "70 · 70"], ["30 học sinh", "80 · 80 · 80"]),
     );
   if (id === 201)
     return lesson(
       numberPrompts[id],
       "Sau lượt đầu còn 9/10 số bánh. Alex làm một phần tư số còn lại nên vẫn còn ba phần tư của 9/10, tức 27/40.",
-      "Thử với 40 chiếc để mỗi phần đều là số nguyên. Sau khi người đầu tiên làm 4 chiếc, Alex chỉ nhìn thấy danh sách 36 chiếc còn thiếu.|Nếu tính 25% của 40 bạn sẽ cho Alex làm 10 chiếc. Nhưng đề chỉ giao cho Alex một phần tư của 36 chiếc còn lại.",
+      "Với 40 chiếc bánh, lượt đầu hoàn thành 4 chiếc. Alex chỉ cần tính một phần tư của 36 chiếc còn lại.|Vậy vẫn còn 27 trong số 40 chiếc ban đầu, đúng bằng phân số vừa tìm được.",
       compareRows(
         ["Ban đầu", "40 chiếc"],
         ["Sau lượt đầu", "40 − 4 = 36 chiếc"],
@@ -936,85 +977,135 @@ function numberLesson(q, id) {
       if (extra[row[0]]) hint += " " + extra[row[0]];
       if (row[0] === "Which pair of")
         hint =
-          "Đọc cách một số bắt đầu từ " +
+          "Nếu dãy thứ nhất bắt đầu từ " +
           vals[0] +
-          ", rồi đọc lại từ " +
+          " và dãy thứ hai bắt đầu từ " +
           vals[1] +
-          ". Hai ô trống thuộc dãy nào?";
+          ", hai ô trống thuộc dãy nào?";
     }
   }
-  if (q.t === 3) {
-    const seq = d.replace(/\s*[,·]\s*/g, " · ");
-    model = compareRows(["Đề cho", seq], ["Kết quả", ans]);
-  }
+
   const custom = {
-    85: "Hãy chia 640 thành mười phần bằng nhau. Một phần là 64, nửa phần là 32. Ghép hai lượng này thành 96, tức 10% cộng thêm 5%.",
-    100: "Trên cân, ba phần bơ nặng 240 g nên mỗi phần nặng 80 g. Đường chiếm hai phần cùng cỡ, tức 160 g. Không cần tính cả lượng bột.",
     202: "Nếu có 36 việc, 75% là 27 việc. Tách 27 việc thành 9 nhóm, mỗi nhóm 3 việc. Bảy nhóm là 21 việc, nhiều hơn nửa nhưng ít hơn ba phần tư của 36.",
     203: "Từ 5 đến 12, nhân đôi được 10 rồi thêm 2. Từ 12 đến 26, nhân đôi được 24 rồi cũng thêm 2. Cứ dùng kết quả vừa tìm làm số bắt đầu của bước sau.",
     204: "Thử xếp các khối lập phương có mỗi cạnh dài 2, 3, 4, 5, 6 và 7 viên. Khối cuối phải có 7 × 7 × 7 = 343 viên. Con số 243 không khớp.",
-    205: "Nhìn cả sau ô trống. Từ 10 xuống 2 là chia 5. Đi ngược một bước, số đứng trước 10 phải là 10 × 4, tức 40.",
+    205: "Số sau ô trống cũng giúp ta kiểm tra đáp án. Từ 10 xuống 2 là chia cho 5. Bước ngay trước đó chia cho 4 nên số cần tìm bằng 10 × 4 = 40.",
     206: "Với mỗi cổ phiếu, bạn thu về 12 đô nhưng đã bỏ ra 5 đô để mua. Phần thực sự tăng trong ví chỉ là 7 đô. Lặp lại với 100 cổ phiếu.",
-    207: "Cộng các môn của cùng một bạn rồi mới so giữa các bạn. Có thể có nhiều bạn cùng đứng cuối nhưng điểm thấp nhất vẫn chỉ cần lấy một lần.",
+    207: "Điểm cần so sánh là tổng điểm của từng học sinh. Nhiều bạn có thể cùng đứng cuối nhưng khi tính chênh lệch ta chỉ dùng mức điểm thấp nhất một lần.",
     208: "Một người nộp nhiều tiền hơn có thể vẫn chịu thuế suất thấp hơn nếu lương cao hơn nhiều. Chia thuế cho lương của chính người đó trong đúng năm đang xét.",
-    209: "Tưởng tượng tách doanh số nhà hàng thành năm phần bằng nhau. Mức tăng 20% tương ứng thêm một phần. Câu hỏi cần tổng sau tăng, nên giữ cả năm phần ban đầu.",
+    209: "Doanh số mới gồm toàn bộ doanh số cũ và 20% tăng thêm. Vì vậy, ta có thể tính trực tiếp bằng cách lấy doanh số cũ nhân với 120%.",
     210: "Thử kiểm tra nhóm 40–44. Hai lần 33% là 66%, nhỏ hơn 67% nên nhóm này được tính. Nếu nữ chỉ vừa bằng hai lần nam thì chữ “more” sẽ loại nhóm ấy.",
-    211: "Tưởng tượng mỗi cổ phiếu Y ở năm đầu có một phiếu nhận 2 đô. Với 10.000 phiếu, bạn nhận 20.000 đô. Không cộng thêm cổ tức của những công ty khác.",
+    211: "Cổ tức trên biểu đồ được tính cho một cổ phiếu. Khoản thực nhận bằng số cổ phiếu Y đang giữ nhân với cổ tức của Y trong đúng năm được hỏi.",
     212: "Theo giả thiết tỉ lệ trong đề, khi lợi nhuận chỉ bằng 40% mức mốc thì phần cổ tức tương ứng cũng bằng 40% mức mốc. Chọn năm có số liệu dễ chia để hạn chế sai số.",
     214: "Nếu một người làm một giờ thì đó là một giờ công. Mười người cùng làm mười giờ tạo ra 100 giờ công mỗi ngày. So với 250 giờ công cần có, ta cần hai ngày rưỡi.",
     217: "Mỗi nhóm tuổi có đúng một phiếu, bất kể nhóm ấy đông hay ít người. Nam và nữ cộng lại bằng 100%, nên chỉ cần kiểm tra nhóm nào nam vượt 50%.",
     219: "Nhân đôi 25 cho 50, cao hơn số kế tiếp một đơn vị. Nhân đôi 49 cho 98, cũng cao hơn một đơn vị. Thử đúng thao tác ấy với 97.",
   };
-  // Basic practice can regenerate quantities under the same ID.
-  const amount = Number(quick.match(/\d+/)?.[0]);
-  if (id === 0) {
-    const sales = [...quick.matchAll(/bán (\d+)/g)].map((m) => Number(m[1]));
-    custom[id] =
-      "Hãy tưởng tượng xếp hàng đã bán trong Q1 vào một thùng. Q3 bán được " +
-      sales[1] +
-      " món. Để biết mức tăng, hãy để riêng " +
-      sales[0] +
-      " món đã tương ứng với thùng ban đầu và chỉ so phần thêm với thùng ấy.";
-    model = compareRows(
-      ["Mốc Q1", sales[0] + " món"],
-      ["Phần thêm", sales[1] + " − " + sales[0] + " = " + (sales[1] - sales[0]) + " món"],
-    );
+
+  let explain = custom[id] || how || mathInsights[id];
+  let concise = quick;
+  if (id < 200) {
+    const lead = {
+      3: "Mức trung bình mỗi quý bằng tổng sản lượng năm chia cho bốn.",
+      6: "Phần ngân sách còn lại chiếm",
+      7: "Doanh thu quý này bằng tổng tiền thu của hai nhóm khách.",
+      11: "Bên nhận nhiều được 5 trong tổng số 3 + 5 = 8 phần, nên số tiền là",
+      12: "Trong số vé bán trực tuyến, chỉ 3/4 được giữ lại. Số vé này là",
+      15: "Chênh lệch giữa hai tỉ lệ là",
+      17: "Lượng nước thêm chiếm phần dung tích bằng",
+      31: "Khi so biên lợi nhuận của từng chi nhánh, ta thấy",
+      40: "Bốn máy chạy ba giờ tương đương 12 giờ máy. Năng suất là",
+      44: "Khi cả hai cùng hoạt động, lượng nước vào bể là",
+      47: "Xe đi trong 25/60 giờ nên quãng đường là",
+      50: "Khi làm tròn hai thừa số, ta được",
+      51: "Vì 398 = 400 − 2, ta có 17,5% × 398 =",
+      53: "Với hai số tròn gần nhất, ta có",
+      54: "Theo thứ tự từ trái sang phải, ta được",
+      55: "Khi đổi sang phần trăm, ta có",
+      56: "Sau khi đổi hỗn số và quy đồng, ta được",
+      57: "Vì 21 = 20 + 1 nên ta có thể tính",
+      58: "Khi đổi từ triệu sang nghìn USD, ta được",
+      60: "Hai lớp có tổng cộng 20 + 30 = 50 học sinh. Điểm trung bình chung là",
+      62: "Sau khi bỏ số 48, trung bình của bốn số còn lại là",
+      66: "Chênh lệch giữa nhiệt độ cao nhất và thấp nhất là",
+      67: "Để đạt mức trung bình mới, ngày thứ năm cửa hàng cần bán được",
+      73: "Hoa hồng chỉ tính trên doanh số vượt ngưỡng nên số tiền nhận được là",
+      83: "Lương mới bằng 115% lương cũ, nên lương cũ là",
+      86: "Mức mới bằng 125% mức ban đầu, nên giá trị ban đầu là",
+      89: "Khoản cộng thêm là",
+      98: "Theo tỉ lệ bản đồ, khoảng cách thực tế là",
+      107: "Cứ năm vé tạo thành một nhóm, nên ta có",
+      109: "Năng suất tính theo một lít là",
+      125: "Khi quy đổi riêng bảng Anh và euro sang USD, ta được tổng cộng",
+      136: "Hai nửa năm áp dụng hai mức giá khác nhau nên doanh thu cả năm là",
+      142: "Vì nhân với 0,25 tương đương với chia cho 4 nên số hạng đầu bằng",
+      143: "Nếu làm tròn 298 thành 300 và 19,8 thành 20, ta được",
+      144: "Vì 3,5 lít bằng 3.500 ml nên số phần 125 ml là",
+      145: "Rút gọn cả hai số cho 100, ta có",
+      149: "Trước khi nhân với 0,6, giá trị là",
+      150: "Số mới bằng tổng của chín số trừ tổng tám số ban đầu, tức là",
+      151: "Sau khi trừ hai nhóm đã biết khỏi tổng chung, giá trị còn thiếu là",
+      153: "Tổng chi phí chia cho số sản phẩm cho ta mức giá bình quân là",
+      157: "Trung bình của ba giá trị là",
+      162: "Thời gian di chuyển là",
+      163: "Tám phút bằng 480 giây nên băng chuyền chuyển được",
+      170: "Sau khi tăng giá rồi giảm giá, món hàng được bán với giá",
+      172: "Mỗi sản phẩm có giá",
+      175: "Tiền lãi trong chín tháng là",
+      176: "Trước khi trừ phí, số tiền quy đổi là",
+      177: "Sau khi trừ tiền quảng cáo, khoản đóng góp ròng là",
+      178: "Tổng chi phí gồm tiền thuê và chi phí sản xuất, tức là",
+      180: "Sau khi loại hàng lỗi, số món đạt chuẩn là",
+      192: "Tổng sản lượng trước khi kiểm tra là",
+      197: "Sau khi trừ hao hụt, lượng cà phê pha được là",
+    };
+    if (lead[id]) concise = lead[id] + " " + quick;
+    const worked = {
+      71:
+        "Vì lãi chiếm 20% giá bán, chi phí sản xuất chiếm 80% còn lại. Giá bán cần đặt là " +
+        n[0] +
+        " ÷ 80% = " +
+        ans +
+        ".",
+      97: "Ta có thể viết 0,625 thành 625/1.000. Khi chia cả tử và mẫu cho 125, ta được 5/8.",
+      106: "Nếu B nhận một phần thì A nhận nửa phần và C nhận một phần rưỡi. Tổng cộng có ba phần, nên C nhận 780 ÷ 3 × 1,5 = 390 USD.",
+      121: "Blue xử lý được 90% số vụ được giao, cao hơn Gold với 85% và Red với 80%.",
+      161: "Mỗi ngày hai người làm được 1/12 + 1/18 = 5/36 công việc. Sau ba ngày còn 7/12 công việc, nên B cần thêm 18 × 7/12 = 10,5 ngày.",
+      187: "Hai xe có giá vốn lần lượt là 240 ÷ 1,2 = 200 USD và 240 ÷ 0,8 = 300 USD. Cửa hàng thu 480 USD trên tổng vốn 500 USD nên lỗ 20 ÷ 500 = 4%.",
+      190: "Sau khi trả phí vận chuyển, cửa hàng còn 2.400 × 75% = 1.800 USD, đủ mua 40 gói. Mỗi gói có 16 món nên tổng cộng có 40 × 16 = 640 món.",
+      199: "Để tăng từ 70% lên 95%, bể cần thêm 25% × 600 = 150 lít. Mỗi phút bể thực tăng 24 − 9 = 15 lít, nên cần 150 ÷ 15 = 10 phút.",
+    };
+    if (worked[id]) concise = worked[id];
+    if (id === 10) {
+      const amount = n[1].slice(1);
+      concise = `Sau khi giảm 20%, bạn chỉ trả 100% − 20% = 80% giá gốc. Vậy giá gốc của chiếc bàn là $${amount} ÷ 80% = ${ans}.`;
+      explain += `|Bạn có thể kiểm tra lại bằng cách tính giá sau giảm. ${ans} × 80% = $${amount}, đúng với giá đề bài cho.`;
+    }
+    if (id === 85)
+      concise =
+        "Để biết 96 chiếm bao nhiêu phần trăm của 640, ta lấy 96 chia cho 640 rồi nhân với 100. Ta được 96 ÷ 640 × 100 = 15%.";
+    if (id === 37)
+      concise = "East có tốc độ tăng cao nhất với 30%, so với 20% của North và 25% của West.";
+    if (id === 29)
+      concise =
+        "Lượng trừ đi ở mỗi bước tăng thêm 0,25. Sau khi trừ 1, bước tiếp theo là 2,5 − 1,25 = 1,25.";
+    if (id === 87)
+      concise =
+        "Gọi số nhân viên ban đầu là x. Vì số nhân viên chính thức vẫn như cũ, ta có 40% × x = 50% × (x − 12). Rút gọn được 0,1 × x = 6, nên ban đầu có 60 người.";
+    if (id === 82)
+      concise =
+        "Tỉ lệ lỗi từ 5% xuống 3%, tức giảm 2 điểm phần trăm. So với mức 5% ban đầu, mức giảm là 2 ÷ 5 × 100 = 40%.";
+    if (id === 93)
+      concise =
+        "Có 6% số kiện đến muộn. Trong số đó, 25% bị hỏng nên tỉ lệ kiện vừa muộn vừa hỏng là 6% × 25% = 1,5%.";
+    if (id === 120)
+      concise =
+        "Trong tháng 5, North bán 170 sản phẩm và South bán 220 sản phẩm. Cả hai nơi bán được 170 + 220 = 390 sản phẩm.";
+    if (id === 90)
+      concise =
+        "Quỹ lương tăng 14% trong khi số nhân viên giảm 5%. Mức lương bình quân mới bằng 1,14 ÷ 0,95 = 1,20 lần mức cũ, tức tăng 20%.";
   }
-  if (id === 10)
-    custom[id] =
-      "Chia giá gốc thành 10 phần bằng nhau. Cửa hàng bỏ đi 2 phần nên " +
-      amount +
-      " đô chỉ trả cho 8 phần. Mỗi phần là " +
-      amount / 8 +
-      " đô. Ghép lại đủ 10 phần để biết giá gốc.";
-  if (id === 11)
-    custom[id] =
-      "Chia " +
-      amount +
-      " đô vào 8 phong bì bằng nhau. Mỗi phong bì có " +
-      amount / 8 +
-      " đô. Nhóm nhận 5 phong bì được " +
-      (amount / 8) * 5 +
-      " đô.";
-  if (id === 20)
-    custom[id] =
-      "Từ " +
-      vals[0] +
-      " đến " +
-      vals[1] +
-      " bạn nhảy 3, rồi nhảy 6, 9 và 12. Mỗi bước dài thêm 3 nên bước cuối dài 15.";
-  if (id === 40)
-    custom[id] =
-      "Ba giờ của bốn máy tương đương 12 giờ của một máy. Chia " +
-      amount +
-      " sản phẩm cho 12 giờ đó, bạn sẽ biết sản lượng của một máy trong một giờ.";
-  if (id === 42)
-    custom[id] =
-      "Sau khi đóng đầy " +
-      amount +
-      " hộp, bạn vẫn cầm 3 món trên tay. Dù không đầy, hộp cuối vẫn phải được tính.";
-  const explain = custom[id] || how || mathInsights[id];
-  let concise = /^[($0-9−]/.test(quick) && id < 200 && !q.h.includes("?") ? q.h + " " + quick : quick;
+
   if (!model && how) {
     const cols = vals.map(Number);
     const num = n.map((v) => Number(v.replace("$", "")));
@@ -1080,12 +1171,6 @@ function numberLesson(q, id) {
       ["A đưa 24 đô", "Phần của A bớt 24 đô"],
       ["B nhận 24 đô", "Phần của B tăng 24 đô"],
       ["Khoảng cách", "Thu hẹp 48 đô"],
-    );
-  if (id === 10)
-    model = compareRows(
-      ["8 phần", amount + " đô"],
-      ["1 phần", amount + " ÷ 8 = " + amount / 8 + " đô"],
-      ["10 phần", amount / 8 + " × 10 = " + (amount / 8) * 10 + " đô"],
     );
   if (!model && how) {
     const c = vals.map(Number),
@@ -1172,41 +1257,6 @@ function numberLesson(q, id) {
   }
   const nums = n.map((x) => Number(x.replace("$", ""))),
     cols = vals.map(Number);
-  const guide = {
-    10: "Nếu lấy giá đã giảm rồi cộng 20%, bạn chỉ cộng 20% của tám phần. Muốn về giá cũ phải bù đủ hai phần ban đầu.",
-    40: "Khi sáu máy chạy năm giờ, bạn có 30 giờ máy. Nhân 30 với số món một máy làm trong một giờ.",
-    49: "Hai người đến sau chỉ tham gia khi nửa công việc đã hoàn tất.",
-    82: "Giả sử có 100 sản phẩm. Lúc đầu có 5 món lỗi, nay còn 3. Hai lỗi đã tránh được là 2 trong 5 lỗi cũ.",
-    87: "Thử lại với 60 người. Ban đầu có 24 nhân viên chính thức. Sau khi 12 người tạm thời nghỉ, 24 trong 48 người còn lại là chính thức.",
-    104: "Thử 3 lít loại 10% và 2 lít loại 40%. Lượng chất tan là 0,3 + 0,8 = 1,1 lít trong 5 lít, đúng 22%.",
-    159: "Chỉ tháng Một bị thay bằng tháng Tư. Toàn bộ chênh lệch giữa hai tổng phải đến từ hai tháng đó.",
-    167: "Nếu tính mỗi chiều dài sân ga thì lúc đầu tàu rời ga, phần đuôi vẫn còn ở trên sân ga.",
-    214: "Mỗi ngày nhóm mới làm được 100 giờ công. Sau hai ngày còn 50 giờ công, vừa bằng nửa ngày nữa.",
-  };
-  if (id === 11)
-    model = compareRows(
-      ["Cả hai bên", "3 + 5 = 8 phần"],
-      ["Mỗi phần", amount + " ÷ 8 = " + amount / 8 + " đô"],
-      ["Bên nhận nhiều", amount / 8 + " × 5 = " + ans + " đô"],
-    );
-  if (id === 12)
-    model = compareRows(
-      ["Vé online", nums[0] + " × 3/5 = " + (nums[0] * 3) / 5],
-      ["Đã hoàn", (nums[0] * 3) / 5 + " ÷ 4 = " + (nums[0] * 3) / 20],
-      ["Còn lại", ans + " vé"],
-    );
-  if (id === 40)
-    model = compareRows(
-      ["Nhóm đầu", "4 × 3 = 12 giờ máy"],
-      ["Một giờ máy", amount + " ÷ 12 = " + amount / 12 + " món"],
-      ["Nhóm mới", "6 × 5 × " + amount / 12 + " = " + ans + " món"],
-    );
-  if (id === 87)
-    concise =
-      "Hãy chia nhóm cũ thành 10 phần. Có 4 phần nhân viên chính thức. Để họ chiếm một nửa, nhóm mới phải còn 8 phần. Vậy 2 phần đã rời đi là 12 người, cả 10 phần là 60 người.";
-  if (id === 82)
-    concise = "Từ 5% xuống 3% là giảm 2 điểm phần trăm. So với 5% ban đầu, mức giảm là 2 ÷ 5 = 40%.";
-  if (id === 29) concise += " Ta được 1,25.";
   if (id === 214)
     model = compareRows(
       ["30 sản phẩm", "15 × 5 × 10 = 750 giờ công"],
@@ -1216,31 +1266,114 @@ function numberLesson(q, id) {
   if (how) {
     if (q.q.startsWith("The ratio")) {
       const u = nums[3];
-      concise =
-        "Tỉ lệ ban đầu có 8 phần. Nếu mỗi phần có " +
-        u +
-        " người thì sau khi thêm " +
-        nums[2] +
-        " người lớn và bớt " +
-        u +
-        " trẻ em, ta có đúng 5 phần người lớn và 4 phần trẻ em. Ban đầu có 8 × " +
-        u +
-        " = " +
-        ans +
-        " người.";
+      const before = 8 * u;
       return lesson(
-        "Có " +
+        "Số người lớn tăng " +
+          nums[2] +
+          ", còn số trẻ em giảm " +
+          u +
+          ". Nếu ban đầu một phần có x người thì sau thay đổi, mỗi nhóm có bao nhiêu người?",
+        "Ban đầu có 3x người lớn và 5x trẻ em. Khi " +
           nums[2] +
           " người lớn vào và " +
           u +
-          " trẻ em ra. Nếu giữ cùng số người mỗi phần, mức tăng và giảm ấy có khớp với thay đổi từ 3 : 5 sang 5 : 4 không?",
-        concise,
-        "Thử coi mỗi phần là một hàng ghế. Từ 3 lên 5 hàng là thêm 2 hàng, còn từ 5 xuống 4 là bớt 1 hàng. Số người lớn vào đúng bằng hai lần số trẻ em ra nên ta có thể thử cùng cỡ hàng.|Kiểm tra lại cả hai nhóm. Số người lớn mới chia cho 5 và số trẻ em còn lại chia cho 4 cùng cho " +
+          " trẻ em ra, tỉ lệ mới là (3x + " +
+          nums[2] +
+          ") ÷ (5x − " +
           u +
-          " người mỗi hàng.",
+          ") = 5/4. Giải ra x = " +
+          u +
+          ", nên ban đầu có 8 × " +
+          u +
+          " = " +
+          before +
+          " người.",
+        "Vì ban đầu tỉ lệ là 3 : 5, ta dùng x để chỉ số người trong một phần. Nhân chéo tỉ lệ mới, ta được 12x + " +
+          4 * nums[2] +
+          " = 25x − " +
+          5 * u +
+          ". Vậy 13x = " +
+          (4 * nums[2] + 5 * u) +
+          ".|Sau khi thay đổi, ta có " +
+          5 * u +
+          " người lớn và " +
+          4 * u +
+          " trẻ em, đúng tỉ lệ 5 : 4.",
         model,
       );
     }
+    if (q.q.startsWith("Which value"))
+      concise =
+        "Ở các vị trí chẵn, ta có " +
+        cols[1] +
+        ", " +
+        cols[3] +
+        ", ? và " +
+        cols.at(-1) +
+        ". Mỗi bước tăng 2 nên số cần điền là " +
+        cols[3] +
+        " + 2 = " +
+        ans +
+        ".";
+    if (q.q.startsWith("After "))
+      concise =
+        "Sau lượt đầu, " +
+        (100 - nums[0]) +
+        "% số hàng vẫn chưa được kiểm tra. Đội thứ hai kiểm tra 40% số đó, nên số món còn lại là " +
+        nums[2] +
+        " × " +
+        (100 - nums[0]) +
+        "% × 60% = " +
+        ans +
+        ".";
+    if (q.q.startsWith("A price"))
+      concise =
+        "Sau khi giảm " +
+        nums[1] +
+        "%, giá còn " +
+        (100 - nums[1]) +
+        "% mức vừa tăng. Vì vậy, giá gốc là " +
+        n[2] +
+        " ÷ " +
+        (100 - nums[1]) +
+        "% ÷ 125% = " +
+        ans +
+        ".";
+    if (q.q.startsWith("A $"))
+      concise =
+        "Phí dịch vụ 10% được tính sau khi giảm " +
+        nums[1] +
+        "%. Vậy số tiền cần trả là " +
+        n[0] +
+        " × " +
+        (100 - nums[1]) +
+        "% × 110% = " +
+        ans +
+        ".";
+    if (q.q.startsWith("A crew"))
+      concise =
+        "Khi năng suất tăng 25%, mỗi người đóng được 5 hộp mỗi giờ. Với " +
+        nums[4] +
+        " người, thời gian cần để đóng " +
+        nums[5] +
+        " hộp là " +
+        nums[5] +
+        " ÷ (" +
+        nums[4] +
+        " × 5) = " +
+        parseFloat(ans) +
+        " giờ.";
+    if (q.q.startsWith("East refunds"))
+      concise =
+        "Sau khi trừ các đơn hoàn tiền, East còn " +
+        (cols[0] - cols[1]) +
+        " đơn đem lại doanh thu. Chi phí chiếm 75%, nên lãi bằng " +
+        (cols[0] - cols[1]) +
+        " × $" +
+        cols[2] +
+        " × 25% = $" +
+        ans +
+        ".";
     if (q.q.startsWith("An investor"))
       concise =
         "Mỗi cổ phiếu bán cao hơn giá mua " +
@@ -1253,7 +1386,7 @@ function numberLesson(q, id) {
     if (q.q.startsWith("The last assessment")) {
       const results = [0, 3, 6].map((i) => (cols[i] + cols[i + 1] + 2 * cols[i + 2]) / 4);
       concise =
-        "Bài cuối tính hai lần, nên mỗi đội có bốn phần điểm. Điểm trung bình cao nhất trừ thấp nhất là " +
+        "Bài cuối có trọng số gấp đôi, nên tổng trọng số của mỗi đội là 4. Điểm trung bình cao nhất trừ thấp nhất là " +
         Math.max(...results) +
         " − " +
         Math.min(...results) +
@@ -1261,7 +1394,17 @@ function numberLesson(q, id) {
         ans +
         ".";
     }
-    if (q.q.startsWith("How much must")) concise = quick.replace(/\.$/, "") + " = " + ans + " điểm.";
+    if (q.q.startsWith("How much must"))
+      concise =
+        quick
+          .replace(
+            "So sánh tổng có trọng số trước khi chia. B hơn A đúng",
+            "Khi tính theo trọng số, đội B hơn đội A",
+          )
+          .replace(/\.$/, "") +
+        " = " +
+        ans +
+        " điểm.";
     if (q.q.startsWith("A driver"))
       concise =
         "Chặng đầu mất 3 giờ, chặng sau 1 giờ. Xe nghỉ thêm nửa giờ nên cả chuyến mất 4,5 giờ. Vận tốc trung bình là " +
@@ -1295,36 +1438,13 @@ function numberLesson(q, id) {
       );
     }
   }
-  const explanationText = id === 82 ? guide[id] : explain;
   if (id === 164)
     concise =
       "Giả sử mỗi chặng dài 120 km. Chặng chậm mất 3 giờ, chặng nhanh mất 2 giờ. Cả 240 km mất 5 giờ, nên tốc độ trung bình là 240 ÷ 5 = 48 km/h.";
   if (id === 126)
     concise =
       "Tháng Ba lệch 35 đơn vị giữa dự báo và thực tế, lớn hơn ba tháng còn lại dù số thực tế thấp hơn dự báo.";
-  if (id === 87)
-    model = compareRows(
-      ["Nhóm cũ", "10 phần, trong đó 4 phần chính thức"],
-      ["Sau khi có người nghỉ", "4 phần chính thức và 4 phần tạm thời"],
-      ["2 phần đã nghỉ", "12 người, tức 6 người mỗi phần"],
-    );
-  if (!model) {
-    const steps = quick.split(/(?<=\.)\s+(?=[A-ZÀ-Ỵ0-9(])/u);
-    const input = id < 200 && (q.t === 4 || q.t === 5) ? q.h : "";
-    const rows = steps.map((x, i) => [steps.length === 1 ? "Cách tính" : "Bước " + (i + 1), x]);
-    if (input && !quick.startsWith(input)) rows.unshift(["Cần tìm", input]);
-    if (!quick.includes(ans)) rows.push(["Đáp án", ans]);
-    model = compareRows(...rows);
-  }
-  const parts = explanationText.split(/(?<=\.)\s+/);
-  const before =
-    guide[id] && id !== 82
-      ? explanationText
-      : parts.length > 1
-        ? parts.slice(0, -1).join(" ")
-        : explanationText;
-  const after = guide[id] && id !== 82 ? guide[id] : parts.length > 1 ? parts.at(-1) : "";
-  return lesson(hint, concise, before + (after ? "|" + after : ""), model);
+  return lesson(hint, concise, explain, model);
 }
 function hintMarkup(q, id) {
   if (s.mode || s.test) return "";
@@ -1419,6 +1539,6 @@ const advancedLogicPrompts = {
   171: "Nhu cầu cao ở khu vực này có còn để lại khách hàng cho một cửa hàng mới không? Hãy nhìn vào nguồn cung hiện có.",
   172: "Tách việc báo vắng với trưởng nhóm và nộp lý do cho HR. Quy định yêu cầu việc nào để tránh bị điều tra?",
   173: "Đặt thời điểm xin duyệt và thời điểm thực hiện lên một dòng thời gian. Việc nào phải xảy ra trước?",
-  174: "Tách hai vai trò. Ai có quyền duyệt nội dung và ai có quyền gửi đi?",
+  174: "Việc duyệt và gửi nội dung có thuộc quyền của cùng một người không?",
   175: "Xét riêng hai việc. Nhân viên được mang thức ăn vào xưởng không? Khi vi phạm, người đó sẽ được chuyển đi đâu?",
 };

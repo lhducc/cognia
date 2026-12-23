@@ -79,11 +79,11 @@ function figureStudy(q, id) {
       pair = [0, 1, 2, 3];
       hint = `Ô 1 có ${names[0]} màu ${colors[0]} và chấm ${dots[0]}. Dáng hình lặp lại ở ô nào? Cặp màu lặp lại ở ô nào?`;
       if (first[0].turn >= 16)
-        hint = `Che ${names[0]} ở ô 1 và các hình lớn còn lại. Sau chấm ${dots[0]} ở ô 1 là chấm màu gì? Khi thấy chấm ${dots[0]} ở ô 4, thử dự đoán màu tiếp theo. Giờ mới so dáng ở hai ô lẻ.`;
+        hint = `Ở ô 4, chấm nhỏ trở lại màu ${dots[0]} như ô 1. Sau màu đó là màu gì? Nếu chỉ xét dáng hình, bạn thấy ${names[0]} ở ô 1 xuất hiện lại ở ô nào?`;
       else if (first[0].turn >= 8)
-        hint = `So ô 1 với ô 3, rồi ô 1 với ô 4. Cặp nào cùng dáng ${names[0]}? Cặp nào cùng màu ${colors[0]} và có chấm ${dots[0]}?`;
-      quick = `Ô 1 và 3 là ${names[0]}, nên ô 5 cũng là ${names[0]}. Màu hình và màu chấm ở ô 4 vừa lặp lại ô 1. Vì vậy ô 5 dùng hai màu của ô 2, hình ${colors[1]} và chấm ${dots[1]}.`;
-      why = `Ô 3 cho ta biết hình gì sẽ xuất hiện. Nếu chép nguyên ô 3, bạn sẽ lấy cả màu ${colors[2]} trong khi lượt này cần màu ${colors[1]}.`;
+        hint = `Trong hai ô 3 và 4, ô nào có cùng dáng ${names[0]} với ô 1? Ô nào có cùng màu ${colors[0]} và chấm ${dots[0]}?`;
+      quick = `Ô 1 và ô 3 đều là ${names[0]}, nên ô 5 cũng có dáng này. Màu hình và màu chấm lại lặp sau ba bước. Vì vậy, ${names[0]} ở ô 5 có màu ${colors[1]} và đi cùng chấm ${dots[1]} như ô 2.`;
+      why = `Nếu chọn nguyên hình ở ô 3, bạn sẽ đúng về dáng nhưng lại lấy màu ${colors[2]}. Để kiểm tra màu, bạn có thể nhìn lại ô 4. Cặp màu ở đó giống hệt ô 1, nên sau nó phải là cặp màu của ô 2.`;
       add(
         "Dáng hình",
         names,
@@ -112,8 +112,8 @@ function figureStudy(q, id) {
       const pos = first.map((m) => direction(m.pos)),
         d = steps(first[0].pos, first[2].pos);
       hint = `Tìm ${names[0]} ở phía ${pos[0]} trong ô 1 và phía ${pos[2]} trong ô 3. Nó đã đi mấy nấc trên vòng? Màu có giữ nguyên không?`;
-      quick = `Chỉ xét các ô lẻ. Từ ${pos[0]} đến ${pos[2]} là ${move(d)}. Đi tiếp như vậy thì ${names[0]} tới phía ${pos[4]} và trở lại màu ${colors[0]}.`;
-      why = `Ô 5 cùng nhóm với ô 1 và 3. Nếu đi tiếp từ ô 4, bạn sẽ theo nhầm hình tròn. Hình giữa của ô 5 cũng giống ô 1 và 3.`;
+      quick = `Ô 5 tiếp nối ô 1 và ô 3 trong dãy ô lẻ. Từ ô 1 đến ô 3, ${names[0]} đi ${move(d)}. Đi thêm từng ấy nấc, hình sẽ tới phía ${pos[4]} và trở lại màu ${colors[0]}.`;
+      why = `Hình tròn ở các ô chẵn có đường đi riêng. Khi bạn theo dõi riêng các ô lẻ, hình ở giữa cũng giữ nguyên qua cả ba ô.`;
       add(
         "Ô lẻ",
         pos.map((x, i) => (i % 2 ? "—" : x)),
@@ -130,7 +130,7 @@ function figureStudy(q, id) {
       const counts = marks.map((a) => a.length),
         change = counts[1] > counts[0] ? "thêm" : "bớt";
       hint = `Bắt đầu đếm từ phía ${direction(first[0].pos)} theo chiều kim đồng hồ. Ô 1 có ${counts[0]} hình màu ${colors[0]}. Sang ô 2 có bao nhiêu? Dáng ${names[0]} xuất hiện lại ở ô nào?`;
-      quick = `Mỗi bước ${change} một hình, nên từ ${counts[3]} hình ở ô 4 ta có ${counts[4]} hình ở ô 5. Ô 4 lặp lại ${names[0]} của ô 1, vậy tiếp theo là ${names[1]} như ô 2.`;
+      quick = `Sau mỗi bước, ta thấy dãy ${change} một hình. Từ ${counts[3]} hình ở ô 4, ta sẽ có ${counts[4]} hình ở ô 5. Vì ${names[0]} vừa xuất hiện lại như ở ô 1, tiếp theo sẽ là ${names[1]} như ở ô 2.`;
       why = `Vị trí đầu tiên luôn ở phía ${direction(first[0].pos)}. Đếm từ đó theo chiều kim đồng hồ và dừng sau ${counts[4]} hình. Tất cả phải là ${names[1]} màu ${colors[4]}.`;
       add(
         "Số lượng",
@@ -158,7 +158,7 @@ function figureStudy(q, id) {
       const gaps = marks.map((arr) => where.findIndex((v, k) => !arr.some((m) => m.pos === k))),
         d = steps(gaps[0], gaps[1]);
       hint = `Hãy nhìn khoảng trống giữa các ${names[0]} màu ${colors[0]} ở ô 1. Từ phía ${direction(gaps[0])} đến ${direction(gaps[1])} trong ô 2 là bao nhiêu nấc trên vòng tám chỗ?`;
-      quick = `Chỗ trống dịch ${move(d)} mỗi lượt. Từ phía ${direction(gaps[3])} ở ô 4, nó đến phía ${direction(gaps[4])}. Các hình trở lại màu ${colors[1]} như ô 2.`;
+      quick = `Mỗi lần, chỗ trống dịch ${move(d)}. Từ phía ${direction(gaps[3])} ở ô 4, nó sẽ tới phía ${direction(gaps[4])} ở ô 5. Các hình còn lại có màu ${colors[1]} như ở ô 2.`;
       why =
         "Theo dõi một chỗ trống dễ hơn nhớ vị trí cả bảy hình. Vòng nét đứt chỉ đánh dấu chỗ trống để bạn dễ nhìn.";
       add(
@@ -177,7 +177,7 @@ function figureStudy(q, id) {
       add("Màu hình", colors, cycle(colors), (_, i) => swatch(first[i].c));
     } else if (t === 7) {
       hint = `Ô 1 chỉ có một ${names[0]} màu ${colors[0]} ở bên trái. Khi bên trái thêm một hình, nhóm ${last[0].shape} bên phải thay đổi ra sao? Đọc màu từng cột riêng.`;
-      quick = `Mỗi lượt bên trái thêm một hình, bên phải bớt một hình. Ô 5 có 5 hình bên trái và 1 hình bên phải. Màu hai bên lặp như ô 2, trái ${colors[1]}, phải ${dots[1]}.`;
+      quick = `Mỗi khi bên trái thêm một hình, bên phải lại bớt một hình. Đến ô 5, bên trái có năm hình màu ${colors[1]} và bên phải còn một hình màu ${dots[1]}, theo đúng cặp màu ở ô 2.`;
       why =
         "Hai bên luôn có tổng cộng 6 hình. Nếu đã đếm được 5 hình bên trái, chỉ cần kiểm tra bên phải còn đúng 1 hình và hai màu đều khớp.";
       add(
@@ -213,11 +213,11 @@ function figureStudy(q, id) {
           ? "đi lần lượt 1, 2, 3 rồi 4 nấc theo chiều kim đồng hồ"
           : "đi " + move(e) + " mỗi lượt";
       hint = `Nhìn ${names[0]} ${colors[0]} trong ô 1. ${feature} dịch từ phía ${pos[0]} đến ${pos[1]} trong ô 2. Có bao nhiêu nấc giữa hai vị trí? Chấm nhỏ ${t === 6 ? "đi xa như nhau mỗi lượt không" : "đi cùng chiều hay ngược chiều"}?`;
-      quick = `${feature} ${motion} mỗi lượt, nên ở ô 5 nó nằm phía ${pos[4]}. Chấm nhỏ ${travel}, đến phía ${direction(dot[4])}.`;
+      quick = `${feature} ${motion} mỗi lượt, nên ở ô 5 nó nằm phía ${pos[4]}. Trong khi đó, chấm nhỏ ${travel} nên dừng ở phía ${direction(dot[4])}.`;
       why =
         t === 6
           ? `Bước cuối dài 4 trong 8 nấc, vừa đúng nửa vòng. Chấm phải nằm đối diện vị trí ở ô 4, tức phía ${direction(dot[4])}.`
-          : `Từ ô 4, hãy bắt đầu ở hai nơi khác nhau. Hình lớn đi từ phía ${pos[3]} đến ${pos[4]}, còn chấm nhỏ từ phía ${direction(dot[3])} đến ${direction(dot[4])}.`;
+          : `Hai chi tiết có vị trí xuất phát riêng trong ô 4. Hình lớn đi từ phía ${pos[3]} đến ${pos[4]}, còn chấm nhỏ từ phía ${direction(dot[3])} đến ${direction(dot[4])}.`;
       add(
         grid ? "Hình lớn" : "Hình giữa",
         pos,
@@ -246,7 +246,7 @@ function figureStudy(q, id) {
       const fill = frames.map((x) => (x.includes('fill="white"') ? "rỗng" : "đặc"));
       if (t === 0) {
         hint = `Ở ô 1, mũi tên ${fill[0]} chỉ về phía ${face[0]}. Đếm xem nó đi qua bao nhiêu nấc 45° để tới phía ${face[1]} ở ô 2. Phần bên trong có đổi màu không?`;
-        quick = `Mỗi lần mũi tên quay ${Math.abs(d) * 45}° ${dir(d)}. Từ phía ${face[4]} ở ô 5, mũi tên sẽ chỉ về phía ${face[5]}. Chọn mũi tên ${fill[5]}.`;
+        quick = `Mũi tên quay đều ${Math.abs(d) * 45}° ${dir(d)} sau mỗi bước. Vì ở ô 5 nó đang chỉ về phía ${face[4]}, ô 6 sẽ có mũi tên ${fill[5]} chỉ về phía ${face[5]}.`;
         why =
           fill[0] === fill[1]
             ? `Cả năm mũi tên đều ${fill[0]}. Bạn có thể loại ngay những hình có cách tô khác dù chúng chỉ đúng hướng.`
@@ -262,7 +262,7 @@ function figureStudy(q, id) {
         pair = [1, 3];
         const e = steps(turns[1], turns[3]);
         hint = `Mũi tên rỗng chỉ về phía ${face[1]} ở ô 2 rồi về phía ${face[3]} ở ô 4. Nó đã quay bao nhiêu nấc giữa hai lần xuất hiện?`;
-        quick = `Ô 6 là lượt mũi tên rỗng. Từ ô 2 đến ô 4, nó quay ${move(e)}. Quay tiếp như vậy từ phía ${face[3]} sẽ đến phía ${face[5]}.`;
+        quick = `Các ô chẵn đều có mũi tên rỗng. Từ ô 2 sang ô 4, mũi tên này quay ${move(e)}. Nếu quay tiếp như vậy từ phía ${face[3]}, nó sẽ chỉ về phía ${face[5]} ở ô 6.`;
         why =
           "Hãy xem đây là hai chiếc kim thay phiên xuất hiện. Ô 5 cho biết vị trí của kim đặc, nên để tìm kim rỗng bạn cần quay lại ô 4.";
         for (const k of [1, 0])
@@ -278,9 +278,9 @@ function figureStudy(q, id) {
         mid = frames.map((s) => (s.includes(teal) ? "có chấm" : "trống")),
         e = steps(p[0], p[1]);
       hint = `Chấm đậm bắt đầu ở phía ${direction(p[0])}. Đếm dọc viền tới phía ${direction(p[1])} ở ô 2. Ô giữa đang ${mid[0]} ở lượt đầu, sang lượt sau thì sao?`;
-      quick = `Chấm đậm đi ${move(e)} mỗi lượt, nên từ phía ${direction(p[4])} nó tới phía ${direction(p[5])}. Ô giữa xen kẽ có chấm và trống, nên lần này ${mid[5]}.`;
+      quick = `Chấm đậm đi ${move(e)} sau mỗi bước, nên từ phía ${direction(p[4])} nó sẽ tới phía ${direction(p[5])}. Ô giữa xen kẽ hai trạng thái có chấm và trống, vì vậy lần này ô giữa ${mid[5]}.`;
       why =
-        "Hãy coi tám ô ngoài như tám chỗ ngồi quanh bàn. Khi qua góc, bạn vẫn đếm từng chỗ và luôn bỏ qua ô giữa.";
+        "Đường đi của chấm đậm chỉ gồm tám ô ở viền. Qua mỗi góc, chấm tiếp tục men theo viền nên ô giữa không được tính vào số bước.";
       add(
         "Chấm ở viền",
         p.map(direction),
@@ -299,7 +299,7 @@ function figureStudy(q, id) {
         colors = frames.map((x) => (x.includes(teal) ? "xanh ngọc" : "xanh đậm")),
         up = mod(counts[1] - counts[0], n) === 1;
       hint = `Vòng có ${n} chỗ. Ô đầu có ${counts[0]} chấm đặc. Đếm tiếp số chấm đặc rồi nhìn lại xem chúng đổi màu thế nào.`;
-      quick = `Mỗi bước ${up ? "thêm" : "bớt"} một chấm đặc. ${up ? "Sau " + n + " lại đến 1" : "Sau 1 lại đến " + n}. Từ ${counts[4]} chấm ở ô 5 ta được ${counts[5]} chấm ${colors[5]} ở ô 6.`;
+      quick = `Số chấm đặc ${up ? "tăng" : "giảm"} một sau mỗi bước. ${up ? "Khi đã đủ " + n + " chấm, lượt tiếp theo trở về một chấm." : "Khi chỉ còn một chấm, lượt tiếp theo trở lại " + n + " chấm."} Vì ô 5 có ${counts[4]} chấm, ô 6 sẽ có ${counts[5]} chấm màu ${colors[5]}.`;
       why = `Số chấm và màu thay đổi độc lập. Các ô chẵn 2 và 4 đều có chấm ${colors[1]}, nên ô 6 cũng cần màu ấy.`;
       add(
         "Số chấm",
@@ -318,10 +318,10 @@ function figureStudy(q, id) {
       const first = move(steps(outer[0], outer[1])),
         second = move(steps(inner[0], inner[1]));
       hint = `${one} bắt đầu ở phía ${direction(outer[0])}. Đếm số nấc tới phía ${direction(outer[1])} ở ô 2, rồi làm lại với chấm xanh từ phía ${direction(inner[0])} tới ${direction(inner[1])}.${both ? "" : " Còn số vạch phía sau mũi tên thì sao?"}`;
-      quick = `${one} đi ${first}, đến phía ${direction(outer[5])}. ${two} đi ${second}, đến phía ${direction(inner[5])}.${both ? "" : " Sau " + bar[4] + " vạch là " + bar[5] + " vạch."}`;
+      quick = `${one} đi ${first} mỗi bước nên sẽ tới phía ${direction(outer[5])}. ${two} lại đi ${second} nên sẽ tới phía ${direction(inner[5])}.${both ? "" : " Số vạch phía sau mũi tên chuyển từ " + bar[4] + " sang " + bar[5] + "."}`;
       why = both
         ? "Mỗi vòng đều có tám nấc. Chấm ở xa tâm đi một đoạn dài hơn cho cùng một nấc, nên hãy đếm nấc thay vì so độ dài đường đi."
-        : `Đếm các vạch riêng. Ô 4 và 5 lặp lại số vạch của ô 1 và 2, nên ô 6 có ${bar[2]} vạch như ô 3.`;
+        : `Số vạch có quy luật riêng. Ô 4 và ô 5 lặp lại số vạch của ô 1 và 2, nên ô 6 có ${bar[2]} vạch như ô 3.`;
       add(
         one,
         outer.map(direction),
@@ -346,7 +346,7 @@ function figureStudy(q, id) {
       const swapped = (i) =>
         order[i].flatMap((x, k) => (order[i - 1][k] !== x ? [k + 1] : [])).join(" và ");
       hint = `Đọc ô 1 từ trái qua phải được ${order[0].map((v) => ["tròn", "vuông", "tam giác"][v]).join(", ")}. Từ ô 1 sang 2, vị trí ${1 + order[0].findIndex((x, k) => x === order[1][k])} đứng yên. Từ ô 2 sang 3, hãy kiểm tra xem hai vị trí ${swapped(2)} đổi chỗ hay đứng yên.`;
-      quick = `Hai lượt đổi chỗ xen kẽ nhau. Đầu tiên đổi vị trí ${swapped(1)}, sau đó đổi ${swapped(2)}. Từ ô 5 sang ô 6, đến lượt đổi ${swapped(1)}.`;
+      quick = `Ở bước đầu, hai hình tại vị trí ${swapped(1)} đổi chỗ cho nhau. Bước sau đến lượt hai vị trí ${swapped(2)}. Hai bước này luân phiên nên từ ô 5 sang ô 6, cặp đổi chỗ là ${swapped(1)}.`;
       why = `Vị trí được tính lại từ trái sang phải ở mỗi ô. Hai hình đổi chỗ ở lượt đầu có thể đã rời vị trí cũ khi bạn đến ô 5.`;
       ["Tròn", "Vuông", "Tam giác"].forEach((name, k) => {
         const vals = order.map((a) => ["trái", "giữa", "phải"][a.indexOf(k)]);
@@ -366,8 +366,8 @@ function figureStudy(q, id) {
     } else if (t === 6) {
       const jumps = turns.map((x, i) => (i ? Math.abs(mod((x - turns[i - 1]) * Math.sign(d))) : 0));
       hint = `Chấm đi từ phía ${face[0]} tới ${face[1]}. Đếm số nấc vừa đi và so với lần nó đi tiếp tới ${face[2]}. Hai lần đi có dài bằng nhau không?`;
-      quick = `Theo hướng ${dir(d)}, các bước dài ${jumps.slice(1, 5).join(", ")} nấc. Mỗi lần thêm một nấc, nên từ phía ${face[4]} hãy đi ${jumps[5]} nấc tới phía ${face[5]}.`;
-      why = `Đừng đổi chiều ở bước dài. Đi ${jumps[5]} nấc trên vòng tám nấc sẽ đến cùng chỗ với đi ${8 - jumps[5]} nấc theo chiều ngược lại.`;
+      quick = `Chấm di chuyển ${dir(d)} với các bước dài lần lượt ${jumps.slice(1, 5).join(", ")} nấc. Mỗi bước dài hơn bước trước một nấc, nên từ phía ${face[4]} chấm sẽ đi ${jumps[5]} nấc đến phía ${face[5]}.`;
+      why = `Một bước dài vẫn đi cùng chiều với các bước trước. Đi ${jumps[5]} nấc trên vòng tám nấc sẽ đến cùng chỗ với đi ${8 - jumps[5]} nấc theo chiều ngược lại.`;
       add(
         "Đếm bước",
         jumps.map((x) => (x ? x + " nấc" : "Bắt đầu")),
@@ -390,7 +390,7 @@ function figureStudy(q, id) {
         "chéo lên": "M0 100L100 0",
       };
       hint = `Ở ô 1, chấm xanh nằm phía ${direction(angles[0].at(-1) + 1)}. Thử gấp qua đường ${x} đi qua tâm. Chấm có tới đúng vị trí trong ô 2 không? Sang ô 3, đường gấp mới là ${y.includes("chéo") ? "đường chéo nào" : "đường ngang hay dọc"}?`;
-      quick = `Lần đầu lật qua trục ${x}, lần thứ hai qua trục ${y}. Hai lần lật này lặp lại ở bước 3 và 4. Vậy từ ô 5, lật qua trục ${x}.`;
+      quick = `Hình được lật qua trục ${x} ở bước đầu rồi qua trục ${y} ở bước thứ hai. Hai trục này tiếp tục thay phiên nhau, nên từ ô 5 sang ô 6 hình sẽ lật qua trục ${x}.`;
       why =
         "Khi gấp giấy, chấm xanh và ảnh của nó cách đường gấp một khoảng bằng nhau. Dùng chấm để kiểm tra trước, sau đó đối chiếu cả hai cạnh của chữ L.";
       const labels = [x, y, x, y, x, "Đã lật"];
@@ -422,9 +422,9 @@ function figureStudy(q, id) {
       );
       const cut = tiles[3].filter((k) => tiles[4].includes(k));
       hint = `Đánh số từ 1 đến 9 theo hàng ngang. Khung 1 có chấm ở ${tiles[0].join(", ")}. Khi chồng lên các chấm ở ${tiles[1].join(", ")} của khung 2, vị trí nào trùng nhau? Thử xóa chấm trùng rồi so với khung 3.`;
-      quick = `Chồng khung 4 và 5. ${cut.length ? "Xóa chấm trùng ở vị trí " + cut.join(", ") + "." : "Không có chấm nào trùng nhau nên giữ tất cả."} ${spin ? "Xoay phần còn lại " + spin + ". " : ""}Khung 6 có chấm ở vị trí ${tiles[5].join(", ")}.`;
+      quick = `Khi chồng khung 4 lên khung 5, ${cut.length ? "các chấm trùng nhau ở vị trí " + cut.join(", ") + " sẽ biến mất." : "ta giữ lại tất cả các chấm vì không có vị trí nào trùng nhau."} ${spin ? "Phần còn lại xoay " + spin + ". " : ""}Vì vậy khung 6 có chấm ở vị trí ${tiles[5].join(", ")}.`;
       why =
-        "Đánh số 1 đến 9 theo hàng ngang. Một vị trí có chấm ở cả hai khung sẽ trống sau khi chồng. Một vị trí chỉ có chấm ở một khung thì vẫn có chấm.";
+        "Các vị trí được đánh số từ 1 đến 9 theo từng hàng. Sau khi chồng hai khung, chỉ những vị trí có chấm ở đúng một trong hai khung mới giữ lại chấm.";
       add(
         "Sau khi chồng",
         merged.map((a, i) => (i < 2 ? "Đề cho" : a.length + " chấm")),
@@ -456,15 +456,15 @@ function figureStudy(q, id) {
   }
   const goal =
     tracks.length === 1
-      ? "Bấm vào một ô để so sánh hai bước cạnh nhau."
-      : `Chọn từng mục để theo dõi riêng một đặc điểm. Sau đó chọn “Ghép lại” để xem hình đầy đủ.`;
+      ? "Bạn có thể chọn một ô để xem điều gì thay đổi so với ô liền trước."
+      : `Bạn có thể xem riêng từng đặc điểm rồi chọn “Ghép lại” để kiểm tra hình hoàn chỉnh.`;
   tracks.push({
     name: "Ghép lại",
     values: frames.map(() => ""),
     note: "Đối chiếu hình đầy đủ với từng đặc điểm vừa kiểm tra. Chọn ô cuối để xem bước dẫn tới đáp án.",
     paint: (s) => s,
   });
-  return { frames, tracks, quick, hint, pair, deep: cue ? goal : `${goal}|${why}` };
+  return { frames, tracks, quick, hint, pair, deep: cue ? goal : `${why}|${goal}` };
 }
 // Labels follow the five source frames for diagrams with a one-off rule.
 const specialStudies = {
